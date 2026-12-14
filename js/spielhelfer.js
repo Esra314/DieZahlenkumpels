@@ -69,6 +69,37 @@
   }
 
 
-  window.Spiel = { OBST_SVG: OBST_SVG, STERN_SVG: STERN_SVG, obstBild: obstBild,
+  /* ---------- Sterne ----------
+     Ohne Fehler 5 Sterne, jeder Fehler kostet einen Stern, mindestens 1.
+     Gespeichert wird nur der beste Wert je Spiel und Stufe, nur auf diesem Gerät. */
+  const STERNE_SPEICHER = "zk-sterne";
+  function sterneFuer(fehler) { return Math.max(1, 5 - fehler); }
+  function leseSterne() { try { return JSON.parse(localStorage.getItem(STERNE_SPEICHER) || "{}"); } catch (e) { return {}; } }
+  function speichereSterne(spiel, stufe, n) {
+    const alle = leseSterne(); alle[spiel] = alle[spiel] || {};
+    const neuerRekord = n > (alle[spiel][stufe] || 0);
+    if (neuerRekord) { alle[spiel][stufe] = n; try { localStorage.setItem(STERNE_SPEICHER, JSON.stringify(alle)); } catch (e) {} }
+    return neuerRekord;
+  }
+  const STERN_VOLL = '<svg class="stern-voll" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z" fill="#FFD21F" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const STERN_LEER = '<svg class="stern-leer" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z" fill="#fff" fill-opacity=".6" stroke="#222" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="2 1.5"/></svg>';
+  function sterneHTML(n) { let h = ""; for (let i = 0; i < 5; i++) h += i < n ? STERN_VOLL : STERN_LEER; return h; }
+  // Zeigt die besten Sterne auf den Stufen-Knöpfen (.stufe[data-stufe])
+  function zeigeStufenSterne(spiel) {
+    const alle = leseSterne()[spiel] || {};
+    document.querySelectorAll(".stufe").forEach(function (b) {
+      let box = b.querySelector(".stufe-sterne");
+      if (!box) { box = document.createElement("span"); box.className = "stufe-sterne"; b.appendChild(box); }
+      box.innerHTML = sterneHTML(alle[b.dataset.stufe] || 0);
+    });
+  }
+  // Endbildschirm: Sterne nacheinander einblenden
+  function zeigeEndSterne(box, n) {
+    box.innerHTML = sterneHTML(n);
+    Array.from(box.children).forEach(function (s, i) { s.style.animationDelay = (i * 0.18) + "s"; });
+  }
+
+  window.Spiel = { sterneFuer: sterneFuer, leseSterne: leseSterne, speichereSterne: speichereSterne,
+    sterneHTML: sterneHTML, zeigeStufenSterne: zeigeStufenSterne, zeigeEndSterne: zeigeEndSterne, OBST_SVG: OBST_SVG, STERN_SVG: STERN_SVG, obstBild: obstBild,
     zufall: zufall, mische: mische, zeige: zeige, konfetti: konfetti, sterne: sterne };
 })();

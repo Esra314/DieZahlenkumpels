@@ -88,3 +88,17 @@ body { overflow: hidden; touch-action: none; }
   .erzaehler { left: 2vw; right: 2vw; top: 11vh; height: 19vh; }
   .reaktion { height: 30vh; }
 }
+
+/* Nochmal hören: Lautsprecher in Lütfüs Sprechblase */
+.nochmal-hoeren { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--sonne); border: 4px solid var(--dunkel);
+  display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 var(--dunkel); }
+.nochmal-hoeren svg { width: 60%; height: 60%; }
+.sprechblase:active .nochmal-hoeren { transform: translateY(3px); box-shadow: 0 1px 0 var(--dunkel); }
+
+/* Sterne (gelber Stern wie auf der Brust der Primzahlen) */
+.stufe-sterne { display: flex; gap: 2px; margin-top: 4px; }
+.stufe-sterne svg { width: 22px; height: 22px; }
+.ende-sterne svg { width: 64px; height: 64px; animation: popEinfach .45s ease-out backwards; }
+.ende-sterne svg.stern-leer { animation: none; opacity: .8; }
+.karte-sterne { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-family: var(--titel); font-size: 1.4rem; }
+.karte-sterne svg { width: 30px; height: 30px; }

@@ -83,7 +83,7 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 Ziggy'nin „Ups!“ sesi efektlerdeki `falsch-ups.mp3` dosyasıdır.
 
 
-**Plus und Minus – Lütfü'nün cümleleri.** Cümleler parça parça birleşiyor: „Wie viel ist“ + „drei“ + „plus“ + „zwei“. Doğru cevapta: „Juhu!“ + „drei“ + „plus“ + „zwei“ + „ist“ + „fünf“. Bu yüzden her parçayı ayrı ve aynı tonda kaydetmek iyi olur.
+**Plus und Minus – Lütfü'nün cümleleri.** Cümleler parça parça birleşiyor: „Wie viel ist“ + „drei“ + „plus“ + „zwei“. Eksi soru küçük bir hikâye: „Hier sind“ + „sieben“ + „Orangen“ + „Wenn ich“ + „fünf“ + „esse, wie viele bleiben übrig?“. Doğru cevapta: „Juhu!“ + „drei“ + „plus“ + „zwei“ + „ist“ + „fünf“. Bu yüzden her parçayı ayrı ve aynı tonda kaydetmek iyi olur.
 
 | Dosya | Cümle |
 |---|---|
@@ -103,8 +103,25 @@ Ziggy'nin „Ups!“ sesi efektlerdeki `falsch-ups.mp3` dosyasıdır.
 | `luetfue-wort-8.mp3` | „acht“ (sakin, soru içinde söylenir gibi) |
 | `luetfue-wort-9.mp3` | „neun“ (sakin, soru içinde söylenir gibi) |
 | `luetfue-wort-10.mp3` | „zehn“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-hier-sind.mp3` | „Hier sind …“ |
+| `luetfue-wenn-ich.mp3` | „Wenn ich …“ |
+| `luetfue-esse-wie-viele-bleiben.mp3` | „… esse, wie viele bleiben übrig?“ |
+| `luetfue-obst-apfel-viele.mp3` | „Äpfel“ |
+| `luetfue-obst-apfel-einer.mp3` | „einen Apfel“ |
+| `luetfue-obst-birne-viele.mp3` | „Birnen“ |
+| `luetfue-obst-birne-einer.mp3` | „eine Birne“ |
+| `luetfue-obst-pflaume-viele.mp3` | „Pflaumen“ |
+| `luetfue-obst-pflaume-einer.mp3` | „eine Pflaume“ |
+| `luetfue-obst-erdbeere-viele.mp3` | „Erdbeeren“ |
+| `luetfue-obst-erdbeere-einer.mp3` | „eine Erdbeere“ |
+| `luetfue-obst-orange-viele.mp3` | „Orangen“ |
+| `luetfue-obst-orange-einer.mp3` | „eine Orange“ |
+| `luetfue-obst-kirsche-viele.mp3` | „Kirschen“ |
+| `luetfue-obst-kirsche-einer.mp3` | „eine Kirsche“ |
 | `luetfue-lecker.mp3` | „Mmmh, lecker!“ |
-| `luetfue-nochmal.mp3` | „Versuch es noch mal!“ |
+| `luetfue-nochmal.mp3` | „Versuch es noch mal!“ (sayı yolunda) |
+| `luetfue-nochmal-zaehlen.mp3` | „Hmm, wollen wir nochmal zählen?“ |
+| `luetfue-ja-richtig.mp3` | „Ja, richtig!“ (eksi hikâyede, sonra „sieben minus fünf ist zwei“ parçaları) |
 | `luetfue-schritt-fuer-schritt.mp3` | „Schritt für Schritt!“ |
 
 Yeme sesi `mampf.mp3` şimdilik benim ürettiğim kısa bir ısırma sesi.

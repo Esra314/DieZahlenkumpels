@@ -46,16 +46,52 @@
   }
   // Spielt einen Ton. Fehlt die Datei, passiert einfach nichts.
   // Gibt ein Promise zurück, das endet, wenn der Ton fertig ist (oder sofort, falls stumm/fehlend).
+  // Ergebnis: true = abgespielt, false = stumm oder Datei fehlt
   function spiele(pfad) {
     return new Promise(function (fertig) {
-      if (!einst.effekte || fehlt[pfad]) return fertig();
+      if (!einst.effekte || fehlt[pfad]) return fertig(false);
       const a = holeAudio(pfad).cloneNode();
       a.volume = einst.effektLaut;
-      a.addEventListener("ended", fertig);
-      a.addEventListener("error", function () { fehlt[pfad] = true; fertig(); });
+      a.addEventListener("ended", function () { fertig(true); });
+      a.addEventListener("error", function () { fehlt[pfad] = true; fertig(false); });
       const p = a.play();
-      if (p && p.catch) p.catch(function () { fertig(); });
+      if (p && p.catch) p.catch(function () { fertig(false); });
     });
+  }
+
+  /* ---------- Lütfü spricht ----------
+     Zuerst die Aufnahmen aus sounds/stimmen/. Fehlt die erste Datei, liest der Browser
+     den Text mit einer deutschen Stimme vor. Sobald die Aufnahmen da sind, werden sie
+     automatisch benutzt – ohne Änderung am Code. */
+  const tts = window.speechSynthesis;
+  let deStimme = null;
+  function waehleStimme() {
+    if (!tts) return;
+    const alle = tts.getVoices().filter(function (v) { return /^de(-|_|$)/i.test(v.lang); });
+    deStimme = alle.find(function (v) { return /google|natural|neural|anna|petra|katja|helena/i.test(v.name); }) || alle[0] || null;
+  }
+  if (tts) { waehleStimme(); tts.addEventListener && tts.addEventListener("voiceschanged", waehleStimme); }
+  function vorlesen(text) {
+    return new Promise(function (fertig) {
+      if (!tts || !einst.effekte || !text) return fertig(false);
+      tts.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "de-DE"; if (deStimme) u.voice = deStimme;
+      u.rate = 0.9; u.pitch = 1.25; u.volume = einst.effektLaut;
+      const sicher = setTimeout(function () { fertig(true); }, 1500 + text.length * 120);
+      u.onend = u.onerror = function () { clearTimeout(sicher); fertig(true); };
+      tts.speak(u);
+    });
+  }
+  let sprichNr = 0;
+  async function sprich(text, dateien) {
+    if (!einst.effekte) return;
+    const nr = ++sprichNr;
+    dateien = dateien || [];
+    if (!dateien.length || fehlt[dateien[0]]) return vorlesen(text);
+    const ok = await spiele(dateien[0]);
+    if (!ok) { if (nr === sprichNr && fehlt[dateien[0]]) return vorlesen(text); return; }
+    for (let i = 1; i < dateien.length; i++) { if (nr !== sprichNr) return; await spiele(dateien[i]); }
   }
   // Mehrere Töne nacheinander (z. B. Stimme nach dem Effekt)
   async function spieleNacheinander(liste) {
@@ -148,7 +184,7 @@
   window.Kumpels = {
     BASIS: BASIS, ZAHLFARBEN: ZAHLFARBEN,
     ladeTexte: ladeTexte, t: t,
-    spiele: spiele, spieleNacheinander: spieleNacheinander, vorladen: vorladen,
+    spiele: spiele, spieleNacheinander: spieleNacheinander, sprich: sprich, vorlesen: vorlesen, vorladen: vorladen,
     baueLeiste: baueLeiste
   };
 })();

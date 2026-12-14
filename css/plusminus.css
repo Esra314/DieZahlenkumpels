@@ -2,7 +2,7 @@
 .start-figuren .start-zeichen { font-family: var(--titel); font-size: 5rem; align-self: center; -webkit-text-stroke: 3px var(--dunkel); color: #fff; paint-order: stroke fill; }
 .start-figuren img:nth-child(2) { height: 100%; }
 
-#spiel .erzaehler { left: 96px; right: 2vw; top: 1vh; height: 24vh; }
+#spiel .erzaehler { left: 96px; right: 250px; top: 1vh; height: 24vh; }
 
 /* Aufgabe */
 .aufgabe { position: absolute; left: 2vw; right: 2vw; top: 26vh; height: 48vh; display: flex; align-items: flex-end; justify-content: center; gap: 1.5vw; }
@@ -92,3 +92,8 @@
   .steine { height: 9vh; gap: .5vw; }
   .wanderer { height: 13vh; bottom: 8vh; }
 }
+
+/* Minus: die Früchte über der zweiten Zahl zeigen, wie viele Lütfü essen will */
+.obstfeld .obst.zum-essen { opacity: .75; outline: .35vh dashed var(--dunkel); outline-offset: .2vh; border-radius: 50%; }
+.obstfeld .obst.zaehlt { animation: zaehlen .6s ease-out; }
+@keyframes zaehlen { 0% { transform: scale(1); } 40% { transform: scale(1.45); filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px #FFD21F); } 100% { transform: scale(1); } }

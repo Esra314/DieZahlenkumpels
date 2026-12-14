@@ -81,7 +81,10 @@
       "schritt": "Schritt für Schritt!",
       "geschafft": "Geschafft! Schritt für Schritt!",
       "nochmal_spielen": "Nochmal",
-      "andere_stufe": "Andere Stufe"
+      "andere_stufe": "Andere Stufe",
+      "frage_minus": "Hier sind {a} {obst}. Wenn ich {b} esse, wie viele bleiben übrig?",
+      "ja_richtig": "Ja, richtig! {a} {op} {b} ist {c}!",
+      "nochmal_zaehlen": "Hmm, wollen wir nochmal zählen?"
     }
   },
   "obst": {

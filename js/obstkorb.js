@@ -36,7 +36,7 @@
     return K.t("spiele.obstkorb.auftrag", { zahl: K.t("zahlnamen")[n], anzahl: anzahl });
   }
   // Alle Sätze spricht Lütfü. Die Zahlen sind nur zu sehen.
-  function stimmeAuftrag() { K.spiele("stimmen/luetfue-obst-" + state.ziel + ".mp3"); }
+  function stimmeAuftrag() { K.sprich(auftragsText(state.ziel, state.obst), ["stimmen/luetfue-obst-" + state.ziel + ".mp3"]); }
   function zeigeAuftrag() {
     const n = state.ziel;
     const zahl = $("auftrag-zahl");
@@ -162,7 +162,7 @@
       // Ding wird mit jeder Frucht höher (Datei 1 bis 10), danach zählt Lütfü
       const ding = "zaehl-ding-" + Math.min(anzahl, 10) + ".mp3";
       K.spiele(ding);
-      if (anzahl <= 10) setTimeout(function () { K.spiele("stimmen/luetfue-zahl-" + anzahl + ".mp3"); }, 250);
+      if (anzahl <= 10) setTimeout(function () { const w = K.t("zahlwoerter")[anzahl]; K.sprich(w.charAt(0).toUpperCase() + w.slice(1) + "!", ["stimmen/luetfue-zahl-" + anzahl + ".mp3"]); }, 250);
       zaehlerZeigen(true);
     }
   }
@@ -192,8 +192,7 @@
     // Jubel: Tada + Klatschen gleichzeitig, dann Lütfü „Juhu!“ und „Super! Genau …!“
     K.spiele("klatschen.mp3");
     K.spiele("jingle-geschafft.mp3");
-    K.spiele("stimmen/luetfue-juhu.mp3")
-      .then(function () { return K.spiele("stimmen/luetfue-richtig-" + n + ".mp3"); });
+    K.sprich(K.t("spiele.obstkorb.juhu") + " " + $("auftrag-text").textContent, ["stimmen/luetfue-juhu.mp3", "stimmen/luetfue-richtig-" + n + ".mp3"]);
     setTimeout(function () {
       $("erzaehler").classList.remove("huepft");
       $("figur").classList.remove("huepft");
@@ -203,13 +202,14 @@
   }
   let ziggyTimer = null;
   function falsch(anzahl, n) {
+    state.fehler++;
     // Keine Sperre: das Kind kann sofort Obst herausnehmen oder dazulegen
     const fall = anzahl < n ? (anzahl === 0 ? "korb_leer" : "zu_wenig") : (n === 0 ? "zu_viel_null" : "zu_viel");
     sage(K.t("spiele.obstkorb." + fall));
     $("ziggy").classList.add("da");
     $("korb").classList.remove("nein"); void $("korb").offsetWidth; $("korb").classList.add("nein");
     K.spiele("falsch-ups.mp3");   // Ziggys Ankunft ist zu hören
-    setTimeout(function () { K.spiele("stimmen/luetfue-" + fall.replace(/_/g, "-") + ".mp3"); }, 1200);
+    setTimeout(function () { K.sprich(K.t("spiele.obstkorb." + fall), ["stimmen/luetfue-" + fall.replace(/_/g, "-") + ".mp3"]); }, 1200);
     clearTimeout(ziggyTimer);
     ziggyTimer = setTimeout(function () {
       $("ziggy").classList.remove("da");
@@ -234,19 +234,17 @@
     return beutel.slice(0, RUNDEN);
   }
   function starte(stufe) {
-    state.stufe = stufe; state.runde = 0; state.letzte = -1;
+    state.stufe = stufe; state.runde = 0; state.letzte = -1; state.fehler = 0;
     state.beutel = macheBeutel(stufe);
     zeige("spiel");
     neueRunde();
   }
   function ende() {
     zeige("ende");
-    const box = $("ende-sterne"); box.innerHTML = "";
-    for (let i = 0; i < RUNDEN; i++) {
-      const d = document.createElement("span"); d.innerHTML = STERN_SVG;
-      d.firstChild.style.animationDelay = (i * 0.15) + "s";
-      box.appendChild(d.firstChild);
-    }
+    const n = S.sterneFuer(state.fehler);
+    S.speichereSterne("obstkorb", state.stufe, n);
+    S.zeigeEndSterne($("ende-sterne"), n);
+    S.zeigeStufenSterne("obstkorb");
     K.spiele("jingle-geschafft.mp3");
     K.spiele("klatschen.mp3");
   }
@@ -269,6 +267,7 @@
       if (!$("start").classList.contains("aktiv")) { e.preventDefault(); state.gesperrt = true; zeige("start"); }
     });
     K.vorladen(["zaehl-ding-1.mp3", "zaehl-ding-2.mp3", "zaehl-ding-3.mp3", "jingle-geschafft.mp3", "klatschen.mp3", "falsch-ups.mp3", "uebergang.mp3"]);
+    S.zeigeStufenSterne("obstkorb");
     document.querySelectorAll(".stufe").forEach(function (b) {
       b.addEventListener("click", function () { starte(b.dataset.stufe); });
     });

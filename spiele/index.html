@@ -9,6 +9,7 @@
   <link rel="icon" href="../bilder/lucas-icon.png">
   <link rel="apple-touch-icon" href="../bilder/icon-192.png">
   <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
   <style>
     body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 3vh;
       background: linear-gradient(var(--himmel) 0 60%, var(--boden) 60% 100%) fixed; padding: 96px 16px 32px; }
@@ -24,6 +25,7 @@
     .karte .bild .obstbild { height: 30%; align-self: flex-start; margin-top: 20px; }
     .karte h2 { margin: 14px 0 2px; font-size: 2.2rem; }
     .karte p { margin: 0; font-size: 1.1rem; font-weight: 600; opacity: .75; }
+    body { overflow: auto; touch-action: auto; }
     .karte .alter { margin-top: 10px; background: var(--sonne); border: 3px solid var(--dunkel); border-radius: 999px; padding: 2px 14px; font-weight: 700; }
   </style>
 </head>
@@ -35,15 +37,26 @@
       <h2 class="titel" data-text="spiele.obstkorb.titel">Obst sammeln</h2>
       <p data-text="spiele.obstkorb.beschreibung">Zählen mit Obst</p>
       <span class="alter">2–6</span>
+      <span class="karte-sterne" data-spiel="obstkorb"></span>
     </a>
     <a class="karte" href="plusminus.html">
       <div class="bild"><img src="../bilder/figuren/zahl-2.png" alt="" style="height:70%"><span class="gross">+</span><img src="../bilder/figuren/zahl-3.png" alt="" style="height:70%"><span class="gross">=</span><span class="gross">?</span></div>
       <h2 class="titel" data-text="spiele.plusminus.titel">Plus und Minus</h2>
       <p data-text="spiele.plusminus.beschreibung">Rechnen mit Lütfü</p>
       <span class="alter">5–8</span>
+      <span class="karte-sterne" data-spiel="plusminus"></span>
     </a>
   </div>
   <script src="../js/kumpels.js"></script>
-  <script>Kumpels.ladeTexte("de").then(function () { Kumpels.baueLeiste({ zurueck: "../index.html" }); });</script>
+  <script src="../js/spielhelfer.js"></script>
+  <script>
+    Kumpels.ladeTexte("de").then(function () { Kumpels.baueLeiste({ zurueck: "../index.html" }); });
+    // Gesammelte Sterne je Spiel (beste Wertung jeder Stufe zusammen, max. 15)
+    document.querySelectorAll(".karte-sterne").forEach(function (box) {
+      const stufen = Spiel.leseSterne()[box.dataset.spiel] || {};
+      const summe = Object.values(stufen).reduce(function (a, b) { return a + b; }, 0);
+      box.innerHTML = Spiel.sterneHTML(1).split("</svg>")[0] + "</svg>" + "<span>" + summe + " / 15</span>";
+    });
+  </script>
 </body>
 </html>
