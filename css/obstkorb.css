@@ -25,8 +25,8 @@ body { overflow: hidden; touch-action: none; }
 
 /* ---------- Spielfeld (quer) ---------- */
 #spiel { background: var(--himmel) center bottom / cover no-repeat; }
-.baum { position: absolute; left: 2vw; bottom: 4vh; height: 82vh; aspect-ratio: 400 / 460; }
-.baum-bild { width: 100%; height: 100%; display: block; }
+.baum { position: absolute; left: 1vw; bottom: 4vh; height: 74vh; aspect-ratio: 400 / 460; }
+.baum-bild { width: 100%; height: 100%; display: block; object-fit: contain; }
 .aeste { position: absolute; inset: 0; }
 .obst {
   position: absolute; width: 15%; aspect-ratio: 1; transform: translate(-50%, -50%);
@@ -38,19 +38,28 @@ body { overflow: hidden; touch-action: none; }
 .obst.zieht { position: fixed; z-index: 100; width: 90px; transform: translate(-50%, -50%) scale(1.15); transition: none; cursor: grabbing; }
 .obst.fliegt { position: fixed; z-index: 100; transition: left .35s ease-in, top .35s ease-in, width .35s; }
 
-.figur { position: absolute; right: 3vw; bottom: 6vh; height: 62vh; display: flex; flex-direction: column; align-items: center; }
+.figur { position: absolute; right: 3vw; bottom: 5vh; height: 52vh; }
 .figur img { height: 100%; transform-origin: 50% 100%; animation: wackeln 2.4s ease-in-out infinite; }
 .figur.huepft img { animation: huepfen .5s ease-out 3; }
+
+/* Lütfü (Erzähler) mit Sprechblase */
+.erzaehler { position: absolute; left: 43vw; right: 2vw; top: 11vh; height: 30vh; display: flex; align-items: flex-start; gap: 10px; pointer-events: none; z-index: 10; }
+.erzaehler > img { height: 88%; position: relative; z-index: 1; transform-origin: 50% 100%; animation: wackeln 2.8s ease-in-out infinite; }
+.erzaehler.huepft > img { animation: huepfen .5s ease-out 3; }
 .sprechblase {
-  position: absolute; bottom: 102%; right: 0; min-width: 260px; max-width: 42vw;
+  position: relative; margin-top: 2vh; pointer-events: auto;
   background: #fff; border: 5px solid var(--dunkel); border-radius: 28px;
   padding: 10px 22px; display: flex; align-items: center; gap: 14px;
-  box-shadow: 0 6px 0 rgba(0,0,0,.2); cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0,0,0,.2); cursor: pointer; max-width: 100%;
 }
-.sprechblase::after { content: ""; position: absolute; bottom: -22px; left: 40%; border: 14px solid transparent; border-top: 16px solid var(--dunkel); }
+.sprechblase::after { content: ""; position: absolute; left: -26px; top: 28px; border: 12px solid transparent; border-right: 16px solid var(--dunkel); }
 .auftrag-zahl { font-family: var(--titel); font-size: 4.2rem; line-height: 1; -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; }
-.auftrag-text { font-family: var(--titel); font-size: 1.7rem; line-height: 1.1; }
+.auftrag-zahl:empty { display: none; }
+.auftrag-text { font-family: var(--titel); font-size: 1.7rem; line-height: 1.15; }
 .auftrag-text .mini { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -0.3em; }
+.auftrag-text .mini img, .auftrag-text .mini svg { width: 100%; height: 100%; }
+.start-logo { width: min(80vw, 560px); height: auto; }
+#start h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
 
 .korb-bereich { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-38%); display: flex; align-items: flex-end; gap: 18px; }
 .korb { position: relative; width: min(30vw, 360px); aspect-ratio: 300 / 150; }
@@ -77,9 +86,6 @@ body { overflow: hidden; touch-action: none; }
 .reaktion .blase { background: #fff; border: 5px solid var(--dunkel); border-radius: 24px; padding: 8px 18px; font-family: var(--titel); font-size: 1.8rem; margin-bottom: 8px; white-space: nowrap; }
 .ziggy { left: 2vw; transform: translateX(-130%) rotate(-15deg); }
 .ziggy.da { transform: translateX(0) rotate(0); }
-.lucas { left: 36vw; transform: translateY(130%); }
-.lucas.da { transform: translateY(0); }
-.lucas.da img { animation: huepfen .5s ease-out .4s 3; }
 
 .sterne { position: absolute; inset: 0; pointer-events: none; z-index: 70; overflow: hidden; }
 .stern { position: absolute; width: 44px; height: 44px; animation: stern 1.4s ease-out forwards; }
@@ -92,13 +98,13 @@ body { overflow: hidden; touch-action: none; }
 
 /* ---------- Hochformat (Handy/Tablet hochkant) ---------- */
 @media (orientation: portrait) {
-  .baum { left: 2vw; top: 14vh; bottom: auto; height: auto; width: 58vw; }
-  .figur { right: 2vw; top: 30vh; bottom: auto; height: 34vh; }
-  .sprechblase { right: -1vw; max-width: 70vw; }
+  .baum { left: 2vw; bottom: auto; height: auto; }
+  .erzaehler { left: 2vw; right: 2vw; top: 11vh; height: 19vh; }
+  .baum { top: 33vh; width: 50vw; }
+  .figur { right: 3vw; top: 36vh; bottom: auto; height: 30vh; }
   .korb-bereich { bottom: 4vh; transform: translateX(-50%); }
   .korb { width: 62vw; }
   .reaktion { height: 30vh; }
-  .lucas { left: 30vw; bottom: 22vh; }
   .obst.zieht { width: 70px; }
 }
 
@@ -113,3 +119,13 @@ body { overflow: hidden; touch-action: none; }
 .korb.nein { animation: wackelnNein .3s 2; }
 .reaktion { opacity: 0; transition: transform .45s cubic-bezier(.3,1.5,.6,1), opacity .2s; }
 .reaktion.da { opacity: 1; }
+.obst-bild { display: block; width: 100%; height: 100%; pointer-events: none; }
+.obst-bild img, .obst-bild svg { width: 100%; height: 100%; display: block; object-fit: contain; }
+
+/* Lütfü steht auf einer kleinen Wolke */
+.erzaehler::before {
+  content: ""; position: absolute; left: calc(-1 * var(--wolke-rand, 2vh)); bottom: -1vh;
+  width: calc(var(--lucas-breite, 22vh)); height: 7vh; background: #fff; border: 4px solid var(--dunkel);
+  border-radius: 50% 50% 45% 45% / 70% 70% 40% 40%; box-shadow: 0 5px 0 rgba(0,0,0,.15);
+}
+@media (orientation: portrait) { .erzaehler { --lucas-breite: 19vh; } }

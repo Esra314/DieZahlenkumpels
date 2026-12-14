@@ -33,6 +33,20 @@
   };
   const STERN_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z" fill="#F7EC7E" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 
+  // Eigene Bilder in bilder/obst/<art>.png haben Vorrang, sonst die gezeichnete Frucht
+  const bildFehlt = {};
+  function obstBild(art) {
+    const box = document.createElement("span");
+    box.className = "obst-bild";
+    if (bildFehlt[art]) { box.innerHTML = OBST_SVG[art]; return box; }
+    const img = new Image();
+    img.alt = ""; img.draggable = false;
+    img.onerror = function () { bildFehlt[art] = true; box.innerHTML = OBST_SVG[art]; };
+    img.src = "../bilder/obst/" + art + ".png";
+    box.appendChild(img);
+    return box;
+  }
+
   /* ---------- Zustand ---------- */
   const state = { stufe: "leicht", runde: 0, ziel: 1, obst: "apfel", gesperrt: false, letzte: -1 };
 
@@ -50,9 +64,25 @@
     const name = K.t("obst." + obst);
     if (n === 0) return K.t("spiele.obstkorb.auftrag_null", { obst: name.viele });
     const anzahl = n === 1 ? name.einer : K.t("zahlwoerter")[n] + " " + name.viele;
-    return K.t("spiele.obstkorb.auftrag", { anzahl: anzahl });
+    return K.t("spiele.obstkorb.auftrag", { zahl: K.t("zahlnamen")[n], anzahl: anzahl });
   }
-  function stimmeAuftrag() { K.spiele("stimmen/obst-" + state.ziel + ".mp3"); }
+  // Alle Sätze spricht Lütfü. Die Zahlen sind nur zu sehen.
+  function stimmeAuftrag() { K.spiele("stimmen/luetfue-obst-" + state.ziel + ".mp3"); }
+  function zeigeAuftrag() {
+    const n = state.ziel;
+    const zahl = $("auftrag-zahl");
+    zahl.textContent = String(n);
+    zahl.style.color = K.ZAHLFARBEN[n];
+    $("auftrag-text").innerHTML = "";
+    $("auftrag-text").append(auftragsText(n, state.obst) + " ");
+    const mini = document.createElement("span"); mini.className = "mini";
+    mini.appendChild(obstBild(state.obst));
+    $("auftrag-text").appendChild(mini);
+  }
+  function sage(text) {
+    $("auftrag-zahl").textContent = "";
+    $("auftrag-text").textContent = text;
+  }
 
   /* ---------- Runde ---------- */
   function neueRunde() {
@@ -64,13 +94,7 @@
     $("spiel").style.backgroundImage = "url(../hintergruende/haus-" + n + ".jpg)";
     $("figur-bild").src = "../bilder/figuren/zahl-" + n + ".png";
     $("figur-bild").alt = K.t("zahlnamen")[n];
-    const zahl = $("auftrag-zahl");
-    zahl.textContent = String(n);
-    zahl.style.color = K.ZAHLFARBEN[n];
-    $("auftrag-text").innerHTML = "";
-    $("auftrag-text").append(auftragsText(n, state.obst) + " ");
-    const mini = document.createElement("span"); mini.className = "mini"; mini.innerHTML = OBST_SVG[state.obst];
-    $("auftrag-text").appendChild(mini);
+    zeigeAuftrag();
 
     // Baum füllen
     $("korb-inhalt").innerHTML = "";
@@ -85,7 +109,7 @@
   function macheObst(art, platz) {
     const el = document.createElement("div");
     el.className = "obst";
-    el.innerHTML = OBST_SVG[art];
+    el.appendChild(obstBild(art));
     el.dataset.ort = "baum";
     el.dataset.x = platz[0]; el.dataset.y = platz[1];
     setzeAufBaum(el);
@@ -169,7 +193,7 @@
     if (neu && !still) {
       const anzahl = $("korb-inhalt").children.length;
       K.spiele("zaehl-ding.mp3");
-      if (anzahl <= 10) K.spiele("stimmen/zahl-" + anzahl + ".mp3");
+      if (anzahl <= 10) K.spiele("stimmen/luetfue-zahl-" + anzahl + ".mp3");
       zaehlerZeigen(true);
     }
   }
@@ -189,14 +213,14 @@
   function richtig() {
     state.gesperrt = true;
     const n = state.ziel;
-    $("lucas-text").textContent = n === 0 ? K.t("spiele.obstkorb.richtig_null")
-      : K.t("spiele.obstkorb.richtig", { zahl: K.t("zahlwoerter")[n] });
-    $("lucas").classList.add("da");
+    sage(n === 0 ? K.t("spiele.obstkorb.richtig_null")
+      : K.t("spiele.obstkorb.richtig", { zahl: K.t("zahlwoerter")[n] }));
+    $("erzaehler").classList.add("huepft");
     $("figur").classList.add("huepft");
     sterne();
-    K.spiele("richtig-tada.mp3");
+    K.spiele("richtig-tada.mp3").then(function () { return K.spiele("stimmen/luetfue-richtig-" + n + ".mp3"); });
     setTimeout(function () {
-      $("lucas").classList.remove("da");
+      $("erzaehler").classList.remove("huepft");
       $("figur").classList.remove("huepft");
       state.runde++;
       if (state.runde >= RUNDEN) ende(); else neueRunde();
@@ -204,15 +228,16 @@
   }
   function falsch(anzahl, n) {
     state.gesperrt = true;
-    let text = "spiele.obstkorb." + (anzahl < n ? (anzahl === 0 ? "korb_leer" : "zu_wenig") : (n === 0 ? "zu_viel_null" : "zu_viel"));
-    $("ziggy-text").textContent = K.t(text);
+    const fall = anzahl < n ? (anzahl === 0 ? "korb_leer" : "zu_wenig") : (n === 0 ? "zu_viel_null" : "zu_viel");
+    sage(K.t("spiele.obstkorb." + fall));
     $("ziggy").classList.add("da");
     $("korb").classList.remove("nein"); void $("korb").offsetWidth; $("korb").classList.add("nein");
-    K.spiele("falsch-ups.mp3");
+    K.spiele("falsch-ups.mp3").then(function () { return K.spiele("stimmen/luetfue-" + fall.replace(/_/g, "-") + ".mp3"); });
     setTimeout(function () {
       $("ziggy").classList.remove("da");
+      zeigeAuftrag();
       state.gesperrt = false;   // keine Strafe: einfach weiter probieren
-    }, 2000);
+    }, 2600);
   }
   function sterne() {
     const box = $("sterne");
@@ -244,6 +269,17 @@
     }
     K.spiele("richtig-tada.mp3");
   }
+
+  // Eigenes Baumbild (bilder/obst/baum.png) ersetzt den gezeichneten Baum, wenn vorhanden
+  (function () {
+    const img = new Image();
+    img.onload = function () {
+      img.className = "baum-bild"; img.alt = ""; img.draggable = false;
+      const svg = document.querySelector("svg.baum-bild");
+      svg.replaceWith(img);
+    };
+    img.src = "../bilder/obst/baum.png";
+  })();
 
   K.ladeTexte("de").then(function () {
     K.baueLeiste({ zurueck: "../index.html" });

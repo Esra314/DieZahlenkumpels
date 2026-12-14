@@ -40,19 +40,20 @@
       "leicht": "Leicht",
       "mittel": "Mittel",
       "schwer": "Schwer",
-      "auftrag": "Bring mir {anzahl}!",
+      "auftrag": "Die {zahl} möchte {anzahl}!",
       "fertig": "Fertig!",
       "richtig": "Super! Genau {zahl}!",
-      "zu_wenig": "Ups! Das sind zu wenig.",
-      "zu_viel": "Ups! Das sind zu viele.",
-      "korb_leer": "Ups! Der Korb ist noch leer.",
+      "zu_wenig": "Das sind zu wenig. Zähl noch mal!",
+      "zu_viel": "Das sind zu viele. Zähl noch mal!",
+      "korb_leer": "Der Korb ist noch leer.",
       "geschafft": "Geschafft! Schritt für Schritt!",
       "nochmal": "Nochmal",
       "andere_stufe": "Andere Stufe",
-      "auftrag_null": "Ich möchte keine {obst}!",
+      "auftrag_null": "Die Null möchte keine {obst}!",
       "richtig_null": "Super! Null – gar nichts!",
-      "zu_viel_null": "Ups! Null heißt: gar nichts.",
-      "stufe_waehlen": "Wähle eine Stufe"
+      "zu_viel_null": "Null heißt: gar nichts!",
+      "stufe_waehlen": "Wähle eine Stufe",
+      "ups": "Ups!"
     }
   },
   "obst": {

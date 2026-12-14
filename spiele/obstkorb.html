@@ -15,6 +15,7 @@
 
   <!-- Startbildschirm: Stufe wählen -->
   <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
     <h1 class="titel" data-text="spiele.obstkorb.titel">Obst sammeln</h1>
     <div class="start-figuren">
       <img src="../bilder/figuren/zahl-3.png" alt="">
@@ -40,11 +41,16 @@
     </div>
 
     <div id="figur" class="figur">
+      <img id="figur-bild" src="../bilder/figuren/zahl-3.png" alt="">
+    </div>
+
+    <!-- Lütfü stellt die Fragen, die Zahlen sprechen nicht -->
+    <div id="erzaehler" class="erzaehler">
+      <img src="../bilder/figuren/lucas.png" alt="Lütfü">
       <div id="sprechblase" class="sprechblase">
         <span id="auftrag-zahl" class="auftrag-zahl">3</span>
         <span id="auftrag-text" class="auftrag-text"></span>
       </div>
-      <img id="figur-bild" src="../bilder/figuren/zahl-3.png" alt="">
     </div>
 
     <div class="korb-bereich">
@@ -65,8 +71,7 @@
     <div id="sterne" class="sterne" aria-hidden="true"></div>
 
     <!-- Reaktionen -->
-    <div id="ziggy" class="reaktion ziggy"><div class="blase" id="ziggy-text">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
-    <div id="lucas" class="reaktion lucas"><div class="blase" id="lucas-text">Super!</div><img src="../bilder/figuren/lucas.png" alt=""></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.obstkorb.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
   </section>
 
   <!-- Ende -->

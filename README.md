@@ -24,35 +24,52 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 
 **Efektler ve müzik:** `richtig-tada.mp3`, `falsch-ups.mp3`, `zaehl-ding.mp3`, `jingle-zehn.mp3`, `uebergang.mp3`, `musik-dorf.mp3`, `musik-ruhig.mp3`
 
-**Obst sammeln – sayıların istekleri** (her sayı kendi sesiyle, metin ekrandakiyle birebir aynı olmalı):
+**Obst sammeln – Lütfü'nün cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lütfü söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 
-| Dosya | Kim söyler | Cümle |
-|---|---|---|
-| `sounds/stimmen/obst-0.mp3` | Null | „Ich möchte keine Orangen!“ |
-| `sounds/stimmen/obst-1.mp3` | Eins | „Bring mir eine Birne!“ |
-| `sounds/stimmen/obst-2.mp3` | Zwei | „Bring mir zwei Pflaumen!“ |
-| `sounds/stimmen/obst-3.mp3` | Drei | „Bring mir drei Äpfel!“ |
-| `sounds/stimmen/obst-4.mp3` | Vier | „Bring mir vier Erdbeeren!“ |
-| `sounds/stimmen/obst-5.mp3` | Fünf | „Bring mir fünf Pflaumen!“ |
-| `sounds/stimmen/obst-6.mp3` | Sechs | „Bring mir sechs Kirschen!“ |
-| `sounds/stimmen/obst-7.mp3` | Sieben | „Bring mir sieben Birnen!“ |
-| `sounds/stimmen/obst-8.mp3` | Acht | „Bring mir acht Orangen!“ |
-| `sounds/stimmen/obst-9.mp3` | Neun | „Bring mir neun Kirschen!“ |
+| Dosya | Cümle |
+|---|---|
+| `luetfue-obst-0.mp3` | „Die Null möchte keine Orangen!“ |
+| `luetfue-obst-1.mp3` | „Die Eins möchte eine Birne!“ |
+| `luetfue-obst-2.mp3` | „Die Zwei möchte zwei Pflaumen!“ |
+| `luetfue-obst-3.mp3` | „Die Drei möchte drei Äpfel!“ |
+| `luetfue-obst-4.mp3` | „Die Vier möchte vier Erdbeeren!“ |
+| `luetfue-obst-5.mp3` | „Die Fünf möchte fünf Pflaumen!“ |
+| `luetfue-obst-6.mp3` | „Die Sechs möchte sechs Kirschen!“ |
+| `luetfue-obst-7.mp3` | „Die Sieben möchte sieben Birnen!“ |
+| `luetfue-obst-8.mp3` | „Die Acht möchte acht Orangen!“ |
+| `luetfue-obst-9.mp3` | „Die Neun möchte neun Kirschen!“ |
+| `luetfue-zahl-1.mp3` | „Eins!“ |
+| `luetfue-zahl-2.mp3` | „Zwei!“ |
+| `luetfue-zahl-3.mp3` | „Drei!“ |
+| `luetfue-zahl-4.mp3` | „Vier!“ |
+| `luetfue-zahl-5.mp3` | „Fünf!“ |
+| `luetfue-zahl-6.mp3` | „Sechs!“ |
+| `luetfue-zahl-7.mp3` | „Sieben!“ |
+| `luetfue-zahl-8.mp3` | „Acht!“ |
+| `luetfue-zahl-9.mp3` | „Neun!“ |
+| `luetfue-zahl-10.mp3` | „Zehn!“ |
+| `luetfue-richtig-0.mp3` | „Super! Null – gar nichts!“ |
+| `luetfue-richtig-1.mp3` | „Super! Genau eins!“ |
+| `luetfue-richtig-2.mp3` | „Super! Genau zwei!“ |
+| `luetfue-richtig-3.mp3` | „Super! Genau drei!“ |
+| `luetfue-richtig-4.mp3` | „Super! Genau vier!“ |
+| `luetfue-richtig-5.mp3` | „Super! Genau fünf!“ |
+| `luetfue-richtig-6.mp3` | „Super! Genau sechs!“ |
+| `luetfue-richtig-7.mp3` | „Super! Genau sieben!“ |
+| `luetfue-richtig-8.mp3` | „Super! Genau acht!“ |
+| `luetfue-richtig-9.mp3` | „Super! Genau neun!“ |
+| `luetfue-zu-wenig.mp3` | „Das sind zu wenig. Zähl noch mal!“ |
+| `luetfue-zu-viel.mp3` | „Das sind zu viele. Zähl noch mal!“ |
+| `luetfue-korb-leer.mp3` | „Der Korb ist noch leer.“ |
+| `luetfue-zu-viel-null.mp3` | „Null heißt: gar nichts!“ |
 
-**Sayma sesleri** (sepete her meyve girince, ding'den sonra):
+Ziggy'nin „Ups!“ sesi efektlerdeki `falsch-ups.mp3` dosyasıdır.
 
-| Dosya | Kim söyler | Cümle |
-|---|---|---|
-| `sounds/stimmen/zahl-1.mp3` | Lucas | „Eins!“ |
-| `sounds/stimmen/zahl-2.mp3` | Lucas | „Zwei!“ |
-| `sounds/stimmen/zahl-3.mp3` | Lucas | „Drei!“ |
-| `sounds/stimmen/zahl-4.mp3` | Lucas | „Vier!“ |
-| `sounds/stimmen/zahl-5.mp3` | Lucas | „Fünf!“ |
-| `sounds/stimmen/zahl-6.mp3` | Lucas | „Sechs!“ |
-| `sounds/stimmen/zahl-7.mp3` | Lucas | „Sieben!“ |
-| `sounds/stimmen/zahl-8.mp3` | Lucas | „Acht!“ |
-| `sounds/stimmen/zahl-9.mp3` | Lucas | „Neun!“ |
-| `sounds/stimmen/zahl-10.mp3` | Lucas | „Zehn!“ |
+## Kendi meyve ve ağaç resimlerin
+
+`bilder/obst/` klasörüne şeffaf PNG olarak koy: `apfel.png`, `birne.png`, `pflaume.png`, `erdbeere.png`, `orange.png`, `kirsche.png` ve `baum.png`. Kare yakın oranlar en iyisi (meyveler için örneğin 300×300). Bir dosya yoksa oyun kendi çizdiği meyveyi kullanır.
+
+Her sayının sevdiği meyve: 0 Orange, 1 Birne, 2 Pflaume, 3 Apfel, 4 Erdbeere, 5 Pflaume, 6 Kirsche, 7 Birne, 8 Orange, 9 Kirsche.
 
 ## Güncelleme yaparken
 
