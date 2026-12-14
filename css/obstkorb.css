@@ -101,9 +101,12 @@ body { overflow: hidden; touch-action: none; }
   .baum { left: 2vw; bottom: auto; height: auto; }
   .erzaehler { left: 2vw; right: 2vw; top: 11vh; height: 19vh; }
   .baum { top: 33vh; width: 50vw; }
-  .figur { right: 3vw; top: 36vh; bottom: auto; height: 30vh; }
-  .korb-bereich { bottom: 4vh; transform: translateX(-50%); }
-  .korb { width: 62vw; }
+  .figur { right: 2vw; top: auto; bottom: 3vh; height: 30vh; }
+  .korb-bereich { left: 3vw; bottom: 4vh; transform: none; }
+  .korb { width: 52vw; }
+  .fertig { position: absolute; right: -4vw; top: -110px; margin: 0; }
+  .zaehler { left: 12%; top: -18%; }
+  .baum { top: 30vh; width: 56vw; }
   .reaktion { height: 30vh; }
   .obst.zieht { width: 70px; }
 }
