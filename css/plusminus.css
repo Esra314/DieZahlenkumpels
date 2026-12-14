@@ -40,7 +40,7 @@
 .laeufer { position: fixed; z-index: 90; display: flex; align-items: flex-end; transition: left .8s ease-in-out, top .8s ease-in-out, height .8s; pointer-events: none; }
 .laeufer img { height: 100%; animation: laufen .16s ease-in-out infinite alternate; }
 
-/* Lütfü isst */
+/* Lucas isst */
 .esser { position: fixed; z-index: 80; height: 20vh; left: 0; top: 0; opacity: 0; pointer-events: none; transition: left .5s ease-in-out, top .5s ease-in-out, opacity .2s; }
 .esser.da { opacity: 1; }
 .esser.kaut { animation: kauen .25s ease-in-out 2; }
@@ -93,7 +93,7 @@
   .wanderer { height: 13vh; bottom: 8vh; }
 }
 
-/* Minus: die Früchte über der zweiten Zahl zeigen, wie viele Lütfü essen will */
+/* Minus: die Früchte über der zweiten Zahl zeigen, wie viele Lucas essen will */
 .obstfeld .obst.zum-essen { opacity: .75; outline: .35vh dashed var(--dunkel); outline-offset: .2vh; border-radius: 50%; }
 .obstfeld .obst.zaehlt { animation: zaehlen .6s ease-out; }
 @keyframes zaehlen { 0% { transform: scale(1); } 40% { transform: scale(1.45); filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px #FFD21F); } 100% { transform: scale(1); } }

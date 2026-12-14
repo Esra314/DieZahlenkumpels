@@ -35,8 +35,8 @@
     const anzahl = n === 1 ? name.einer : K.t("zahlwoerter")[n] + " " + name.viele;
     return K.t("spiele.obstkorb.auftrag", { zahl: K.t("zahlnamen")[n], anzahl: anzahl });
   }
-  // Alle Sätze spricht Lütfü. Die Zahlen sind nur zu sehen.
-  function stimmeAuftrag() { K.sprich(auftragsText(state.ziel, state.obst), ["stimmen/luetfue-obst-" + state.ziel + ".mp3"]); }
+  // Alle Sätze spricht Lucas. Die Zahlen sind nur zu sehen.
+  function stimmeAuftrag() { K.sprich(auftragsText(state.ziel, state.obst), ["stimmen/lucas-obst-" + state.ziel + ".mp3"]); }
   function zeigeAuftrag() {
     const n = state.ziel;
     const zahl = $("auftrag-zahl");
@@ -159,10 +159,10 @@
     $("korb-inhalt").appendChild(el);
     if (neu && !still) {
       const anzahl = $("korb-inhalt").children.length;
-      // Ding wird mit jeder Frucht höher (Datei 1 bis 10), danach zählt Lütfü
+      // Ding wird mit jeder Frucht höher (Datei 1 bis 10), danach zählt Lucas
       const ding = "zaehl-ding-" + Math.min(anzahl, 10) + ".mp3";
       K.spiele(ding);
-      if (anzahl <= 10) setTimeout(function () { const w = K.t("zahlwoerter")[anzahl]; K.sprich(w.charAt(0).toUpperCase() + w.slice(1) + "!", ["stimmen/luetfue-zahl-" + anzahl + ".mp3"]); }, 250);
+      if (anzahl <= 10) setTimeout(function () { const w = K.t("zahlwoerter")[anzahl]; K.sprich(w.charAt(0).toUpperCase() + w.slice(1) + "!", ["stimmen/lucas-zahl-" + anzahl + ".mp3"]); }, 250);
       zaehlerZeigen(true);
     }
   }
@@ -189,10 +189,10 @@
     $("figur").classList.add("huepft");
     sterne();
     konfetti();
-    // Jubel: Tada + Klatschen gleichzeitig, dann Lütfü „Juhu!“ und „Super! Genau …!“
+    // Jubel: Tada + Klatschen gleichzeitig, dann Lucas „Juhu!“ und „Super! Genau …!“
     K.spiele("klatschen.mp3");
     K.spiele("jingle-geschafft.mp3");
-    K.sprich(K.t("spiele.obstkorb.juhu") + " " + $("auftrag-text").textContent, ["stimmen/luetfue-juhu.mp3", "stimmen/luetfue-richtig-" + n + ".mp3"]);
+    K.sprich(K.t("spiele.obstkorb.juhu") + " " + $("auftrag-text").textContent, ["stimmen/lucas-juhu.mp3", "stimmen/lucas-richtig-" + n + ".mp3"]);
     setTimeout(function () {
       $("erzaehler").classList.remove("huepft");
       $("figur").classList.remove("huepft");
@@ -209,7 +209,7 @@
     $("ziggy").classList.add("da");
     $("korb").classList.remove("nein"); void $("korb").offsetWidth; $("korb").classList.add("nein");
     K.spiele("falsch-ups.mp3");   // Ziggys Ankunft ist zu hören
-    setTimeout(function () { K.sprich(K.t("spiele.obstkorb." + fall), ["stimmen/luetfue-" + fall.replace(/_/g, "-") + ".mp3"]); }, 1200);
+    setTimeout(function () { K.sprich(K.t("spiele.obstkorb." + fall), ["stimmen/lucas-" + fall.replace(/_/g, "-") + ".mp3"]); }, 1200);
     clearTimeout(ziggyTimer);
     ziggyTimer = setTimeout(function () {
       $("ziggy").classList.remove("da");

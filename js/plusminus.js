@@ -1,7 +1,7 @@
 /* Spiel: Plus und Minus
-   Leicht/Mittel: Obst über den Zahlen, darunter z. B. 3 + 2 = ?. Bei Minus kommt Lütfü
+   Leicht/Mittel: Obst über den Zahlen, darunter z. B. 3 + 2 = ?. Bei Minus kommt Lucas
    und isst die Früchte auf. Drei Zahlen kommen angelaufen, das Kind tippt das Ergebnis an.
-   Schwer: Zahlenweg 0–10. Das Kind tippt den Stein an, auf dem Lütfü landet.
+   Schwer: Zahlenweg 0–10. Das Kind tippt den Stein an, auf dem Lucas landet.
    Mathe-Regel: a, b und c (= a ± b) bestimmen alles, was zu sehen und zu hören ist.
    Ergebnis immer zwischen 0 und 10. */
 (function () {
@@ -57,17 +57,17 @@
   function frageStimme() {
     if (istGeschichte()) {
       // „Hier sind sieben Orangen. Wenn ich fünf esse, wie viele bleiben übrig?“
-      return K.sprich(frageText(), ["stimmen/luetfue-hier-sind.mp3", "stimmen/luetfue-wort-" + state.a + ".mp3",
-        "stimmen/luetfue-obst-" + state.art + "-viele.mp3", "stimmen/luetfue-wenn-ich.mp3",
-        state.b === 1 ? "stimmen/luetfue-obst-" + state.art + "-einer.mp3" : "stimmen/luetfue-wort-" + state.b + ".mp3",
-        "stimmen/luetfue-esse-wie-viele-bleiben.mp3"]);
+      return K.sprich(frageText(), ["stimmen/lucas-hier-sind.mp3", "stimmen/lucas-wort-" + state.a + ".mp3",
+        "stimmen/lucas-obst-" + state.art + "-viele.mp3", "stimmen/lucas-wenn-ich.mp3",
+        state.b === 1 ? "stimmen/lucas-obst-" + state.art + "-einer.mp3" : "stimmen/lucas-wort-" + state.b + ".mp3",
+        "stimmen/lucas-esse-wie-viele-bleiben.mp3"]);
     }
-    const anfang = STUFEN[state.stufe].weg ? "stimmen/luetfue-wo-landet-luetfue.mp3" : "stimmen/luetfue-wie-viel-ist.mp3";
-    return K.sprich(frageText(), [anfang, "stimmen/luetfue-wort-" + state.a + ".mp3",
-      "stimmen/luetfue-" + (state.op === "+" ? "plus" : "minus") + ".mp3", "stimmen/luetfue-wort-" + state.b + ".mp3"]);
+    const anfang = STUFEN[state.stufe].weg ? "stimmen/lucas-wo-landet-lucas.mp3" : "stimmen/lucas-wie-viel-ist.mp3";
+    return K.sprich(frageText(), [anfang, "stimmen/lucas-wort-" + state.a + ".mp3",
+      "stimmen/lucas-" + (state.op === "+" ? "plus" : "minus") + ".mp3", "stimmen/lucas-wort-" + state.b + ".mp3"]);
   }
   function zeigeFrage() { $("auftrag-text").textContent = frageText(); }
-  // Minus mit Obst wird als kleine Geschichte gefragt, bevor Lütfü isst
+  // Minus mit Obst wird als kleine Geschichte gefragt, bevor Lucas isst
   function istGeschichte() { return state.op === "-" && !STUFEN[state.stufe].weg; }
   function frageText() {
     const s = STUFEN[state.stufe];
@@ -108,11 +108,11 @@
     for (let i = 0; i < state.a; i++) $("obst-a").appendChild(frucht(art));
     for (let i = 0; i < state.b; i++) {
       const f = frucht(art);
-      if (state.op === "-") f.classList.add("zum-essen");   // so viele will Lütfü essen
+      if (state.op === "-") f.classList.add("zum-essen");   // so viele will Lucas essen
       $("obst-b").appendChild(f);
     }
 
-    // Erst fragen, das Kind rät – Lütfü isst erst nach der richtigen Antwort
+    // Erst fragen, das Kind rät – Lucas isst erst nach der richtigen Antwort
     frageStimme();
     zeigeAntworten();
   }
@@ -123,7 +123,7 @@
     return el;
   }
 
-  /* ---------- Lütfü isst b Früchte (die letzten von a) ---------- */
+  /* ---------- Lucas isst b Früchte (die letzten von a) ---------- */
   function setzeEsser(x, y) {
     const e = $("esser");
     e.style.left = (x - e.offsetWidth / 2) + "px";
@@ -135,7 +135,7 @@
     b.style.left = (x) + "px"; b.style.top = (y) + "px";
     b.classList.add("da");
   }
-  async function lütfüIsst(schnell) {
+  async function lucasIsst(schnell) {
     const t = schnell ? 0.55 : 1;
     const e = $("esser"), erz = $("erzaehler-bild").getBoundingClientRect();
     e.style.transition = "none";
@@ -163,7 +163,7 @@
     }
     const r = e.getBoundingClientRect();
     blase(K.t("spiele.plusminus.lecker"), r.left, r.top - 50);
-    K.sprich(K.t("spiele.plusminus.lecker"), ["stimmen/luetfue-lecker.mp3"]);
+    K.sprich(K.t("spiele.plusminus.lecker"), ["stimmen/lucas-lecker.mp3"]);
     await warte(1100 * t);
     $("esser-blase").classList.remove("da");
     setzeEsser(erz.left + erz.width / 2, erz.bottom);
@@ -200,8 +200,8 @@
     state.gesperrt = true;
     clearTimeout(ziggyTimer); $("ziggy").classList.remove("da");
     if (istGeschichte()) {
-      // Richtig geraten: jetzt isst Lütfü schnell die Früchte
-      await lütfüIsst(true);
+      // Richtig geraten: jetzt isst Lucas schnell die Früchte
+      await lucasIsst(true);
     }
     // Das Ergebnis läuft auf seinen Platz hinter dem =
     const ziel = $("figur-c");
@@ -226,9 +226,9 @@
     S.konfetti(); S.sterne();
     K.spiele("klatschen.mp3");
     K.spiele("jingle-geschafft.mp3");
-    K.sprich($("auftrag-text").textContent, [istGeschichte() ? "stimmen/luetfue-ja-richtig.mp3" : "stimmen/luetfue-juhu.mp3", "stimmen/luetfue-wort-" + state.a + ".mp3",
-      "stimmen/luetfue-" + (state.op === "+" ? "plus" : "minus") + ".mp3", "stimmen/luetfue-wort-" + state.b + ".mp3",
-      "stimmen/luetfue-ist.mp3", "stimmen/luetfue-wort-" + state.c + ".mp3"]);
+    K.sprich($("auftrag-text").textContent, [istGeschichte() ? "stimmen/lucas-ja-richtig.mp3" : "stimmen/lucas-juhu.mp3", "stimmen/lucas-wort-" + state.a + ".mp3",
+      "stimmen/lucas-" + (state.op === "+" ? "plus" : "minus") + ".mp3", "stimmen/lucas-wort-" + state.b + ".mp3",
+      "stimmen/lucas-ist.mp3", "stimmen/lucas-wort-" + state.c + ".mp3"]);
     await warte(3200);
     $("erzaehler").classList.remove("huepft");
     state.runde++;
@@ -245,7 +245,7 @@
     ziggyTimer = setTimeout(function () { $("ziggy").classList.remove("da"); }, 2000);
     if (STUFEN[state.stufe].weg) {
       $("auftrag-text").textContent = K.t("spiele.plusminus.nochmal");
-      setTimeout(function () { K.sprich(K.t("spiele.plusminus.nochmal"), ["stimmen/luetfue-nochmal.mp3"]); }, 1000);
+      setTimeout(function () { K.sprich(K.t("spiele.plusminus.nochmal"), ["stimmen/lucas-nochmal.mp3"]); }, 1000);
       setTimeout(function () { if (!state.gesperrt) zeigeFrage(); }, 2400);
       return;
     }
@@ -253,7 +253,7 @@
     state.gesperrt = true;
     $("auftrag-text").textContent = K.t("spiele.plusminus.nochmal_zaehlen");
     await warte(900);
-    await K.sprich(K.t("spiele.plusminus.nochmal_zaehlen"), ["stimmen/luetfue-nochmal-zaehlen.mp3"]);
+    await K.sprich(K.t("spiele.plusminus.nochmal_zaehlen"), ["stimmen/lucas-nochmal-zaehlen.mp3"]);
     await gemeinsamZaehlen($("obst-a"));
     await warte(400);
     await gemeinsamZaehlen($("obst-b"));
@@ -268,7 +268,7 @@
       f.classList.remove("zaehlt"); void f.offsetWidth; f.classList.add("zaehlt");
       K.spiele("zaehl-ding-" + Math.min(i + 1, 10) + ".mp3");
       const w = wort(i + 1);
-      K.sprich(w.charAt(0).toUpperCase() + w.slice(1), ["stimmen/luetfue-zahl-" + (i + 1) + ".mp3"]);
+      K.sprich(w.charAt(0).toUpperCase() + w.slice(1), ["stimmen/lucas-zahl-" + (i + 1) + ".mp3"]);
       await warte(700);
     }
   }
@@ -300,9 +300,9 @@
     clearTimeout(ziggyTimer); $("ziggy").classList.remove("da");
     st.classList.add("ziel");
     $("auftrag-text").textContent = K.t("spiele.plusminus.schritt");
-    K.sprich(K.t("spiele.plusminus.schritt"), ["stimmen/luetfue-schritt-fuer-schritt.mp3"]);
+    K.sprich(K.t("spiele.plusminus.schritt"), ["stimmen/lucas-schritt-fuer-schritt.mp3"]);
     await warte(700);
-    // Lütfü hüpft b Schritte, bei jedem Schritt ein Ding
+    // Lucas hüpft b Schritte, bei jedem Schritt ein Ding
     const richtung = state.op === "+" ? 1 : -1;
     for (let i = 1; i <= state.b; i++) {
       const w = $("wanderer");

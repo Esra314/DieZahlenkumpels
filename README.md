@@ -41,89 +41,89 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lied-alles-im-paar.mp3` | Alles im Paar | Gerade oder Ungerade oyunu için saklı |
 | `lied-hallo-ich-bin-die-eins.mp3` | Hallo, ich bin die Eins | Figuren / Hallo-oyunu için saklı |
 
-**Obst sammeln – Lütfü'nün cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lütfü söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
+**Obst sammeln – Lucas'ın cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lucas söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 
 | Dosya | Cümle |
 |---|---|
-| `luetfue-obst-0.mp3` | „Die Null möchte keine Orangen!“ |
-| `luetfue-obst-1.mp3` | „Die Eins möchte eine Birne!“ |
-| `luetfue-obst-2.mp3` | „Die Zwei möchte zwei Pflaumen!“ |
-| `luetfue-obst-3.mp3` | „Die Drei möchte drei Äpfel!“ |
-| `luetfue-obst-4.mp3` | „Die Vier möchte vier Erdbeeren!“ |
-| `luetfue-obst-5.mp3` | „Die Fünf möchte fünf Pflaumen!“ |
-| `luetfue-obst-6.mp3` | „Die Sechs möchte sechs Kirschen!“ |
-| `luetfue-obst-7.mp3` | „Die Sieben möchte sieben Birnen!“ |
-| `luetfue-obst-8.mp3` | „Die Acht möchte acht Orangen!“ |
-| `luetfue-obst-9.mp3` | „Die Neun möchte neun Kirschen!“ |
-| `luetfue-zahl-1.mp3` | „Eins!“ |
-| `luetfue-zahl-2.mp3` | „Zwei!“ |
-| `luetfue-zahl-3.mp3` | „Drei!“ |
-| `luetfue-zahl-4.mp3` | „Vier!“ |
-| `luetfue-zahl-5.mp3` | „Fünf!“ |
-| `luetfue-zahl-6.mp3` | „Sechs!“ |
-| `luetfue-zahl-7.mp3` | „Sieben!“ |
-| `luetfue-zahl-8.mp3` | „Acht!“ |
-| `luetfue-zahl-9.mp3` | „Neun!“ |
-| `luetfue-zahl-10.mp3` | „Zehn!“ |
-| `luetfue-juhu.mp3` | „Juhu!“ (sevinç çığlığı, her doğru cevapta) |
-| `luetfue-richtig-0.mp3` | „Super! Null – gar nichts!“ |
-| `luetfue-richtig-1.mp3` | „Super! Genau eins!“ |
-| `luetfue-richtig-2.mp3` | „Super! Genau zwei!“ |
-| `luetfue-richtig-3.mp3` | „Super! Genau drei!“ |
-| `luetfue-richtig-4.mp3` | „Super! Genau vier!“ |
-| `luetfue-richtig-5.mp3` | „Super! Genau fünf!“ |
-| `luetfue-richtig-6.mp3` | „Super! Genau sechs!“ |
-| `luetfue-richtig-7.mp3` | „Super! Genau sieben!“ |
-| `luetfue-richtig-8.mp3` | „Super! Genau acht!“ |
-| `luetfue-richtig-9.mp3` | „Super! Genau neun!“ |
-| `luetfue-zu-wenig.mp3` | „Das sind zu wenig. Zähl noch mal!“ |
-| `luetfue-zu-viel.mp3` | „Das sind zu viele. Zähl noch mal!“ |
-| `luetfue-korb-leer.mp3` | „Der Korb ist noch leer.“ |
-| `luetfue-zu-viel-null.mp3` | „Null heißt: gar nichts!“ |
+| `lucas-obst-0.mp3` | „Die Null möchte keine Orangen!“ |
+| `lucas-obst-1.mp3` | „Die Eins möchte eine Birne!“ |
+| `lucas-obst-2.mp3` | „Die Zwei möchte zwei Pflaumen!“ |
+| `lucas-obst-3.mp3` | „Die Drei möchte drei Äpfel!“ |
+| `lucas-obst-4.mp3` | „Die Vier möchte vier Erdbeeren!“ |
+| `lucas-obst-5.mp3` | „Die Fünf möchte fünf Pflaumen!“ |
+| `lucas-obst-6.mp3` | „Die Sechs möchte sechs Kirschen!“ |
+| `lucas-obst-7.mp3` | „Die Sieben möchte sieben Birnen!“ |
+| `lucas-obst-8.mp3` | „Die Acht möchte acht Orangen!“ |
+| `lucas-obst-9.mp3` | „Die Neun möchte neun Kirschen!“ |
+| `lucas-zahl-1.mp3` | „Eins!“ |
+| `lucas-zahl-2.mp3` | „Zwei!“ |
+| `lucas-zahl-3.mp3` | „Drei!“ |
+| `lucas-zahl-4.mp3` | „Vier!“ |
+| `lucas-zahl-5.mp3` | „Fünf!“ |
+| `lucas-zahl-6.mp3` | „Sechs!“ |
+| `lucas-zahl-7.mp3` | „Sieben!“ |
+| `lucas-zahl-8.mp3` | „Acht!“ |
+| `lucas-zahl-9.mp3` | „Neun!“ |
+| `lucas-zahl-10.mp3` | „Zehn!“ |
+| `lucas-juhu.mp3` | „Juhu!“ (sevinç çığlığı, her doğru cevapta) |
+| `lucas-richtig-0.mp3` | „Super! Null – gar nichts!“ |
+| `lucas-richtig-1.mp3` | „Super! Genau eins!“ |
+| `lucas-richtig-2.mp3` | „Super! Genau zwei!“ |
+| `lucas-richtig-3.mp3` | „Super! Genau drei!“ |
+| `lucas-richtig-4.mp3` | „Super! Genau vier!“ |
+| `lucas-richtig-5.mp3` | „Super! Genau fünf!“ |
+| `lucas-richtig-6.mp3` | „Super! Genau sechs!“ |
+| `lucas-richtig-7.mp3` | „Super! Genau sieben!“ |
+| `lucas-richtig-8.mp3` | „Super! Genau acht!“ |
+| `lucas-richtig-9.mp3` | „Super! Genau neun!“ |
+| `lucas-zu-wenig.mp3` | „Das sind zu wenig. Zähl noch mal!“ |
+| `lucas-zu-viel.mp3` | „Das sind zu viele. Zähl noch mal!“ |
+| `lucas-korb-leer.mp3` | „Der Korb ist noch leer.“ |
+| `lucas-zu-viel-null.mp3` | „Null heißt: gar nichts!“ |
 
 Ziggy'nin „Ups!“ sesi efektlerdeki `falsch-ups.mp3` dosyasıdır.
 
 
-**Plus und Minus – Lütfü'nün cümleleri.** Cümleler parça parça birleşiyor: „Wie viel ist“ + „drei“ + „plus“ + „zwei“. Eksi soru küçük bir hikâye: „Hier sind“ + „sieben“ + „Orangen“ + „Wenn ich“ + „fünf“ + „esse, wie viele bleiben übrig?“. Doğru cevapta: „Juhu!“ + „drei“ + „plus“ + „zwei“ + „ist“ + „fünf“. Bu yüzden her parçayı ayrı ve aynı tonda kaydetmek iyi olur.
+**Plus und Minus – Lucas'ın cümleleri.** Cümleler parça parça birleşiyor: „Wie viel ist“ + „drei“ + „plus“ + „zwei“. Eksi soru küçük bir hikâye: „Hier sind“ + „sieben“ + „Orangen“ + „Wenn ich“ + „fünf“ + „esse, wie viele bleiben übrig?“. Doğru cevapta: „Juhu!“ + „drei“ + „plus“ + „zwei“ + „ist“ + „fünf“. Bu yüzden her parçayı ayrı ve aynı tonda kaydetmek iyi olur.
 
 | Dosya | Cümle |
 |---|---|
-| `luetfue-wie-viel-ist.mp3` | „Wie viel ist …“ |
-| `luetfue-wo-landet-luetfue.mp3` | „Wo landet Lütfü? …“ |
-| `luetfue-plus.mp3` | „plus“ |
-| `luetfue-minus.mp3` | „minus“ |
-| `luetfue-ist.mp3` | „ist“ |
-| `luetfue-wort-0.mp3` | „null“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-wort-1.mp3` | „eins“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-wort-2.mp3` | „zwei“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-wort-3.mp3` | „drei“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-wort-4.mp3` | „vier“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-wort-5.mp3` | „fünf“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-wort-6.mp3` | „sechs“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-wort-7.mp3` | „sieben“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-wort-8.mp3` | „acht“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-wort-9.mp3` | „neun“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-wort-10.mp3` | „zehn“ (sakin, soru içinde söylenir gibi) |
-| `luetfue-hier-sind.mp3` | „Hier sind …“ |
-| `luetfue-wenn-ich.mp3` | „Wenn ich …“ |
-| `luetfue-esse-wie-viele-bleiben.mp3` | „… esse, wie viele bleiben übrig?“ |
-| `luetfue-obst-apfel-viele.mp3` | „Äpfel“ |
-| `luetfue-obst-apfel-einer.mp3` | „einen Apfel“ |
-| `luetfue-obst-birne-viele.mp3` | „Birnen“ |
-| `luetfue-obst-birne-einer.mp3` | „eine Birne“ |
-| `luetfue-obst-pflaume-viele.mp3` | „Pflaumen“ |
-| `luetfue-obst-pflaume-einer.mp3` | „eine Pflaume“ |
-| `luetfue-obst-erdbeere-viele.mp3` | „Erdbeeren“ |
-| `luetfue-obst-erdbeere-einer.mp3` | „eine Erdbeere“ |
-| `luetfue-obst-orange-viele.mp3` | „Orangen“ |
-| `luetfue-obst-orange-einer.mp3` | „eine Orange“ |
-| `luetfue-obst-kirsche-viele.mp3` | „Kirschen“ |
-| `luetfue-obst-kirsche-einer.mp3` | „eine Kirsche“ |
-| `luetfue-lecker.mp3` | „Mmmh, lecker!“ |
-| `luetfue-nochmal.mp3` | „Versuch es noch mal!“ (sayı yolunda) |
-| `luetfue-nochmal-zaehlen.mp3` | „Hmm, wollen wir nochmal zählen?“ |
-| `luetfue-ja-richtig.mp3` | „Ja, richtig!“ (eksi hikâyede, sonra „sieben minus fünf ist zwei“ parçaları) |
-| `luetfue-schritt-fuer-schritt.mp3` | „Schritt für Schritt!“ |
+| `lucas-wie-viel-ist.mp3` | „Wie viel ist …“ |
+| `lucas-wo-landet-lucas.mp3` | „Wo landet Lucas? …“ |
+| `lucas-plus.mp3` | „plus“ |
+| `lucas-minus.mp3` | „minus“ |
+| `lucas-ist.mp3` | „ist“ |
+| `lucas-wort-0.mp3` | „null“ (sakin, soru içinde söylenir gibi) |
+| `lucas-wort-1.mp3` | „eins“ (sakin, soru içinde söylenir gibi) |
+| `lucas-wort-2.mp3` | „zwei“ (sakin, soru içinde söylenir gibi) |
+| `lucas-wort-3.mp3` | „drei“ (sakin, soru içinde söylenir gibi) |
+| `lucas-wort-4.mp3` | „vier“ (sakin, soru içinde söylenir gibi) |
+| `lucas-wort-5.mp3` | „fünf“ (sakin, soru içinde söylenir gibi) |
+| `lucas-wort-6.mp3` | „sechs“ (sakin, soru içinde söylenir gibi) |
+| `lucas-wort-7.mp3` | „sieben“ (sakin, soru içinde söylenir gibi) |
+| `lucas-wort-8.mp3` | „acht“ (sakin, soru içinde söylenir gibi) |
+| `lucas-wort-9.mp3` | „neun“ (sakin, soru içinde söylenir gibi) |
+| `lucas-wort-10.mp3` | „zehn“ (sakin, soru içinde söylenir gibi) |
+| `lucas-hier-sind.mp3` | „Hier sind …“ |
+| `lucas-wenn-ich.mp3` | „Wenn ich …“ |
+| `lucas-esse-wie-viele-bleiben.mp3` | „… esse, wie viele bleiben übrig?“ |
+| `lucas-obst-apfel-viele.mp3` | „Äpfel“ |
+| `lucas-obst-apfel-einer.mp3` | „einen Apfel“ |
+| `lucas-obst-birne-viele.mp3` | „Birnen“ |
+| `lucas-obst-birne-einer.mp3` | „eine Birne“ |
+| `lucas-obst-pflaume-viele.mp3` | „Pflaumen“ |
+| `lucas-obst-pflaume-einer.mp3` | „eine Pflaume“ |
+| `lucas-obst-erdbeere-viele.mp3` | „Erdbeeren“ |
+| `lucas-obst-erdbeere-einer.mp3` | „eine Erdbeere“ |
+| `lucas-obst-orange-viele.mp3` | „Orangen“ |
+| `lucas-obst-orange-einer.mp3` | „eine Orange“ |
+| `lucas-obst-kirsche-viele.mp3` | „Kirschen“ |
+| `lucas-obst-kirsche-einer.mp3` | „eine Kirsche“ |
+| `lucas-lecker.mp3` | „Mmmh, lecker!“ |
+| `lucas-nochmal.mp3` | „Versuch es noch mal!“ (sayı yolunda) |
+| `lucas-nochmal-zaehlen.mp3` | „Hmm, wollen wir nochmal zählen?“ |
+| `lucas-ja-richtig.mp3` | „Ja, richtig!“ (eksi hikâyede, sonra „sieben minus fünf ist zwei“ parçaları) |
+| `lucas-schritt-fuer-schritt.mp3` | „Schritt für Schritt!“ |
 
 Yeme sesi `mampf.mp3` şimdilik benim ürettiğim kısa bir ısırma sesi.
 

@@ -59,16 +59,21 @@
     });
   }
 
-  /* ---------- Lütfü spricht ----------
+  /* ---------- Lucas spricht ----------
      Zuerst die Aufnahmen aus sounds/stimmen/. Fehlt die erste Datei, liest der Browser
      den Text mit einer deutschen Stimme vor. Sobald die Aufnahmen da sind, werden sie
      automatisch benutzt – ohne Änderung am Code. */
   const tts = window.speechSynthesis;
-  let deStimme = null;
+  let deStimme = null, istMaennlich = false;
   function waehleStimme() {
     if (!tts) return;
     const alle = tts.getVoices().filter(function (v) { return /^de(-|_|$)/i.test(v.lang); });
-    deStimme = alle.find(function (v) { return /google|natural|neural|anna|petra|katja|helena/i.test(v.name); }) || alle[0] || null;
+    // Lucas ist ein Junge: zuerst männliche deutsche Stimmen (die Namen hängen vom Gerät ab)
+    const maennlich = /markus|yannick|stefan|conrad|klaus|hans|jonas|florian|killian|christoph|ralf|male|mann/i;
+    istMaennlich = false;
+    deStimme = alle.find(function (v) { return maennlich.test(v.name); }) || null;
+    if (deStimme) istMaennlich = true;
+    else deStimme = alle.find(function (v) { return /google|natural|neural/i.test(v.name); }) || alle[0] || null;
   }
   if (tts) { waehleStimme(); tts.addEventListener && tts.addEventListener("voiceschanged", waehleStimme); }
   function vorlesen(text) {
@@ -77,7 +82,7 @@
       tts.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "de-DE"; if (deStimme) u.voice = deStimme;
-      u.rate = 0.9; u.pitch = 1.25; u.volume = einst.effektLaut;
+      u.rate = 0.9; u.pitch = istMaennlich ? 1.2 : 0.85;   // ohne Männerstimme etwas tiefer u.volume = einst.effektLaut;
       const sicher = setTimeout(function () { fertig(true); }, 1500 + text.length * 120);
       u.onend = u.onerror = function () { clearTimeout(sicher); fertig(true); };
       tts.speak(u);

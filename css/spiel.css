@@ -1,4 +1,4 @@
-/* Gemeinsame Spiel-Bausteine: Bildschirme, Stufenwahl, Lütfü, Ziggy, Konfetti, Ende */
+/* Gemeinsame Spiel-Bausteine: Bildschirme, Stufenwahl, Lucas, Ziggy, Konfetti, Ende */
 body { overflow: hidden; touch-action: none; }
 .bildschirm { position: fixed; inset: 0; display: none; }
 .bildschirm.aktiv { display: flex; }
@@ -25,7 +25,7 @@ body { overflow: hidden; touch-action: none; }
 
 #spiel { background: var(--himmel) center bottom / cover no-repeat; }
 
-/* Lütfü (Erzähler) mit Sprechblase */
+/* Lucas (Erzähler) mit Sprechblase */
 .erzaehler { position: absolute; left: 43vw; right: 2vw; top: 11vh; height: 30vh; display: flex; align-items: flex-start; gap: 10px; pointer-events: none; z-index: 10; }
 .erzaehler > img { height: 88%; position: relative; z-index: 1; transform-origin: 50% 100%; animation: wackeln 2.8s ease-in-out infinite; }
 .erzaehler.huepft > img { animation: huepfen .5s ease-out 3; }
@@ -72,7 +72,7 @@ body { overflow: hidden; touch-action: none; }
 .obst-bild { display: block; width: 100%; height: 100%; pointer-events: none; }
 .obst-bild img, .obst-bild svg { width: 100%; height: 100%; display: block; object-fit: contain; }
 
-/* Lütfü steht auf einer kleinen Wolke */
+/* Lucas steht auf einer kleinen Wolke */
 .erzaehler::before {
   content: ""; position: absolute; left: calc(-1 * var(--wolke-rand, 2vh)); bottom: -1vh;
   width: calc(var(--lucas-breite, 22vh)); height: 7vh; background: #fff; border: 4px solid var(--dunkel);
@@ -89,7 +89,7 @@ body { overflow: hidden; touch-action: none; }
   .reaktion { height: 30vh; }
 }
 
-/* Nochmal hören: Lautsprecher in Lütfüs Sprechblase */
+/* Nochmal hören: Lautsprecher in Lucas’ Sprechblase */
 .nochmal-hoeren { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--sonne); border: 4px solid var(--dunkel);
   display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 var(--dunkel); }
 .nochmal-hoeren svg { width: 60%; height: 60%; }
