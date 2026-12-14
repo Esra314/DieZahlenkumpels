@@ -6,7 +6,10 @@
     "musik_an": "Musik an",
     "musik_aus": "Musik aus",
     "zurueck": "Zurück",
-    "spielen": "Spielen"
+    "spielen": "Spielen",
+    "lautstaerke": "Lautstärke",
+    "musik_lautstaerke": "Musik-Lautstärke",
+    "effekte_lautstaerke": "Geräusche-Lautstärke"
   },
   "zahlwoerter": [
     "null",

@@ -29,7 +29,7 @@
 
   /* ---------- Ton ---------- */
   const SPEICHER = "zk-einstellungen-2";
-  let einst = { effekte: true, musik: true };   // Titelsong läuft standardmäßig (startet nach der ersten Berührung)
+  let einst = { effekte: true, musik: true, effektLaut: 1, musikLaut: 0.3 };   // Titelsong läuft standardmäßig (startet nach der ersten Berührung)
   try { Object.assign(einst, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch (e) {}
   function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(einst)); } catch (e) {} }
 
@@ -50,6 +50,7 @@
     return new Promise(function (fertig) {
       if (!einst.effekte || fehlt[pfad]) return fertig();
       const a = holeAudio(pfad).cloneNode();
+      a.volume = einst.effektLaut;
       a.addEventListener("ended", fertig);
       a.addEventListener("error", function () { fehlt[pfad] = true; fertig(); });
       const p = a.play();
@@ -67,8 +68,9 @@
     if (einst.musik) {
       if (!musik) {
         musik = new Audio(BASIS + "sounds/" + (document.body.dataset.musik || "musik-titelsong.mp3"));
-        musik.loop = true; musik.volume = 0.3;
+        musik.loop = true;
       }
+      musik.volume = einst.musikLaut;
       const p = musik.play(); if (p && p.catch) p.catch(function () {});
     } else if (musik) {
       musik.pause();
@@ -79,6 +81,7 @@
   const SVG_TON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>';
   const SVG_STUMM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.9-2.9-1.4-1.4-2.9 2.9-2.9-2.9-1.4 1.4 2.9 2.9-2.9 2.9 1.4 1.4 2.9-2.9 2.9 2.9 1.4-1.4z"/></svg>';
   const SVG_MUSIK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>';
+  const SVG_REGLER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>';
   const SVG_ZURUECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>';
 
   function baueLeiste(optionen) {
@@ -102,10 +105,33 @@
       musikKnopf.setAttribute("aria-label", t(einst.musik ? "site.musik_aus" : "site.musik_an"));
       musikKnopf.classList.toggle("aus", !einst.musik);
     }
-    tonKnopf.addEventListener("click", function () { einst.effekte = !einst.effekte; speichern(); zeichnen(); });
-    musikKnopf.addEventListener("click", function () { einst.musik = !einst.musik; speichern(); zeichnen(); musikAktualisieren(); });
+    tonKnopf.addEventListener("click", function () { einst.effekte = !einst.effekte; if (einst.effekte && !einst.effektLaut) einst.effektLaut = 1; speichern(); zeichnen(); });
+    musikKnopf.addEventListener("click", function () { einst.musik = !einst.musik; if (einst.musik && !einst.musikLaut) einst.musikLaut = 0.3; speichern(); zeichnen(); musikAktualisieren(); });
     zeichnen();
-    rechts.append(musikKnopf, tonKnopf);
+    // Lautstärke-Regler: hinter einem eigenen Knopf, damit Kinder nicht aus Versehen daran drehen
+    const reglerKnopf = document.createElement("button"); reglerKnopf.className = "knopf rund klein";
+    reglerKnopf.innerHTML = SVG_REGLER; reglerKnopf.setAttribute("aria-label", t("site.lautstaerke"));
+    const panel = document.createElement("div"); panel.className = "laut-panel"; panel.hidden = true;
+    function regler(icon, schluessel, wert, aendern) {
+      const zeile = document.createElement("label"); zeile.className = "laut-zeile";
+      const r = document.createElement("input"); r.type = "range"; r.min = 0; r.max = 100; r.step = 5;
+      r.value = Math.round(wert * 100); r.setAttribute("aria-label", t(schluessel));
+      r.addEventListener("input", function () { aendern(r.value / 100); speichern(); zeichnen(); });
+      zeile.innerHTML = icon; zeile.appendChild(r);
+      return zeile;
+    }
+    panel.append(
+      regler(SVG_MUSIK, "site.musik_lautstaerke", einst.musikLaut, function (v) {
+        einst.musikLaut = v; einst.musik = v > 0; if (musik) musik.volume = v; musikAktualisieren(); }),
+      regler(SVG_TON, "site.effekte_lautstaerke", einst.effektLaut, function (v) {
+        einst.effektLaut = v; einst.effekte = v > 0; })
+    );
+    reglerKnopf.addEventListener("click", function () { panel.hidden = !panel.hidden; });
+    document.addEventListener("pointerdown", function (e) {
+      if (!panel.hidden && !panel.contains(e.target) && !reglerKnopf.contains(e.target)) panel.hidden = true;
+    });
+    rechts.append(reglerKnopf, musikKnopf, tonKnopf);
+    leiste.appendChild(panel);
     leiste.append(links, rechts);
     document.body.appendChild(leiste);
     // Musik darf erst nach einer Berührung starten (Browser-Regel)
