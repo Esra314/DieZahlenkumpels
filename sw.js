@@ -1,6 +1,6 @@
 /* Die Zahlenkumpels – Service Worker für Offline-Betrieb.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden. */
-const VERSION = "zk-v8";
+const VERSION = "zk-v9";
 const DATEIEN = [
   "./",
   "./index.html",
@@ -47,9 +47,10 @@ const DATEIEN = [
   "./hintergruende/haus-6.jpg",
   "./hintergruende/haus-7.jpg",
   "./hintergruende/haus-8.jpg",
-  "./hintergruende/haus-9.jpg"
+  "./hintergruende/haus-9.jpg",
+  "./video/intro-bild.jpg"
 ];
-// Töne werden mitgespeichert, sobald sie einmal abgespielt wurden.
+// Töne werden mitgespeichert, sobald sie einmal abgespielt wurden. Das Intro-Video wird nicht vorab geladen.
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(DATEIEN); }).then(function () { return self.skipWaiting(); }));

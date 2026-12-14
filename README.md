@@ -14,6 +14,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
 | `schrift/` | Lilita One yazı tipi (SIL Open Font License, `OFL-LilitaOne.txt`) |
+| `video/` | Intro videosu (`intro.mp4`, telefonlar için 32 MB'tan 11 MB'a küçültüldü) ve kapak resmi |
 | `lang/de.json` | Bütün Almanca metinler |
 | `js/kumpels.js` | Ortak kod: metinler, ses düğmeleri, çevrimdışı çalışma |
 | `manifest.webmanifest`, `sw.js` | PWA (uygulama olarak yükleme ve çevrimdışı) |

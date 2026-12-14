@@ -11,21 +11,83 @@
   <link rel="apple-touch-icon" href="bilder/icon-192.png">
   <link rel="stylesheet" href="css/basis.css">
   <style>
-    /* Vorläufige Startseite – das endgültige Design kommt in Schritt 1 */
-    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh;
-      background: linear-gradient(var(--himmel) 0 64%, var(--boden) 64% 100%); padding: 90px 16px 24px; }
-    h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 5.5rem); color: #fff; -webkit-text-stroke: 4px var(--dunkel); paint-order: stroke fill; text-shadow: 0 6px 0 var(--dunkel); text-align: center; }
+    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5vh;
+      background: linear-gradient(var(--himmel) 0 64%, var(--boden) 64% 100%) fixed; padding: 90px 16px 24px; overflow-x: hidden; }
+    h1 { margin: 0; }
     h1 img.logo { width: min(90vw, 720px); height: auto; display: block; }
-    .lucas { height: 40vh; animation: winken 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
-    .spielen { font-size: 2.4rem; padding: .35em 1.4em; }
+    .buehne { display: flex; align-items: flex-end; justify-content: center; gap: 1vw; height: min(38vh, 17vw); max-width: 100%; }
+    @media (max-width: 600px) { .buehne { height: min(34vh, 42vw); } body { background: linear-gradient(var(--himmel) 0 58%, var(--boden) 58% 100%) fixed; } }
+    .buehne img { height: 72%; transform-origin: 50% 100%; animation: wackeln 2.4s ease-in-out infinite; }
+    .buehne img.lucas { height: 100%; animation: winken 1.6s ease-in-out infinite; }
+    .buehne img:nth-child(1) { animation-delay: .3s; } .buehne img:nth-child(2) { animation-delay: .9s; }
+    .buehne img:nth-child(4) { animation-delay: .6s; } .buehne img:nth-child(5) { animation-delay: 1.2s; }
+    .knoepfe { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .spielen { font-size: 2.6rem; padding: .35em 1.6em; }
+    .intro-knopf { font-size: 1.3rem; }
     @keyframes winken { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @keyframes wackeln { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    @media (max-width: 600px) { .buehne img:nth-child(1), .buehne img:nth-child(5) { display: none; } }
+
+    /* Intro: erst nach einer Berührung, mit Ton, jederzeit überspringbar */
+    .intro { position: fixed; inset: 0; z-index: 200; background: #000; display: flex; align-items: center; justify-content: center; }
+    .intro[hidden] { display: none; }
+    .intro video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .intro .start-tippen { position: absolute; inset: 0; border: 0; background: rgba(0,0,0,.25); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #fff;
+      font-family: var(--titel); font-size: clamp(1.6rem, 5vw, 2.6rem); -webkit-text-stroke: 2px var(--dunkel); paint-order: stroke fill; }
+    .intro .start-tippen .play { width: 140px; height: 140px; border-radius: 50%; background: var(--gruen); border: 6px solid var(--dunkel);
+      box-shadow: 0 8px 0 var(--dunkel); display: flex; align-items: center; justify-content: center; animation: pochen 1.2s ease-in-out infinite; }
+    .intro .start-tippen .play svg { width: 60%; height: 60%; margin-left: 8%; }
+    .intro .start-tippen[hidden] { display: none; }
+    .intro .ueberspringen { position: absolute; right: 16px; bottom: 16px; z-index: 2; }
+    @keyframes pochen { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
   </style>
 </head>
 <body>
   <h1><img class="logo" src="bilder/logo.png" alt="Die Zahlenkumpels"></h1>
-  <img class="lucas" src="bilder/figuren/lucas.png" alt="Lucas">
-  <a class="knopf gruen spielen" href="spiele/index.html" data-text="site.spielen">Spielen</a>
+  <div class="buehne" aria-hidden="true">
+    <img src="bilder/figuren/zahl-1.png" alt="">
+    <img src="bilder/figuren/zahl-3.png" alt="">
+    <img class="lucas" src="bilder/figuren/lucas.png" alt="Lütfü">
+    <img src="bilder/figuren/zahl-5.png" alt="">
+    <img src="bilder/figuren/zahl-8.png" alt="">
+  </div>
+  <div class="knoepfe">
+    <a class="knopf gruen spielen" href="spiele/index.html" data-text="start.spielen">Spielen</a>
+    <button class="knopf gelb intro-knopf" id="intro-oeffnen" data-text="start.intro_ansehen">Intro ansehen</button>
+  </div>
+
+  <div class="intro" id="intro" hidden>
+    <video id="intro-video" src="video/intro.mp4" poster="video/intro-bild.jpg" playsinline preload="none"></video>
+    <button class="start-tippen" id="intro-start">
+      <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="#222" stroke-width="1.5" stroke-linejoin="round" d="M7 4l13 8-13 8z"/></svg></span>
+      <span data-text="start.intro_tippen">Tippen zum Starten</span>
+    </button>
+    <button class="knopf ueberspringen" id="intro-weg" data-text="start.ueberspringen">Überspringen</button>
+  </div>
+
   <script src="js/kumpels.js"></script>
-  <script>Kumpels.ladeTexte("de").then(function () { Kumpels.baueLeiste(); });</script>
+  <script>
+    (function () {
+      const intro = document.getElementById("intro"), video = document.getElementById("intro-video");
+      function zeigeIntro() { Kumpels.musikSperre(true); intro.hidden = false; document.getElementById("intro-start").hidden = false; video.currentTime = 0; }
+      function schliesseIntro() {
+        video.pause(); intro.hidden = true; Kumpels.musikSperre(false);
+        try { sessionStorage.setItem("zk-intro-gesehen", "1"); } catch (e) {}
+      }
+      document.getElementById("intro-start").addEventListener("click", function () {
+        this.hidden = true;
+        video.muted = false;
+        const p = video.play(); if (p && p.catch) p.catch(function () {});
+      });
+      document.getElementById("intro-weg").addEventListener("click", schliesseIntro);
+      video.addEventListener("ended", schliesseIntro);
+      document.getElementById("intro-oeffnen").addEventListener("click", zeigeIntro);
+      // Beim ersten Besuch in dieser Sitzung erscheint das Intro (startet erst nach einer Berührung)
+      let gesehen = false; try { gesehen = sessionStorage.getItem("zk-intro-gesehen") === "1"; } catch (e) {}
+      if (!gesehen) zeigeIntro();
+      Kumpels.ladeTexte("de").then(function () { Kumpels.baueLeiste(); });
+    })();
+  </script>
 </body>
 </html>

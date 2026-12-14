@@ -99,9 +99,11 @@
   }
   function vorladen(liste) { liste.forEach(holeAudio); }
 
-  let musik = null;
+  let musik = null, musikGesperrt = false;
+  // Während ein Video läuft, schweigt die Hintergrundmusik
+  function musikSperre(an) { musikGesperrt = an; if (an && musik) musik.pause(); else musikAktualisieren(); }
   function musikAktualisieren() {
-    if (einst.musik) {
+    if (einst.musik && !musikGesperrt) {
       if (!musik) {
         musik = new Audio(BASIS + "sounds/" + (document.body.dataset.musik || "musik-titelsong.mp3"));
         musik.loop = true;
@@ -185,6 +187,6 @@
     BASIS: BASIS, ZAHLFARBEN: ZAHLFARBEN,
     ladeTexte: ladeTexte, t: t,
     spiele: spiele, spieleNacheinander: spieleNacheinander, sprich: sprich, vorlesen: vorlesen, vorladen: vorladen,
-    baueLeiste: baueLeiste
+    baueLeiste: baueLeiste, musikSperre: musikSperre
   };
 })();

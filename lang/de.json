@@ -112,5 +112,11 @@
       "einer": "eine Kirsche",
       "viele": "Kirschen"
     }
+  },
+  "start": {
+    "intro_tippen": "Tippen zum Starten",
+    "ueberspringen": "Überspringen",
+    "intro_ansehen": "Intro ansehen",
+    "spielen": "Spielen"
   }
 }
