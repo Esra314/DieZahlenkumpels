@@ -1,0 +1,62 @@
+@font-face {
+  font-family: "Lilita One";
+  src: url("../schrift/LilitaOne.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --himmel: #C4E0EC;
+  --boden: #F7C59F;
+  --sonne: #F7EC7E;
+  --dunkel: #2b2b2b;
+  --gruen: #5cc85c;
+  --knopf: 72px;
+  --titel: "Lilita One", "Poppins", system-ui, sans-serif;
+  --text: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--text);
+  color: var(--dunkel);
+  background: var(--himmel);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+h1, h2, .titel { font-family: var(--titel); font-weight: 400; letter-spacing: .5px; }
+img { -webkit-user-drag: none; user-drag: none; }
+
+/* Große, runde Knöpfe (min. 64 px) */
+.knopf {
+  min-width: var(--knopf); min-height: var(--knopf);
+  border: 4px solid var(--dunkel); border-radius: 999px;
+  background: #fff; color: var(--dunkel);
+  font-family: var(--titel); font-size: 1.6rem;
+  padding: .3em 1em; cursor: pointer;
+  box-shadow: 0 6px 0 var(--dunkel);
+  transition: transform .08s, box-shadow .08s;
+  display: inline-flex; align-items: center; justify-content: center; gap: .4em;
+  text-decoration: none;
+}
+.knopf:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--dunkel); }
+.knopf.rund { padding: 0; width: var(--knopf); height: var(--knopf); font-size: 2rem; }
+.knopf.gruen { background: var(--gruen); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.knopf.gelb { background: var(--sonne); }
+.knopf svg { width: 60%; height: 60%; }
+
+/* Leiste oben: Zurück links, Ton rechts – auf jeder Seite */
+.leiste {
+  position: fixed; inset: 12px 12px auto 12px; z-index: 50;
+  display: flex; justify-content: space-between; pointer-events: none;
+}
+.leiste > * { pointer-events: auto; }
+.leiste .rechts { display: flex; gap: 10px; }
+.knopf.aus { opacity: .55; }
+
+/* Platz für spätere Werbung: bleibt leer, lädt nichts */
+.werbeplatz:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

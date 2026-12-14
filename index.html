@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Die Zahlenkumpels</title>
+  <meta name="description" content="Die Zahlenkumpels – einfache Mathe-Spiele für Kinder. Ohne Werbung, ohne Cookies.">
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="bilder/icon-192.png">
+  <link rel="stylesheet" href="css/basis.css">
+  <style>
+    /* Vorläufige Startseite – das endgültige Design kommt in Schritt 1 */
+    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh;
+      background: linear-gradient(var(--himmel) 0 64%, var(--boden) 64% 100%); padding: 90px 16px 24px; }
+    h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 5.5rem); color: #fff; -webkit-text-stroke: 4px var(--dunkel); paint-order: stroke fill; text-shadow: 0 6px 0 var(--dunkel); text-align: center; }
+    .lucas { height: 40vh; animation: winken 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+    .spielen { font-size: 2.4rem; padding: .35em 1.4em; }
+    @keyframes winken { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  </style>
+</head>
+<body>
+  <h1 data-text="site.titel">Die Zahlenkumpels</h1>
+  <img class="lucas" src="bilder/figuren/lucas.png" alt="Lucas">
+  <a class="knopf gruen spielen" href="spiele/obstkorb.html" data-text="site.spielen">Spielen</a>
+  <script src="js/kumpels.js"></script>
+  <script>Kumpels.ladeTexte("de").then(function () { Kumpels.baueLeiste(); });</script>
+</body>
+</html>

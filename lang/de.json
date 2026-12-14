@@ -1,0 +1,84 @@
+{
+  "site": {
+    "titel": "Die Zahlenkumpels",
+    "ton_an": "Ton an",
+    "ton_aus": "Ton aus",
+    "musik_an": "Musik an",
+    "musik_aus": "Musik aus",
+    "zurueck": "Zurück",
+    "spielen": "Spielen"
+  },
+  "zahlwoerter": [
+    "null",
+    "eins",
+    "zwei",
+    "drei",
+    "vier",
+    "fünf",
+    "sechs",
+    "sieben",
+    "acht",
+    "neun",
+    "zehn"
+  ],
+  "zahlnamen": [
+    "Null",
+    "Eins",
+    "Zwei",
+    "Drei",
+    "Vier",
+    "Fünf",
+    "Sechs",
+    "Sieben",
+    "Acht",
+    "Neun"
+  ],
+  "spiele": {
+    "obstkorb": {
+      "titel": "Obst sammeln",
+      "untertitel": "Wie viel Obst möchte die Zahl?",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "auftrag": "Bring mir {anzahl}!",
+      "fertig": "Fertig!",
+      "richtig": "Super! Genau {zahl}!",
+      "zu_wenig": "Ups! Das sind zu wenig.",
+      "zu_viel": "Ups! Das sind zu viele.",
+      "korb_leer": "Ups! Der Korb ist noch leer.",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal": "Nochmal",
+      "andere_stufe": "Andere Stufe",
+      "auftrag_null": "Ich möchte keine {obst}!",
+      "richtig_null": "Super! Null – gar nichts!",
+      "zu_viel_null": "Ups! Null heißt: gar nichts.",
+      "stufe_waehlen": "Wähle eine Stufe"
+    }
+  },
+  "obst": {
+    "apfel": {
+      "einer": "einen Apfel",
+      "viele": "Äpfel"
+    },
+    "birne": {
+      "einer": "eine Birne",
+      "viele": "Birnen"
+    },
+    "pflaume": {
+      "einer": "eine Pflaume",
+      "viele": "Pflaumen"
+    },
+    "erdbeere": {
+      "einer": "eine Erdbeere",
+      "viele": "Erdbeeren"
+    },
+    "orange": {
+      "einer": "eine Orange",
+      "viele": "Orangen"
+    },
+    "kirsche": {
+      "einer": "eine Kirsche",
+      "viele": "Kirschen"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+/* Die Zahlenkumpels – Service Worker für Offline-Betrieb.
+   Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden. */
+const VERSION = "zk-v1";
+const DATEIEN = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./spiele/obstkorb.html",
+  "./css/basis.css",
+  "./css/obstkorb.css",
+  "./js/kumpels.js",
+  "./js/obstkorb.js",
+  "./lang/de.json",
+  "./schrift/LilitaOne.woff2",
+  "./bilder/icon-192.png",
+  "./bilder/icon-512.png",
+  "./bilder/lucas-icon.png",
+  "./bilder/figuren/bobo.png",
+  "./bilder/figuren/bruno.png",
+  "./bilder/figuren/lucas.png",
+  "./bilder/figuren/zahl-0.png",
+  "./bilder/figuren/zahl-1.png",
+  "./bilder/figuren/zahl-2.png",
+  "./bilder/figuren/zahl-3.png",
+  "./bilder/figuren/zahl-4.png",
+  "./bilder/figuren/zahl-5.png",
+  "./bilder/figuren/zahl-6.png",
+  "./bilder/figuren/zahl-7.png",
+  "./bilder/figuren/zahl-8.png",
+  "./bilder/figuren/zahl-9.png",
+  "./bilder/figuren/ziggy.png",
+  "./hintergruende/dorf.jpg",
+  "./hintergruende/dorfweg.jpg",
+  "./hintergruende/haus-0.jpg",
+  "./hintergruende/haus-1.jpg",
+  "./hintergruende/haus-2.jpg",
+  "./hintergruende/haus-3.jpg",
+  "./hintergruende/haus-4.jpg",
+  "./hintergruende/haus-5.jpg",
+  "./hintergruende/haus-6.jpg",
+  "./hintergruende/haus-7.jpg",
+  "./hintergruende/haus-8.jpg",
+  "./hintergruende/haus-9.jpg"
+];
+// Töne werden mitgespeichert, sobald sie einmal abgespielt wurden.
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(DATEIEN); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (namen) {
+    return Promise.all(namen.filter(function (n) { return n !== VERSION; }).map(function (n) { return caches.delete(n); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener("fetch", function (e) {
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (treffer) {
+    return treffer || fetch(e.request).then(function (antwort) {
+      if (antwort.ok && antwort.status === 200) {
+        const kopie = antwort.clone();
+        caches.open(VERSION).then(function (c) { c.put(e.request, kopie); });
+      }
+      return antwort;
+    });
+  }));
+});

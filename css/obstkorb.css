@@ -1,0 +1,115 @@
+/* Spiel: Obst sammeln */
+body { overflow: hidden; touch-action: none; }
+.bildschirm { position: fixed; inset: 0; display: none; }
+.bildschirm.aktiv { display: flex; }
+
+/* ---------- Start ---------- */
+#start, #ende {
+  flex-direction: column; align-items: center; justify-content: center; gap: 2vh;
+  background: linear-gradient(var(--himmel) 0 62%, var(--boden) 62% 100%);
+  padding: 90px 16px 24px;
+}
+#start h1, #ende h2 { margin: 0; font-size: clamp(2.4rem, 7vw, 4.5rem); color: #fff;
+  -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; text-shadow: 0 5px 0 var(--dunkel); text-align: center; }
+.start-figuren { display: flex; align-items: flex-end; gap: 2vw; height: 34vh; }
+.start-figuren img { height: 100%; animation: wackeln 2.4s ease-in-out infinite; }
+.start-figuren img:nth-child(2) { height: 85%; animation-delay: .4s; }
+.start-figuren img:nth-child(3) { animation-delay: .8s; }
+.stufen { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+.knopf.stufe { flex-direction: column; gap: 0; min-width: 170px; padding: .4em 1em .5em; font-size: 1.9rem; border-radius: 28px; }
+.knopf.stufe small { font-family: var(--text); font-size: 1rem; font-weight: 700; opacity: .7; }
+.knopf.stufe .punkte { font-size: 1.1rem; letter-spacing: 4px; color: #f2a33a; }
+.knopf.stufe[data-stufe="leicht"] { background: #d9f5c8; }
+.knopf.stufe[data-stufe="mittel"] { background: var(--sonne); }
+.knopf.stufe[data-stufe="schwer"] { background: #ffd2c2; }
+
+/* ---------- Spielfeld (quer) ---------- */
+#spiel { background: var(--himmel) center bottom / cover no-repeat; }
+.baum { position: absolute; left: 2vw; bottom: 4vh; height: 82vh; aspect-ratio: 400 / 460; }
+.baum-bild { width: 100%; height: 100%; display: block; }
+.aeste { position: absolute; inset: 0; }
+.obst {
+  position: absolute; width: 15%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  cursor: grab; touch-action: none; z-index: 5;
+  filter: drop-shadow(0 3px 0 rgba(0,0,0,.25));
+  transition: transform .15s;
+}
+.obst svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.obst.zieht { position: fixed; z-index: 100; width: 90px; transform: translate(-50%, -50%) scale(1.15); transition: none; cursor: grabbing; }
+.obst.fliegt { position: fixed; z-index: 100; transition: left .35s ease-in, top .35s ease-in, width .35s; }
+
+.figur { position: absolute; right: 3vw; bottom: 6vh; height: 62vh; display: flex; flex-direction: column; align-items: center; }
+.figur img { height: 100%; transform-origin: 50% 100%; animation: wackeln 2.4s ease-in-out infinite; }
+.figur.huepft img { animation: huepfen .5s ease-out 3; }
+.sprechblase {
+  position: absolute; bottom: 102%; right: 0; min-width: 260px; max-width: 42vw;
+  background: #fff; border: 5px solid var(--dunkel); border-radius: 28px;
+  padding: 10px 22px; display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 6px 0 rgba(0,0,0,.2); cursor: pointer;
+}
+.sprechblase::after { content: ""; position: absolute; bottom: -22px; left: 40%; border: 14px solid transparent; border-top: 16px solid var(--dunkel); }
+.auftrag-zahl { font-family: var(--titel); font-size: 4.2rem; line-height: 1; -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; }
+.auftrag-text { font-family: var(--titel); font-size: 1.7rem; line-height: 1.1; }
+.auftrag-text .mini { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -0.3em; }
+
+.korb-bereich { position: absolute; left: 50%; bottom: 3vh; transform: translateX(-38%); display: flex; align-items: flex-end; gap: 18px; }
+.korb { position: relative; width: min(30vw, 360px); aspect-ratio: 300 / 150; }
+.korb.offen { filter: drop-shadow(0 0 14px #fff) drop-shadow(0 0 6px var(--sonne)); }
+.korb-bild { position: absolute; inset: 0; width: 100%; height: 100%; }
+.korb-inhalt {
+  position: absolute; left: 8%; right: 8%; bottom: 45%; height: 105%;
+  display: grid; grid-template-columns: repeat(5, 1fr); align-content: end; justify-items: center;
+}
+.korb-inhalt .obst { position: relative; width: 100%; max-width: 70px; transform: none; left: auto; top: auto; animation: plumps .3s ease-out; }
+.zaehler {
+  position: absolute; left: -4%; top: 30%; transform: translate(-50%, -50%);
+  width: 76px; height: 76px; border-radius: 50%; background: var(--sonne); border: 5px solid var(--dunkel);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--titel); font-size: 2.8rem; color: var(--dunkel);
+}
+.zaehler:empty { display: none; }
+.zaehler.pop { animation: pop .3s ease-out; }
+.fertig { --knopf: 96px; margin-bottom: 10px; }
+
+/* Reaktionen */
+.reaktion { position: absolute; bottom: 4vh; height: 42vh; z-index: 60; display: flex; flex-direction: column; align-items: center; transition: transform .45s cubic-bezier(.3,1.5,.6,1); pointer-events: none; }
+.reaktion img { height: 100%; }
+.reaktion .blase { background: #fff; border: 5px solid var(--dunkel); border-radius: 24px; padding: 8px 18px; font-family: var(--titel); font-size: 1.8rem; margin-bottom: 8px; white-space: nowrap; }
+.ziggy { left: 2vw; transform: translateX(-130%) rotate(-15deg); }
+.ziggy.da { transform: translateX(0) rotate(0); }
+.lucas { left: 36vw; transform: translateY(130%); }
+.lucas.da { transform: translateY(0); }
+.lucas.da img { animation: huepfen .5s ease-out .4s 3; }
+
+.sterne { position: absolute; inset: 0; pointer-events: none; z-index: 70; overflow: hidden; }
+.stern { position: absolute; width: 44px; height: 44px; animation: stern 1.4s ease-out forwards; }
+
+/* Ende */
+.ende-lucas { height: 36vh; animation: huepfen .6s ease-out infinite alternate; }
+.ende-sterne { display: flex; gap: 10px; }
+.ende-sterne svg { width: 56px; height: 56px; animation: pop .4s ease-out backwards; }
+.ende-knoepfe { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+
+/* ---------- Hochformat (Handy/Tablet hochkant) ---------- */
+@media (orientation: portrait) {
+  .baum { left: 2vw; top: 14vh; bottom: auto; height: auto; width: 58vw; }
+  .figur { right: 2vw; top: 30vh; bottom: auto; height: 34vh; }
+  .sprechblase { right: -1vw; max-width: 70vw; }
+  .korb-bereich { bottom: 4vh; transform: translateX(-50%); }
+  .korb { width: 62vw; }
+  .reaktion { height: 30vh; }
+  .lucas { left: 30vw; bottom: 22vh; }
+  .obst.zieht { width: 70px; }
+}
+
+@keyframes wackeln { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes huepfen { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-14%); } }
+@keyframes pop { 0% { transform: translate(-50%,-50%) scale(.4); } 70% { transform: translate(-50%,-50%) scale(1.3); } 100% { transform: translate(-50%,-50%) scale(1); } }
+.ende-sterne svg { animation-name: popEinfach; }
+@keyframes popEinfach { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+@keyframes plumps { 0% { transform: translateY(-40px); } 100% { transform: translateY(0); } }
+@keyframes stern { 0% { opacity: 1; transform: translate(0,0) scale(.3) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(200deg); } }
+@keyframes wackelnNein { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+.korb.nein { animation: wackelnNein .3s 2; }
+.reaktion { opacity: 0; transition: transform .45s cubic-bezier(.3,1.5,.6,1), opacity .2s; }
+.reaktion.da { opacity: 1; }
