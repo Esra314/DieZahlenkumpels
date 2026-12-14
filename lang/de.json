@@ -54,7 +54,31 @@
       "zu_viel_null": "Null heißt: gar nichts!",
       "stufe_waehlen": "Wähle eine Stufe",
       "ups": "Ups!",
-      "juhu": "Juhu!"
+      "juhu": "Juhu!",
+      "beschreibung": "Zählen mit Obst"
+    },
+    "auswahl": {
+      "titel": "Spiele"
+    },
+    "plusminus": {
+      "titel": "Plus und Minus",
+      "beschreibung": "Rechnen mit Lütfü",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "frage": "Wie viel ist {a} {op} {b}?",
+      "frage_weg": "Wo landet Lütfü? {a} {op} {b}",
+      "plus": "plus",
+      "minus": "minus",
+      "mampf": "Mampf!",
+      "lecker": "Mmmh, lecker!",
+      "richtig": "Juhu! {a} {op} {b} ist {c}!",
+      "nochmal": "Versuch es noch mal!",
+      "ups": "Ups!",
+      "schritt": "Schritt für Schritt!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal_spielen": "Nochmal",
+      "andere_stufe": "Andere Stufe"
     }
   },
   "obst": {

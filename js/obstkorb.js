@@ -21,43 +21,12 @@
   const PLAETZE = [[30,22],[50,14],[70,22],[19,38],[40,31],[60,31],[81,38],
                    [28,53],[49,48],[70,53],[38,65],[60,65]];
 
-  /* ---------- Obst als SVG (dicke Umrisse wie die Figuren) ---------- */
-  const R = 'stroke="#222" stroke-width="5" stroke-linejoin="round"';
-  const OBST_SVG = {
-    apfel: `<svg viewBox="0 0 100 100"><path d="M50 30 C40 18 12 20 12 52 C12 78 32 94 50 86 C68 94 88 78 88 52 C88 20 60 18 50 30Z" fill="#e8413c" ${R}/><path d="M50 30 C50 20 53 12 58 6" fill="none" ${R} stroke-linecap="round"/><path d="M56 18 C64 6 80 8 82 12 C76 22 62 24 56 18Z" fill="#6cc24a" ${R}/><ellipse cx="30" cy="46" rx="6" ry="10" fill="#fff" opacity=".55"/></svg>`,
-    birne: `<svg viewBox="0 0 100 100"><path d="M50 14 C38 14 36 30 34 40 C22 50 16 62 18 74 C20 90 36 96 50 96 C64 96 80 90 82 74 C84 62 78 50 66 40 C64 30 62 14 50 14Z" fill="#c4e04e" ${R}/><path d="M50 14 C50 8 52 4 56 2" fill="none" ${R} stroke-linecap="round"/><path d="M54 10 C60 2 72 4 74 8 C68 14 60 15 54 10Z" fill="#6cc24a" ${R}/><ellipse cx="34" cy="66" rx="6" ry="10" fill="#fff" opacity=".55"/></svg>`,
-    pflaume: `<svg viewBox="0 0 100 100"><path d="M50 22 C24 22 14 44 16 62 C18 82 34 94 52 94 C72 94 86 80 86 58 C86 36 72 22 50 22Z" fill="#8a4cc2" ${R}/><path d="M52 26 C46 44 46 70 52 90" fill="none" stroke="#6a2fa0" stroke-width="4"/><path d="M50 22 C50 14 52 10 56 6" fill="none" ${R} stroke-linecap="round"/><ellipse cx="32" cy="50" rx="6" ry="11" fill="#fff" opacity=".5"/></svg>`,
-    erdbeere: `<svg viewBox="0 0 100 100"><path d="M50 94 C30 80 12 58 14 40 C16 26 30 24 50 26 C70 24 84 26 86 40 C88 58 70 80 50 94Z" fill="#ef3e4a" ${R}/><path d="M26 28 L36 14 L44 24 L50 10 L56 24 L64 14 L74 28 C62 34 38 34 26 28Z" fill="#5fbf45" ${R}/><g fill="#ffe26a"><ellipse cx="34" cy="46" rx="2.6" ry="4"/><ellipse cx="50" cy="44" rx="2.6" ry="4"/><ellipse cx="66" cy="46" rx="2.6" ry="4"/><ellipse cx="40" cy="62" rx="2.6" ry="4"/><ellipse cx="60" cy="62" rx="2.6" ry="4"/><ellipse cx="50" cy="77" rx="2.6" ry="4"/></g></svg>`,
-    orange: `<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="38" fill="#f7932b" ${R}/><g fill="#d9741a"><circle cx="36" cy="66" r="2.4"/><circle cx="62" cy="72" r="2.4"/><circle cx="68" cy="50" r="2.4"/><circle cx="46" cy="80" r="2.4"/></g><path d="M50 20 C56 8 72 8 76 12 C70 22 58 24 50 20Z" fill="#6cc24a" ${R}/><ellipse cx="32" cy="44" rx="6" ry="10" fill="#fff" opacity=".5"/></svg>`,
-    kirsche: `<svg viewBox="0 0 100 100"><path d="M48 52 C50 34 58 18 70 6" fill="none" ${R} stroke-linecap="round"/><path d="M66 10 C76 2 90 6 92 10 C84 18 72 18 66 10Z" fill="#6cc24a" ${R}/><circle cx="46" cy="68" r="26" fill="#c9182f" ${R}/><ellipse cx="36" cy="60" rx="5" ry="8" fill="#fff" opacity=".55"/></svg>`
-  };
-  const STERN_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z" fill="#F7EC7E" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-
-  // Eigene Bilder in bilder/obst/<art>.png haben Vorrang, sonst die gezeichnete Frucht
-  const bildFehlt = {};
-  function obstBild(art) {
-    const box = document.createElement("span");
-    box.className = "obst-bild";
-    if (bildFehlt[art]) { box.innerHTML = OBST_SVG[art]; return box; }
-    const img = new Image();
-    img.alt = ""; img.draggable = false;
-    img.onerror = function () { bildFehlt[art] = true; box.innerHTML = OBST_SVG[art]; };
-    img.src = "../bilder/obst/" + art + ".png";
-    box.appendChild(img);
-    return box;
-  }
+  const S = window.Spiel;
+  const OBST_SVG = S.OBST_SVG, STERN_SVG = S.STERN_SVG, obstBild = S.obstBild;
+  const mische = S.mische, zeige = S.zeige, konfetti = S.konfetti, sterne = S.sterne;
 
   /* ---------- Zustand ---------- */
   const state = { stufe: "leicht", runde: 0, ziel: 1, obst: "apfel", gesperrt: false, letzte: -1 };
-
-  function zufall(von, bis) { return von + Math.floor(Math.random() * (bis - von + 1)); }
-  function mische(liste) {
-    for (let i = liste.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [liste[i], liste[j]] = [liste[j], liste[i]]; }
-    return liste;
-  }
-  function zeige(id) {
-    document.querySelectorAll(".bildschirm").forEach(function (b) { b.classList.toggle("aktiv", b.id === id); });
-  }
 
   /* ---------- Auftrag-Text: immer aus derselben Zahl state.ziel ---------- */
   function auftragsText(n, obst) {
@@ -247,36 +216,6 @@
       if (!state.gesperrt) zeigeAuftrag();
     }, 2600);
   }
-  function konfetti() {
-    const box = $("sterne");
-    for (let i = 0; i < 90; i++) {
-      const k = document.createElement("div");
-      k.className = "konfetti";
-      k.style.left = (Math.random() * 100) + "%";
-      k.style.background = K.ZAHLFARBEN[i % 10];
-      k.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
-      k.style.setProperty("--dreh", (Math.random() * 900 - 450) + "deg");
-      k.style.animationDuration = (1.6 + Math.random() * 1.2) + "s";
-      k.style.animationDelay = (Math.random() * 0.4) + "s";
-      if (i % 3 === 0) k.style.borderRadius = "50%";
-      box.appendChild(k);
-      setTimeout(function () { k.remove(); }, 3400);
-    }
-  }
-  function sterne() {
-    const box = $("sterne");
-    for (let i = 0; i < 14; i++) {
-      const s = document.createElement("div");
-      s.className = "stern"; s.innerHTML = STERN_SVG;
-      s.style.left = "50%"; s.style.top = "55%";
-      const w = (i / 14) * Math.PI * 2;
-      s.style.setProperty("--dx", Math.cos(w) * (180 + Math.random() * 120) + "px");
-      s.style.setProperty("--dy", Math.sin(w) * (140 + Math.random() * 100) + "px");
-      box.appendChild(s);
-      setTimeout(function () { s.remove(); }, 1500);
-    }
-  }
-
   /* ---------- Start & Ende ---------- */
   // Zahlen-Beutel: jede Zahl der Stufe kommt gleich oft dran, keine Zahl zweimal hintereinander.
   // Schwer: immer mindestens 3 große Zahlen (5–9) und 2 kleine (0–4).
@@ -324,7 +263,7 @@
   })();
 
   K.ladeTexte("de").then(function () {
-    K.baueLeiste({ zurueck: "../index.html" });
+    K.baueLeiste({ zurueck: "index.html" });
     // Im Spiel führt „Zurück“ zur Stufenwahl, erst dort zur Startseite
     document.querySelector(".leiste a").addEventListener("click", function (e) {
       if (!$("start").classList.contains("aktiv")) { e.preventDefault(); state.gesperrt = true; zeige("start"); }

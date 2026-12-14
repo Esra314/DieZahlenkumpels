@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyunlar. İlk oyun: `obstkorb.html` (Obst sammeln) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -81,6 +81,33 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `luetfue-zu-viel-null.mp3` | „Null heißt: gar nichts!“ |
 
 Ziggy'nin „Ups!“ sesi efektlerdeki `falsch-ups.mp3` dosyasıdır.
+
+
+**Plus und Minus – Lütfü'nün cümleleri.** Cümleler parça parça birleşiyor: „Wie viel ist“ + „drei“ + „plus“ + „zwei“. Doğru cevapta: „Juhu!“ + „drei“ + „plus“ + „zwei“ + „ist“ + „fünf“. Bu yüzden her parçayı ayrı ve aynı tonda kaydetmek iyi olur.
+
+| Dosya | Cümle |
+|---|---|
+| `luetfue-wie-viel-ist.mp3` | „Wie viel ist …“ |
+| `luetfue-wo-landet-luetfue.mp3` | „Wo landet Lütfü? …“ |
+| `luetfue-plus.mp3` | „plus“ |
+| `luetfue-minus.mp3` | „minus“ |
+| `luetfue-ist.mp3` | „ist“ |
+| `luetfue-wort-0.mp3` | „null“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-wort-1.mp3` | „eins“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-wort-2.mp3` | „zwei“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-wort-3.mp3` | „drei“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-wort-4.mp3` | „vier“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-wort-5.mp3` | „fünf“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-wort-6.mp3` | „sechs“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-wort-7.mp3` | „sieben“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-wort-8.mp3` | „acht“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-wort-9.mp3` | „neun“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-wort-10.mp3` | „zehn“ (sakin, soru içinde söylenir gibi) |
+| `luetfue-lecker.mp3` | „Mmmh, lecker!“ |
+| `luetfue-nochmal.mp3` | „Versuch es noch mal!“ |
+| `luetfue-schritt-fuer-schritt.mp3` | „Schritt für Schritt!“ |
+
+Yeme sesi `mampf.mp3` şimdilik benim ürettiğim kısa bir ısırma sesi.
 
 ## Kendi meyve ve ağaç resimlerin
 

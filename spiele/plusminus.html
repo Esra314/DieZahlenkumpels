@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Plus und Minus – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/plusminus.css">
+</head>
+<body data-musik="musik-titelsong.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.plusminus.titel">Plus und Minus</h1>
+    <div class="start-figuren">
+      <img src="../bilder/figuren/zahl-2.png" alt="">
+      <span class="start-zeichen">+</span>
+      <img src="../bilder/figuren/zahl-3.png" alt="">
+      <span class="start-zeichen">=</span>
+      <img src="../bilder/figuren/zahl-5.png" alt="">
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="punkte">●</span><span data-text="spiele.plusminus.leicht">Leicht</span><small>+ bis 5</small></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="punkte">●●</span><span data-text="spiele.plusminus.mittel">Mittel</span><small>+ − bis 10</small></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="punkte">●●●</span><span data-text="spiele.plusminus.schwer">Schwer</span><small>Zahlenweg</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <!-- Lütfü stellt die Fragen -->
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas.png" alt="Lütfü">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text"></span>
+      </div>
+    </div>
+
+    <!-- Aufgabe: oben Obst, darunter Zahlen mit + / − und = -->
+    <div id="aufgabe" class="aufgabe">
+      <div class="spalte" id="spalte-a"><div class="obstfeld" id="obst-a"></div><div class="zahlfigur" id="figur-a"></div></div>
+      <div class="zeichen plus" id="rechenzeichen" aria-label="plus"></div>
+      <div class="spalte" id="spalte-b"><div class="obstfeld" id="obst-b"></div><div class="zahlfigur" id="figur-b"></div></div>
+      <div class="zeichen gleich" aria-label="gleich"></div>
+      <div class="spalte" id="spalte-c"><div class="obstfeld"></div><div class="zahlfigur ergebnis" id="figur-c"><span class="frage">?</span></div></div>
+    </div>
+
+    <!-- Antworten: Zahlen kommen angelaufen -->
+    <div id="antworten" class="antworten"></div>
+
+    <!-- Zahlenweg (Stufe schwer) -->
+    <div id="weg" class="weg">
+      <div id="steine" class="steine"></div>
+      <img id="wanderer" class="wanderer" src="../bilder/figuren/lucas.png" alt="">
+    </div>
+
+    <img id="esser" class="esser" src="../bilder/figuren/lucas.png" alt="">
+    <div id="esser-blase" class="esser-blase"></div>
+
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.plusminus.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <img class="ende-lucas" src="../bilder/figuren/lucas.png" alt="">
+    <h2 class="titel" data-text="spiele.plusminus.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.plusminus.nochmal_spielen">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.plusminus.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/plusminus.js"></script>
+</body>
+</html>

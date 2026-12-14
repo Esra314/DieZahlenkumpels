@@ -1,0 +1,94 @@
+/* Spiel: Plus und Minus (gemeinsame Teile in spiel.css) */
+.start-figuren .start-zeichen { font-family: var(--titel); font-size: 5rem; align-self: center; -webkit-text-stroke: 3px var(--dunkel); color: #fff; paint-order: stroke fill; }
+.start-figuren img:nth-child(2) { height: 100%; }
+
+#spiel .erzaehler { left: 96px; right: 2vw; top: 1vh; height: 24vh; }
+
+/* Aufgabe */
+.aufgabe { position: absolute; left: 2vw; right: 2vw; top: 26vh; height: 48vh; display: flex; align-items: flex-end; justify-content: center; gap: 1.5vw; }
+.spalte { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 14vw; }
+.obstfeld { display: grid; grid-template-columns: repeat(5, 6.2vh); gap: .6vh; justify-content: center; align-content: end; min-height: 13vh; margin-bottom: 1vh; }
+.obstfeld .obst { position: relative; width: 6.2vh; height: 6.2vh; filter: drop-shadow(0 2px 0 rgba(0,0,0,.25)); transition: opacity .4s, filter .4s; }
+.obstfeld .obst.beissen { -webkit-mask-image: radial-gradient(circle at 92% 12%, transparent 32%, #000 33%); mask-image: radial-gradient(circle at 92% 12%, transparent 32%, #000 33%); animation: mampf .25s ease-out; }
+.obstfeld .obst.gegessen { opacity: .5; filter: grayscale(1) brightness(1.15); }
+.zahlfigur { height: 27vh; display: flex; align-items: flex-end; justify-content: center; }
+.zahlfigur img { height: 100%; transform-origin: 50% 100%; animation: wackeln 2.4s ease-in-out infinite; }
+.zahlfigur.zehn img { height: 92%; margin: 0 -1.2vh; }
+/* Rechenzeichen als dicke Balken (sieht auf jedem Gerät gleich aus) */
+.zeichen { position: relative; width: 9vh; height: 9vh; margin-bottom: 10vh; flex: none; }
+.zeichen::before, .zeichen::after { content: ""; position: absolute; left: 0; right: 0; height: 2.4vh; top: 50%; margin-top: -1.2vh;
+  background: #fff; border: .6vh solid var(--dunkel); border-radius: 1vh; box-shadow: 0 .5vh 0 var(--dunkel); }
+.zeichen.plus::after { left: 50%; right: auto; width: 2.4vh; height: auto; top: 0; bottom: 0; margin: 0 0 0 -1.2vh; }
+.zeichen.minus::after { display: none; }
+.zeichen.gleich::before { margin-top: -3.2vh; }
+.zeichen.gleich::after { margin-top: 1vh; }
+.ergebnis { min-width: 18vh; }
+.ergebnis .frage { width: 18vh; height: 22vh; border: 6px dashed var(--dunkel); border-radius: 26px; background: rgba(255,255,255,.75); display: flex; align-items: center; justify-content: center; font-family: var(--titel); font-size: 13vh; color: var(--dunkel); animation: wackeln 1.6s ease-in-out infinite; }
+.ergebnis.huepft img { animation: huepfen .5s ease-out 4; }
+
+/* Antworten */
+.antworten { position: absolute; left: 0; right: 0; bottom: 1vh; height: 23vh; display: flex; justify-content: center; align-items: flex-end; gap: 5vw; }
+.antwort { height: 100%; min-width: 64px; background: rgba(255,255,255,.55); border: 4px solid var(--dunkel); border-radius: 26px; padding: 1vh 2vh; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; box-shadow: 0 6px 0 var(--dunkel); transform: translateX(120vw); }
+.antwort img { height: 100%; pointer-events: none; }
+.antwort.zehn img { height: 92%; margin: 0 -1vh; }
+.antwort.kommt { animation: anlaufen .9s cubic-bezier(.2,.8,.3,1.1) forwards; }
+.antwort.kommt img { animation: laufen .18s ease-in-out 5 alternate; }
+.antwort.falsch { opacity: .35; animation: none; transform: none; pointer-events: none; }
+.antwort.nein { animation: wackelnNein .3s 2; transform: none; }
+.antwort.weg { visibility: hidden; }
+.antwort:active { box-shadow: 0 1px 0 var(--dunkel); }
+.laeufer { position: fixed; z-index: 90; display: flex; align-items: flex-end; transition: left .8s ease-in-out, top .8s ease-in-out, height .8s; pointer-events: none; }
+.laeufer img { height: 100%; animation: laufen .16s ease-in-out infinite alternate; }
+
+/* Lütfü isst */
+.esser { position: fixed; z-index: 80; height: 20vh; left: 0; top: 0; opacity: 0; pointer-events: none; transition: left .5s ease-in-out, top .5s ease-in-out, opacity .2s; }
+.esser.da { opacity: 1; }
+.esser.kaut { animation: kauen .25s ease-in-out 2; }
+.esser-blase { position: fixed; z-index: 81; background: #fff; border: 4px solid var(--dunkel); border-radius: 20px; padding: 4px 14px; font-family: var(--titel); font-size: 1.6rem; opacity: 0; transition: opacity .15s; pointer-events: none; white-space: nowrap; }
+.esser-blase.da { opacity: 1; }
+.erzaehler.weg > img { opacity: 0; }
+
+/* Zahlenweg */
+.weg { position: absolute; left: 1vw; right: 1vw; bottom: 3vh; height: 30vh; display: none; }
+#spiel.wegmodus .weg { display: block; }
+#spiel.wegmodus .obstfeld { display: none; }
+#spiel.wegmodus .antworten { display: none; }
+#spiel.wegmodus .aufgabe { top: 24vh; height: 38vh; }
+#spiel.wegmodus .zahlfigur { height: 22vh; }
+#spiel.wegmodus .zeichen { width: 7vh; height: 7vh; margin-bottom: 7vh; }
+#spiel.wegmodus .erzaehler > img, #spiel.wegmodus .erzaehler::before { visibility: hidden; }
+#spiel.wegmodus .erzaehler { left: 96px; }
+#spiel.wegmodus .ergebnis .frage { width: 14vh; height: 18vh; font-size: 10vh; }
+.steine { position: absolute; left: 0; right: 0; bottom: 0; height: 13vh; display: grid; grid-template-columns: repeat(11, 1fr); gap: .8vw; }
+.stein { min-height: 64px; border: 4px solid var(--dunkel); border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%; background: #d8d2c4; box-shadow: 0 6px 0 #8b8577; display: flex; align-items: center; justify-content: center; font-family: var(--titel); font-size: 2.4rem; cursor: pointer; -webkit-text-stroke: 2px var(--dunkel); paint-order: stroke fill; }
+.stein.nein { animation: wackelnNein .3s 2; }
+.stein.ziel { background: var(--sonne); }
+.wanderer { position: absolute; bottom: 12vh; height: 18vh; transform: translateX(-50%); transition: left .32s ease-in-out; }
+.wanderer.hopp { animation: hopp .32s ease-in-out; }
+
+@keyframes anlaufen { from { transform: translateX(120vw); } to { transform: translateX(0); } }
+@keyframes laufen { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-6%) rotate(4deg); } }
+@keyframes mampf { 0% { transform: scale(1); } 50% { transform: scale(.8); } 100% { transform: scale(1); } }
+@keyframes kauen { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.06, .94); } }
+@keyframes hopp { 0%,100% { margin-bottom: 0; } 50% { margin-bottom: 7vh; } }
+
+@media (orientation: portrait) {
+  #spiel .erzaehler { left: 2vw; top: 10vh; height: 16vh; }
+  .aufgabe { top: 28vh; height: 42vh; gap: 1vw; }
+  .spalte { min-width: 0; }
+  .obstfeld { grid-template-columns: repeat(4, 3.8vh); gap: .4vh; }
+  .obstfeld .obst { width: 3.8vh; height: 3.8vh; }
+  .zahlfigur { height: 18vh; }
+  .zeichen { width: 5.5vh; height: 5.5vh; margin-bottom: 6vh; }
+  .zeichen::before, .zeichen::after { height: 1.6vh; margin-top: -.8vh; border-width: .45vh; }
+  .zeichen.plus::after { width: 1.6vh; margin-left: -.8vh; }
+  .zeichen.gleich::before { margin-top: -2.2vh; }
+  .zeichen.gleich::after { margin-top: .6vh; }
+  .ergebnis { min-width: 12vh; }
+  .ergebnis .frage { width: 12vh; height: 15vh; font-size: 9vh; }
+  .antworten { height: 20vh; bottom: 3vh; gap: 3vw; }
+  .esser { height: 14vh; }
+  .stein { font-size: 1.5rem; }
+  .steine { height: 9vh; gap: .5vw; }
+  .wanderer { height: 13vh; bottom: 8vh; }
+}
