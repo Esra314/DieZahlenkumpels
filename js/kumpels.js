@@ -28,8 +28,8 @@
   }
 
   /* ---------- Ton ---------- */
-  const SPEICHER = "zk-einstellungen";
-  let einst = { effekte: true, musik: false };
+  const SPEICHER = "zk-einstellungen-2";
+  let einst = { effekte: true, musik: true };   // Titelsong läuft standardmäßig (startet nach der ersten Berührung)
   try { Object.assign(einst, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch (e) {}
   function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(einst)); } catch (e) {} }
 
@@ -66,8 +66,8 @@
   function musikAktualisieren() {
     if (einst.musik) {
       if (!musik) {
-        musik = new Audio(BASIS + "sounds/" + (document.body.dataset.musik || "musik-dorf.mp3"));
-        musik.loop = true; musik.volume = 0.35;
+        musik = new Audio(BASIS + "sounds/" + (document.body.dataset.musik || "musik-titelsong.mp3"));
+        musik.loop = true; musik.volume = 0.3;
       }
       const p = musik.play(); if (p && p.catch) p.catch(function () {});
     } else if (musik) {

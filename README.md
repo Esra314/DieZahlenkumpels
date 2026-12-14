@@ -22,7 +22,23 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 
 Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klasörüne koyman yeterli.
 
-**Efektler ve müzik:** `richtig-tada.mp3`, `falsch-ups.mp3`, `zaehl-ding.mp3`, `jingle-zehn.mp3`, `uebergang.mp3`, `musik-dorf.mp3`, `musik-ruhig.mp3`
+**Dizinin sesleri (yüklendi):**
+
+| Dosya | Kaynak | Nerede |
+|---|---|---|
+| `musik-titelsong.mp3` | Die Zahlenkumpels (şarkı) | Bütün sayfalarda arka plan müziği (ilk dokunuşta başlar) |
+| `musik-dorf.mp3` | 01 Fröhliches Dorf | sonraki oyunlar için |
+| `musik-abenteuer.mp3` | 02 Abenteuer | sonraki oyunlar için |
+| `musik-schurken.mp3` | 03 Die Schurken schleichen | sonraki oyunlar için |
+| `musik-ruhig.mp3` | 04 Nachdenken und Zählen | sonraki oyunlar için |
+| `jingle-zehn.mp3` | 05 Jingle Zehn | Zehnerfreunde oyunu için |
+| `jingle-geschafft.mp3` | 06 Jingle Geschafft | doğru cevap ve oyun sonu |
+| `uebergang.mp3` | 07 Übergang | turlar arası |
+| `falsch-ups.mp3` | 08 Ups | Ziggy gelince |
+| `zaehl-ding-1.mp3` … `zaehl-ding-10.mp3` | 09 Zähl-Ding 1 bis 10 (saniye saniye bölündü) | sepete giren 1., 2., … meyve |
+| `klatschen.mp3` | benim ürettiğim alkış | doğru cevap |
+| `lied-alles-im-paar.mp3` | Alles im Paar | Gerade oder Ungerade oyunu için saklı |
+| `lied-hallo-ich-bin-die-eins.mp3` | Hallo, ich bin die Eins | Figuren / Hallo-oyunu için saklı |
 
 **Obst sammeln – Lütfü'nün cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lütfü söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 
@@ -48,6 +64,7 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `luetfue-zahl-8.mp3` | „Acht!“ |
 | `luetfue-zahl-9.mp3` | „Neun!“ |
 | `luetfue-zahl-10.mp3` | „Zehn!“ |
+| `luetfue-juhu.mp3` | „Juhu!“ (sevinç çığlığı, her doğru cevapta) |
 | `luetfue-richtig-0.mp3` | „Super! Null – gar nichts!“ |
 | `luetfue-richtig-1.mp3` | „Super! Genau eins!“ |
 | `luetfue-richtig-2.mp3` | „Super! Genau zwei!“ |

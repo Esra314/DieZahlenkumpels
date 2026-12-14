@@ -132,3 +132,7 @@ body { overflow: hidden; touch-action: none; }
   border-radius: 50% 50% 45% 45% / 70% 70% 40% 40%; box-shadow: 0 5px 0 rgba(0,0,0,.15);
 }
 @media (orientation: portrait) { .erzaehler { --lucas-breite: 19vh; } }
+
+/* Konfetti bei richtiger Antwort */
+.konfetti { position: absolute; top: -20px; width: 12px; height: 18px; border: 2px solid var(--dunkel); border-radius: 3px; animation: konfetti 2s ease-in forwards; }
+@keyframes konfetti { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--drift), 105vh) rotate(var(--dreh)); opacity: 0; } }

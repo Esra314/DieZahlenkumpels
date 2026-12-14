@@ -87,8 +87,7 @@
   /* ---------- Runde ---------- */
   function neueRunde() {
     const s = STUFEN[state.stufe];
-    let n;
-    do { n = zufall(s.von, s.bis); } while (n === state.letzte && s.bis > s.von);
+    const n = state.beutel[state.runde];
     state.ziel = n; state.letzte = n; state.obst = LIEBLINGSOBST[n]; state.gesperrt = false;
 
     $("spiel").style.backgroundImage = "url(../hintergruende/haus-" + n + ".jpg)";
@@ -157,8 +156,7 @@
     $("korb").classList.remove("offen");
     if (gezogen) {
       if (e.type !== "pointercancel" && ueberKorb(e.clientX, e.clientY)) inKorb(el);
-      else if (el.dataset.ort === "korb") inKorb(el, true);
-      else setzeAufBaum(el);
+      else { setzeAufBaum(el); zaehlerZeigen(true); }   // aus dem Korb gezogen = zurück an den Baum
     } else if (el.dataset.ort === "baum") {
       fliegeInKorb(el);
     } else {
@@ -192,8 +190,10 @@
     $("korb-inhalt").appendChild(el);
     if (neu && !still) {
       const anzahl = $("korb-inhalt").children.length;
-      K.spiele("zaehl-ding.mp3");
-      if (anzahl <= 10) K.spiele("stimmen/luetfue-zahl-" + anzahl + ".mp3");
+      // Ding wird mit jeder Frucht höher (Datei 1 bis 10), danach zählt Lütfü
+      const ding = "zaehl-ding-" + Math.min(anzahl, 10) + ".mp3";
+      K.spiele(ding);
+      if (anzahl <= 10) setTimeout(function () { K.spiele("stimmen/luetfue-zahl-" + anzahl + ".mp3"); }, 250);
       zaehlerZeigen(true);
     }
   }
@@ -212,13 +212,19 @@
   }
   function richtig() {
     state.gesperrt = true;
+    clearTimeout(ziggyTimer); $("ziggy").classList.remove("da");
     const n = state.ziel;
     sage(n === 0 ? K.t("spiele.obstkorb.richtig_null")
       : K.t("spiele.obstkorb.richtig", { zahl: K.t("zahlwoerter")[n] }));
     $("erzaehler").classList.add("huepft");
     $("figur").classList.add("huepft");
     sterne();
-    K.spiele("richtig-tada.mp3").then(function () { return K.spiele("stimmen/luetfue-richtig-" + n + ".mp3"); });
+    konfetti();
+    // Jubel: Tada + Klatschen gleichzeitig, dann Lütfü „Juhu!“ und „Super! Genau …!“
+    K.spiele("klatschen.mp3");
+    K.spiele("jingle-geschafft.mp3");
+    K.spiele("stimmen/luetfue-juhu.mp3")
+      .then(function () { return K.spiele("stimmen/luetfue-richtig-" + n + ".mp3"); });
     setTimeout(function () {
       $("erzaehler").classList.remove("huepft");
       $("figur").classList.remove("huepft");
@@ -226,18 +232,36 @@
       if (state.runde >= RUNDEN) ende(); else neueRunde();
     }, 2800);
   }
+  let ziggyTimer = null;
   function falsch(anzahl, n) {
-    state.gesperrt = true;
+    // Keine Sperre: das Kind kann sofort Obst herausnehmen oder dazulegen
     const fall = anzahl < n ? (anzahl === 0 ? "korb_leer" : "zu_wenig") : (n === 0 ? "zu_viel_null" : "zu_viel");
     sage(K.t("spiele.obstkorb." + fall));
     $("ziggy").classList.add("da");
     $("korb").classList.remove("nein"); void $("korb").offsetWidth; $("korb").classList.add("nein");
-    K.spiele("falsch-ups.mp3").then(function () { return K.spiele("stimmen/luetfue-" + fall.replace(/_/g, "-") + ".mp3"); });
-    setTimeout(function () {
+    K.spiele("falsch-ups.mp3");   // Ziggys Ankunft ist zu hören
+    setTimeout(function () { K.spiele("stimmen/luetfue-" + fall.replace(/_/g, "-") + ".mp3"); }, 1200);
+    clearTimeout(ziggyTimer);
+    ziggyTimer = setTimeout(function () {
       $("ziggy").classList.remove("da");
-      zeigeAuftrag();
-      state.gesperrt = false;   // keine Strafe: einfach weiter probieren
+      if (!state.gesperrt) zeigeAuftrag();
     }, 2600);
+  }
+  function konfetti() {
+    const box = $("sterne");
+    for (let i = 0; i < 90; i++) {
+      const k = document.createElement("div");
+      k.className = "konfetti";
+      k.style.left = (Math.random() * 100) + "%";
+      k.style.background = K.ZAHLFARBEN[i % 10];
+      k.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
+      k.style.setProperty("--dreh", (Math.random() * 900 - 450) + "deg");
+      k.style.animationDuration = (1.6 + Math.random() * 1.2) + "s";
+      k.style.animationDelay = (Math.random() * 0.4) + "s";
+      if (i % 3 === 0) k.style.borderRadius = "50%";
+      box.appendChild(k);
+      setTimeout(function () { k.remove(); }, 3400);
+    }
   }
   function sterne() {
     const box = $("sterne");
@@ -254,8 +278,25 @@
   }
 
   /* ---------- Start & Ende ---------- */
+  // Zahlen-Beutel: jede Zahl der Stufe kommt gleich oft dran, keine Zahl zweimal hintereinander.
+  // Schwer: immer mindestens 3 große Zahlen (5–9) und 2 kleine (0–4).
+  function bereich(von, bis) { const l = []; for (let i = von; i <= bis; i++) l.push(i); return l; }
+  function macheBeutel(stufe) {
+    const s = STUFEN[stufe];
+    if (stufe === "schwer") {
+      return mische(mische(bereich(0, 4)).slice(0, 2).concat(mische(bereich(5, 9)).slice(0, 3)));
+    }
+    const beutel = [];
+    while (beutel.length < RUNDEN) {
+      const runde = mische(bereich(s.von, s.bis));
+      if (beutel.length && runde[0] === beutel[beutel.length - 1]) runde.push(runde.shift());
+      beutel.push.apply(beutel, runde);
+    }
+    return beutel.slice(0, RUNDEN);
+  }
   function starte(stufe) {
     state.stufe = stufe; state.runde = 0; state.letzte = -1;
+    state.beutel = macheBeutel(stufe);
     zeige("spiel");
     neueRunde();
   }
@@ -267,7 +308,8 @@
       d.firstChild.style.animationDelay = (i * 0.15) + "s";
       box.appendChild(d.firstChild);
     }
-    K.spiele("richtig-tada.mp3");
+    K.spiele("jingle-geschafft.mp3");
+    K.spiele("klatschen.mp3");
   }
 
   // Eigenes Baumbild (bilder/obst/baum.png) ersetzt den gezeichneten Baum, wenn vorhanden
@@ -283,7 +325,11 @@
 
   K.ladeTexte("de").then(function () {
     K.baueLeiste({ zurueck: "../index.html" });
-    K.vorladen(["zaehl-ding.mp3", "richtig-tada.mp3", "falsch-ups.mp3", "uebergang.mp3"]);
+    // Im Spiel führt „Zurück“ zur Stufenwahl, erst dort zur Startseite
+    document.querySelector(".leiste a").addEventListener("click", function (e) {
+      if (!$("start").classList.contains("aktiv")) { e.preventDefault(); state.gesperrt = true; zeige("start"); }
+    });
+    K.vorladen(["zaehl-ding-1.mp3", "zaehl-ding-2.mp3", "zaehl-ding-3.mp3", "jingle-geschafft.mp3", "klatschen.mp3", "falsch-ups.mp3", "uebergang.mp3"]);
     document.querySelectorAll(".stufe").forEach(function (b) {
       b.addEventListener("click", function () { starte(b.dataset.stufe); });
     });
