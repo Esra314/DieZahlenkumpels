@@ -88,15 +88,52 @@
       tts.speak(u);
     });
   }
+  /* Aufnahmen, die es schon gibt (aus eak's Lucas-Videos). Nur wenn ALLE Teile eines Satzes
+     da sind, spricht die Aufnahme – sonst liest der Browser den ganzen Satz vor, damit nie
+     ein Stück fehlt. Neue Aufnahmen: Datei nach sounds/stimmen/ und Namen hier eintragen. */
+  const STIMMEN = new Set(["ja-richtig", "juhu", "korb-leer", "lecker", "nochmal", "nochmal-zaehlen", "obst-0", "obst-1", "obst-2", "obst-3", "obst-4", "obst-5", "obst-6", "obst-7", "obst-8", "obst-9", "richtig-0", "richtig-1", "richtig-2", "richtig-3", "richtig-4", "richtig-5", "richtig-6", "richtig-7", "richtig-8", "richtig-9", "schritt-fuer-schritt", "wo-landet-lucas", "zahl-1", "zahl-10", "zahl-2", "zahl-3", "zahl-4", "zahl-5", "zahl-6", "zahl-7", "zahl-8", "zahl-9", "zu-viel", "zu-viel-null", "zu-wenig"]);
+  // Zu diesen Sätzen gibt es einen kurzen Lucas-Film (ohne Ton, läuft synchron zur Aufnahme).
+  const LUCAS_FILME = new Set(["ja-richtig", "juhu", "korb-leer", "lecker", "nochmal", "nochmal-zaehlen", "obst-0", "obst-1", "obst-2", "obst-3", "obst-4", "obst-5", "obst-6", "obst-7", "obst-8", "obst-9", "richtig-0", "richtig-1", "richtig-2", "richtig-4", "richtig-6", "richtig-7", "richtig-8", "richtig-9", "schritt-fuer-schritt", "wo-landet-lucas", "zahl-1", "zahl-10", "zahl-2", "zahl-6", "zahl-7", "zahl-8", "zahl-9", "zu-viel", "zu-viel-null", "zu-wenig"]);
+  function stimmName(pfad) { return pfad.replace(/^stimmen\/lucas-/, "").replace(/\.mp3$/, ""); }
+  let film = null;
+  function lucasFilm(name) {
+    const erz = document.getElementById("erzaehler");
+    if (!erz) return;
+    const bild = erz.querySelector("img");
+    if (!film) {
+      film = document.createElement("video");
+      film.className = "lucas-film"; film.muted = true; film.playsInline = true;
+      film.setAttribute("playsinline", ""); film.setAttribute("muted", ""); film.preload = "auto";
+      film.addEventListener("ended", filmAus);
+    }
+    if (film.parentNode !== erz) erz.insertBefore(film, erz.firstChild);
+    film.src = BASIS + "video/lucas/lucas-" + name + ".mp4";
+    const p = film.play();
+    erz.classList.add("film-an");
+    if (p && p.catch) p.catch(filmAus);
+    if (bild) bild.setAttribute("aria-hidden", "true");
+  }
+  function filmAus() {
+    const erz = document.getElementById("erzaehler");
+    if (erz) erz.classList.remove("film-an");
+    if (film) film.pause();
+  }
   let sprichNr = 0;
   async function sprich(text, dateien) {
     if (!einst.effekte) return;
     const nr = ++sprichNr;
     dateien = dateien || [];
-    if (!dateien.length || fehlt[dateien[0]]) return vorlesen(text);
-    const ok = await spiele(dateien[0]);
-    if (!ok) { if (nr === sprichNr && fehlt[dateien[0]]) return vorlesen(text); return; }
-    for (let i = 1; i < dateien.length; i++) { if (nr !== sprichNr) return; await spiele(dateien[i]); }
+    const alleDa = dateien.length && dateien.every(function (d) { return STIMMEN.has(stimmName(d)) && !fehlt[d]; });
+    if (!alleDa) { filmAus(); return vorlesen(text); }
+    if (tts) tts.cancel();
+    for (let i = 0; i < dateien.length; i++) {
+      if (nr !== sprichNr) return;
+      const name = stimmName(dateien[i]);
+      if (LUCAS_FILME.has(name)) lucasFilm(name); else filmAus();
+      const ok = await spiele(dateien[i]);
+      if (!ok && i === 0 && nr === sprichNr && fehlt[dateien[0]]) { filmAus(); return vorlesen(text); }
+    }
+    if (nr === sprichNr) setTimeout(function () { if (nr === sprichNr) filmAus(); }, 150);
   }
   // Mehrere Töne nacheinander (z. B. Stimme nach dem Effekt)
   async function spieleNacheinander(liste) {

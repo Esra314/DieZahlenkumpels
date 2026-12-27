@@ -140,3 +140,8 @@ Dosyaları değiştirdikten sonra `sw.js` içindeki `VERSION` değerini bir art�
 ## Yerel deneme
 
 `lang/de.json` dosyası `fetch` ile okunduğu için dosyaya çift tıklayınca çalışmaz. Bir yerel sunucu gerekir, örneğin klasörde `python3 -m http.server`, sonra tarayıcıda `http://localhost:8000`. Ya da doğrudan GitHub Pages'te dene.
+
+
+## Lucas'ın sesleri ve videoları (Aralık 2026)
+
+Lucas'ın sesi eak'in Veo videolarından kesildi: `sounds/stimmen/lucas-*.mp3`. Konuşurken oynayan sessiz kısa filmler: `video/lucas/lucas-*.mp4` (parmakları yanlış sayı gösteren cümlelerde film yok, sadece ses). Hazır olan sesler `js/kumpels.js` içindeki `STIMMEN` listesinde, filmler `LUCAS_FILME` listesinde. Bir cümlenin parçalarından biri eksikse cümlenin tamamını tarayıcı sesi okur. Eksik olanlar: Video 15–20 (Plus und Minus soru parçaları).
