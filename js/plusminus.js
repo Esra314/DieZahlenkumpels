@@ -137,7 +137,9 @@
   }
   async function lucasIsst(schnell) {
     const t = schnell ? 0.55 : 1;
-    const e = $("esser"), erz = $("erzaehler-bild").getBoundingClientRect();
+    const e = $("esser");
+    const quelle = $("erzaehler").querySelector(".lucas-buehne");
+    const erz = (quelle && quelle.offsetWidth ? quelle : $("erzaehler-bild")).getBoundingClientRect();
     e.style.transition = "none";
     e.style.height = erz.height + "px";
     setzeEsser(erz.left + erz.width / 2, erz.bottom);

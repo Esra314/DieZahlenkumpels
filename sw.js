@@ -1,6 +1,6 @@
 /* Die Zahlenkumpels – Service Worker für Offline-Betrieb.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden. */
-const VERSION = "zk-v11";
+const VERSION = "zk-v12";
 const DATEIEN = [
   "./",
   "./index.html",
@@ -25,6 +25,8 @@ const DATEIEN = [
   "./bilder/figuren/bobo.png",
   "./bilder/figuren/bruno.png",
   "./bilder/figuren/lucas.png",
+  "./bilder/figuren/lucas-film.png",
+  "./video/lucas/lucas-ruhe.mp4",
   "./bilder/figuren/zahl-0.png",
   "./bilder/figuren/zahl-1.png",
   "./bilder/figuren/zahl-2.png",

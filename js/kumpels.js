@@ -95,29 +95,42 @@
   // Zu diesen Sätzen gibt es einen kurzen Lucas-Film (ohne Ton, läuft synchron zur Aufnahme).
   const LUCAS_FILME = new Set(["ja-richtig", "juhu", "korb-leer", "lecker", "nochmal", "nochmal-zaehlen", "obst-0", "obst-1", "obst-2", "obst-3", "obst-4", "obst-5", "obst-6", "obst-7", "obst-8", "obst-9", "richtig-0", "richtig-1", "richtig-2", "richtig-4", "richtig-6", "richtig-7", "richtig-8", "richtig-9", "schritt-fuer-schritt", "wo-landet-lucas", "zahl-1", "zahl-10", "zahl-2", "zahl-6", "zahl-7", "zahl-8", "zahl-9", "zu-viel", "zu-viel-null", "zu-wenig"]);
   function stimmName(pfad) { return pfad.replace(/^stimmen\/lucas-/, "").replace(/\.mp3$/, ""); }
-  let film = null;
-  function lucasFilm(name) {
+  /* Lucas als Film: unten läuft immer ein ruhiger Film (Lucas steht und bewegt sich leicht),
+     oben der Film des Satzes, der gerade gesprochen wird. So springt Lucas nie auf ein
+     starres Bild zurück. Sätze ohne eigenen Film zeigen den ruhigen Film. */
+  let buehne = null, ruhe = null, film = null;
+  function neuesVideo(cls) {
+    const v = document.createElement("video");
+    v.className = cls; v.muted = true; v.playsInline = true; v.preload = "auto";
+    v.setAttribute("playsinline", ""); v.setAttribute("muted", "");
+    return v;
+  }
+  function lucasBuehne() {
     const erz = document.getElementById("erzaehler");
-    if (!erz) return;
-    const bild = erz.querySelector("img");
-    if (!film) {
-      film = document.createElement("video");
-      film.className = "lucas-film"; film.muted = true; film.playsInline = true;
-      film.setAttribute("playsinline", ""); film.setAttribute("muted", ""); film.preload = "auto";
+    if (!erz) return null;
+    if (!buehne) {
+      buehne = document.createElement("div"); buehne.className = "lucas-buehne";
+      ruhe = neuesVideo("lucas-ruhe"); ruhe.loop = true; ruhe.src = BASIS + "video/lucas/lucas-ruhe.mp4";
+      film = neuesVideo("lucas-film");
+      film.addEventListener("playing", function () { buehne.classList.add("spricht"); });
       film.addEventListener("ended", filmAus);
+      ruhe.addEventListener("playing", function () { erz.classList.add("film-an"); });
+      ruhe.addEventListener("error", function () { erz.classList.remove("film-an"); });
+      buehne.appendChild(ruhe); buehne.appendChild(film);
     }
-    if (film.parentNode !== erz) erz.insertBefore(film, erz.firstChild);
+    if (buehne.parentNode !== erz) { erz.insertBefore(buehne, erz.firstChild); }
+    if (ruhe.paused) { const p = ruhe.play(); if (p && p.catch) p.catch(function () {}); }
+    return buehne;
+  }
+  function lucasFilm(name) {
+    if (!lucasBuehne()) return;
     film.src = BASIS + "video/lucas/lucas-" + name + ".mp4";
     const p = film.play();
-    erz.classList.add("film-an");
     if (p && p.catch) p.catch(filmAus);
-    if (bild) bild.setAttribute("aria-hidden", "true");
   }
-  function filmAus() {
-    const erz = document.getElementById("erzaehler");
-    if (erz) erz.classList.remove("film-an");
-    if (film) film.pause();
-  }
+  function filmAus() { if (buehne) buehne.classList.remove("spricht"); }
+  document.addEventListener("DOMContentLoaded", lucasBuehne);
+  if (document.readyState !== "loading") setTimeout(lucasBuehne, 0);
   let sprichNr = 0;
   async function sprich(text, dateien) {
     if (!einst.effekte) return;
