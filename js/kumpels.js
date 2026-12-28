@@ -76,6 +76,7 @@
     else deStimme = alle.find(function (v) { return /google|natural|neural/i.test(v.name); }) || alle[0] || null;
   }
   if (tts) { waehleStimme(); tts.addEventListener && tts.addEventListener("voiceschanged", waehleStimme); }
+  let vorleseNr = 0;
   function vorlesen(text) {
     return new Promise(function (fertig) {
       if (!tts || !einst.effekte || !text) return fertig(false);
@@ -83,8 +84,12 @@
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "de-DE"; if (deStimme) u.voice = deStimme;
       u.rate = 0.9; u.pitch = istMaennlich ? 1.2 : 0.85;   // ohne Männerstimme etwas tiefer u.volume = einst.effektLaut;
-      const sicher = setTimeout(function () { fertig(true); }, 1500 + text.length * 120);
-      u.onend = u.onerror = function () { clearTimeout(sicher); fertig(true); };
+      // Solange die Browserstimme liest, bewegt Lucas den Mund (ruhiger Sprech-Film in Schleife)
+      const meins = ++vorleseNr;
+      sprechSchleife(true);
+      const ende = function () { clearTimeout(sicher); if (meins === vorleseNr) sprechSchleife(false); fertig(true); };
+      const sicher = setTimeout(ende, 1500 + text.length * 120);
+      u.onend = u.onerror = ende;
       tts.speak(u);
     });
   }
@@ -128,7 +133,14 @@
     const p = film.play();
     if (p && p.catch) p.catch(filmAus);
   }
-  function filmAus() { if (buehne) buehne.classList.remove("spricht"); }
+  function filmAus() { if (buehne) buehne.classList.remove("spricht"); if (film) film.loop = false; }
+  function sprechSchleife(an) {
+    if (!an) { filmAus(); return; }
+    if (!lucasBuehne()) return;
+    film.loop = true;
+    film.src = BASIS + "video/lucas/lucas-korb-leer.mp4";
+    const p = film.play(); if (p && p.catch) p.catch(filmAus);
+  }
   document.addEventListener("DOMContentLoaded", lucasBuehne);
   if (document.readyState !== "loading") setTimeout(lucasBuehne, 0);
   let sprichNr = 0;
