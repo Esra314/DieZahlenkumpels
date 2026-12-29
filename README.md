@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -160,3 +160,19 @@ Lucas'ın sesi eak'in Veo videolarından kesildi: `sounds/stimmen/lucas-*.mp3`. 
 | `lucas-obst-birne-einer.mp3` | „eine Birne“ (`lucas-obst-1.mp3` içinden kesildi) | var |
 | `lucas-wie-viele-zusammen.mp3` | „Wie viele Früchte sind das zusammen?“ | eksik |
 | `lucas-genug.mp3` | „Genug!“ | eksik |
+
+## Zahlenzug
+
+Her vagonda bir sayı var, biri eksik. Çocuk eksik sayıya dokunur ya da onu boş vagona sürükler.
+Kolay: 1–5, dört vagon. Orta: 0–10, beş vagon. Zor: geriye doğru ve ikişer ikişer (0–10).
+Sayma adımları: 2'şer (20'ye kadar), 3'er, 4'er, 5'er (30'a kadar), dört vagon.
+10'dan büyük sayıların Lucas kaydı henüz yok: bu trenlerde sayı yazıyla gösterilir ve sadece „ding“ çalar.
+
+Bu oyunda tarayıcı sesi hiç kullanılmaz, sadece Lucas'ın kendi kayıtları konuşur. Soruyu treni sayarak sorar ve boş vagonda durur.
+
+| Dosya | İçerik |
+|---|---|
+| `lucas-welche-zahl-fehlt.mp3` | „Welche Zahl fehlt?“ (**henüz yok**; gelince `js/kumpels.js` içindeki `STIMMEN` listesine `welche-zahl-fehlt` eklenir) |
+| `lucas-zahl-0.mp3` | „Null!“ (`lucas-richtig-0.mp3` içinden kesildi) |
+| `zug-tuten.mp3`, `zug-fahrt.mp3` | kodla üretilen tren düdüğü ve tren sesi |
+| `video/zug-geschafft.mp4` | oyun sonu: intro videosundan kısa sessiz sahne |

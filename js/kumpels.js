@@ -104,10 +104,11 @@
   // Zu diesen Sätzen gibt es einen kurzen Lucas-Film (ohne Ton, läuft synchron zur Aufnahme).
   const LUCAS_FILME = new Set(["ja-richtig", "juhu", "korb-leer", "lecker", "nochmal", "nochmal-zaehlen", "obst-0", "obst-1", "obst-2", "obst-3", "obst-4", "obst-5", "obst-6", "obst-7", "obst-8", "obst-9", "richtig-0", "richtig-1", "richtig-2", "richtig-4", "richtig-6", "richtig-7", "richtig-8", "richtig-9", "schritt-fuer-schritt", "wo-landet-lucas", "zahl-1", "zahl-10", "zahl-2", "zahl-6", "zahl-7", "zahl-8", "zahl-9", "zu-viel", "zu-viel-null", "zu-wenig",
     "wort-0", "wort-1", "wort-2", "wort-3", "wort-4", "wort-5", "wort-6", "wort-10", "wie-viel-ist", "hier-sind", "wenn-ich", "plus", "minus", "ist", "obst-apfel-viele", "obst-birne-viele", "obst-pflaume-viele", "obst-erdbeere-viele", "obst-orange-viele", "obst-kirsche-viele"]);
-  // Gibt es Lucas' Aufnahme? Mit einem Namen ("zahl-3") oder einer Liste von Dateien, die alle da sein müssen
-  function hatStimme(was) {
-    if (typeof was === "string") return STIMMEN.has(was);
-    return was.length > 0 && was.every(function (d) { return STIMMEN.has(stimmName(d)) && !fehlt[d]; });
+  STIMMEN.add("zahl-0");   // „Null!“, aus „Super! Null – gar nichts!“ geschnitten
+  // Gibt es dafür Lucas-Aufnahmen? Nimmt einen Namen ("zahl-3"), einen Pfad oder eine Liste davon.
+  function hatStimme(namen) {
+    const liste = [].concat(namen);
+    return liste.length > 0 && liste.every(function (d) { return STIMMEN.has(stimmName(d)) && !fehlt[d]; });
   }
   function stimmName(pfad) { return pfad.replace(/^stimmen\/lucas-/, "").replace(/\.mp3$/, ""); }
   /* Lucas als Film: unten läuft immer ein ruhiger Film (Lucas steht und bewegt sich leicht),

@@ -60,13 +60,20 @@
       <span class="alter">3–8</span>
       <span class="karte-sterne" data-spiel="laufen" data-max="20"></span>
     </a>
+    <a class="karte" href="zug.html">
+      <div class="bild"><img src="../bilder/figuren/zahl-1.png" alt="" style="height:62%"><img src="../bilder/figuren/zahl-2.png" alt="" style="height:62%"><span class="gross">?</span><img src="../bilder/figuren/zahl-4.png" alt="" style="height:62%"></div>
+      <h2 class="titel" data-text="spiele.zug.titel">Zahlenzug</h2>
+      <p data-text="spiele.zug.beschreibung">Welche Zahl fehlt?</p>
+      <span class="alter">4–8</span>
+      <span class="karte-sterne" data-spiel="zug" data-max="35"></span>
+    </a>
   </div>
   <script src="../js/kumpels.js"></script>
   <script src="../js/spielhelfer.js"></script>
   <script>
     Kumpels.ladeTexte("de").then(function () { Kumpels.baueLeiste({ zurueck: "../index.html" }); });
     document.querySelectorAll("[data-obst]").forEach(function (el) { el.appendChild(Spiel.obstBild(el.dataset.obst)); });
-    // Gesammelte Sterne je Spiel (beste Wertung jeder Stufe zusammen, max. 15)
+    // Gesammelte Sterne je Spiel (beste Wertung jeder Stufe zusammen; max. 15, sonst data-max)
     document.querySelectorAll(".karte-sterne").forEach(function (box) {
       const stufen = Spiel.leseSterne()[box.dataset.spiel] || {};
       const summe = Object.values(stufen).reduce(function (a, b) { return a + b; }, 0);

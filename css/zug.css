@@ -1,0 +1,104 @@
+/* Spiel: Zahlenzug (gemeinsame Teile in spiel.css)
+   --u = Breite eines Wagens: der ganze Zug passt immer auf den Bildschirm */
+#spiel { --wagen: 5; --gleis: 35vh; --u: min(calc(95vw / (var(--wagen) + 1.25)), 25vh); background-image: url("../hintergruende/dorfweg.jpg"); overflow: hidden; }
+#spiel .erzaehler { left: 96px; right: 250px; top: 1vh; height: 24vh; }
+
+/* Gleis */
+.gleis { position: absolute; left: 0; right: 0; bottom: calc(var(--gleis) - 3.4vh); height: 3.4vh;
+  background: linear-gradient(#8d99a6 0 26%, var(--dunkel) 26% 38%, transparent 38%),
+    repeating-linear-gradient(90deg, #8a5a35 0 3vh, transparent 3vh 6.5vh); border-top: 3px solid var(--dunkel); }
+
+/* Zug */
+.zug { position: absolute; left: 0; right: 0; bottom: var(--gleis); display: flex; justify-content: center; align-items: flex-end;
+  gap: calc(var(--u) * .05); transition: transform 1.6s cubic-bezier(.2,.7,.3,1); }
+.zug.wartet { transform: translateX(110vw); }
+.zug.weg { transform: translateX(-110vw); transition-timing-function: cubic-bezier(.6,0,.9,.5); }
+.lok { position: relative; width: calc(var(--u) * 1.15); flex: none; }
+.lok svg { display: block; width: 100%; overflow: visible; }
+.lok .lok-lucas { position: absolute; left: 60%; top: 12%; width: 27%; height: 32%; object-fit: cover; object-position: 50% 12%; }
+.lok-rad { transform-box: fill-box; transform-origin: center; }
+.dampf { position: absolute; left: 16%; top: -6%; width: 22%; aspect-ratio: 1; border-radius: 50%; background: #fff; border: 3px solid var(--dunkel); opacity: 0; }
+.faehrt .dampf { animation: dampf 1s ease-out infinite; }
+.faehrt .dampf:nth-of-type(2) { animation-delay: .5s; }
+.faehrt .rad, .faehrt .lok-rad { animation: rollen .6s linear infinite; }
+.faehrt .gast { animation: ruckeln .3s ease-in-out infinite alternate; }
+
+.wagen { position: relative; width: calc(var(--u) * var(--b, 1)); flex: none; }
+.gast { height: calc(var(--u) * 1.02); display: flex; align-items: flex-end; justify-content: center; margin-bottom: calc(var(--u) * -.02); position: relative; z-index: 1; transform-origin: 50% 100%; }
+.gast img { max-width: 100%; max-height: 100%; min-width: 0; object-fit: contain; object-position: 50% 100%; }
+/* Zweistellig: gleich hoch wie eine Ziffer, die zweite Figur rückt etwas vor die Hand der ersten */
+.gast.zweistellig img, .antwort.zweistellig img, .laeufer.zweistellig img { width: 62%; max-width: none; flex: none; }
+.zweistellig img + img { margin-left: -24%; }
+.platte { position: relative; height: calc(var(--u) * .2); margin-bottom: calc(var(--u) * .15); background: var(--sonne); border: max(3px, calc(var(--u) * .03)) solid var(--dunkel); border-radius: calc(var(--u) * .07); }
+.platte::before { content: ""; position: absolute; left: calc(var(--u) * -.14); width: calc(var(--u) * .12); top: 38%; height: 26%; background: var(--dunkel); }
+.rad { position: absolute; bottom: calc(var(--u) * -.18); width: calc(var(--u) * .27); height: calc(var(--u) * .27); border-radius: 50%;
+  border: max(3px, calc(var(--u) * .03)) solid var(--dunkel); background: linear-gradient(90deg, transparent 44%, var(--dunkel) 44% 56%, transparent 56%), linear-gradient(transparent 44%, var(--dunkel) 44% 56%, transparent 56%), #c9d3dc; }
+.rad:first-child { left: 12%; } .rad:last-child { right: 12%; }
+
+/* Leerer Wagen */
+.leer .gast span { width: 84%; height: 90%; margin-bottom: 6%; border: max(4px, calc(var(--u) * .04)) dashed var(--dunkel); border-radius: calc(var(--u) * .16); background: rgba(255,255,255,.85);
+  display: flex; align-items: center; justify-content: center; font-family: var(--titel); font-size: calc(var(--u) * .62); animation: lockt 1.4s ease-in-out infinite; }
+.leer.nah .gast span { background: var(--sonne); }
+.leer.dran .gast span { animation: ruft 1s ease-out; }
+.wagen.dran:not(.leer) .gast { animation: zaehlHopp .6s ease-out; }
+.wagen.neu .platte { background: #a8e6a1; }
+
+/* Antworten */
+.antworten { position: absolute; left: 0; right: 0; bottom: 2.5vh; height: 25vh; display: flex; justify-content: center; align-items: flex-end; gap: 4vw; z-index: 20; }
+.antwort { --h: min(25vh, calc(86vw / var(--wahl, 3))); height: var(--h); width: calc(var(--h) * var(--b, 1)); flex: none; min-width: 64px; min-height: 64px; padding: 1vh; background: rgba(255,255,255,.88); border: 4px solid var(--dunkel); border-radius: 26px; box-shadow: 0 6px 0 var(--dunkel);
+  display: flex; align-items: flex-end; justify-content: center; cursor: grab; touch-action: none; animation: auftauchen .45s ease-out backwards; transition: transform .25s ease-out; }
+.antwort img { max-width: 100%; max-height: 100%; min-width: 0; object-fit: contain; pointer-events: none; }
+.antwort.zieht { transition: none; animation: none; z-index: 40; cursor: grabbing; background: transparent; border-color: transparent; box-shadow: none; }
+.antwort.nein { animation: wackelnNein .3s 2; }
+.antwort.falsch { opacity: .35; animation: none; cursor: default; }
+.antwort.weg { visibility: hidden; }
+.antwort:focus-visible { outline: 5px solid #3F68E0; outline-offset: 4px; }
+.laeufer { position: fixed; z-index: 45; display: flex; align-items: flex-end; justify-content: center; transition: left .7s ease-in-out, top .7s ease-in-out, width .7s, height .7s; pointer-events: none; }
+.laeufer img { max-width: 100%; max-height: 100%; min-width: 0; object-fit: contain; animation: rennt .16s ease-in-out infinite alternate; }
+
+/* Startbild und Ende */
+.start-zug { --u: min(15vw, 14vh); display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--u) * .05); }
+.stufen.schritte { gap: 12px; }
+#start .schritte .stufe { min-width: 128px; font-size: 1.7rem; background: #d5e8fb; padding-top: .5em; }
+.ende-film { height: 36vh; max-width: 90vw; aspect-ratio: 16 / 9; object-fit: cover; border: 5px solid var(--dunkel); border-radius: 28px; box-shadow: 0 8px 0 var(--dunkel); background: var(--himmel); }
+
+@keyframes rollen { to { transform: rotate(-360deg); } }
+@keyframes ruckeln { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-3%) rotate(1.5deg); } }
+@keyframes dampf { 0% { opacity: .95; transform: translate(0,0) scale(.4); } 100% { opacity: 0; transform: translate(130%, -190%) scale(1.7); } }
+@keyframes lockt { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes ruft { 0%,100% { transform: scale(1); } 30% { transform: scale(1.25) rotate(-6deg); } 60% { transform: scale(1.2) rotate(6deg); } }
+@keyframes zaehlHopp { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-18%); } }
+@keyframes auftauchen { from { transform: translateY(30vh); } to { transform: translateY(0); } }
+@keyframes rennt { from { transform: rotate(-5deg); } to { transform: translateY(-6%) rotate(5deg); } }
+
+@media (orientation: portrait) {
+  #spiel { --gleis: 42vh; }
+  #spiel .erzaehler { left: 2vw; right: 2vw; top: 11vh; height: 17vh; }
+  .antworten { bottom: 9vh; height: 22vh; gap: 3vw; }
+  .ende-film { height: auto; width: 90vw; }
+  #start { gap: 1.4vh; }
+  #start .stufen { gap: 10px; width: 100%; max-width: 620px; flex-wrap: nowrap; }
+  #start .knopf.stufe { flex: 1 1 0; min-width: 0; padding: .5em .2em; font-size: clamp(1.2rem, 5.4vw, 1.9rem); border-radius: 22px; }
+  #start .knopf.stufe small { font-size: clamp(.8rem, 3.2vw, 1rem); }
+  #start .stufe-sterne svg { width: clamp(13px, 3.8vw, 22px); height: clamp(13px, 3.8vw, 22px); }
+  #start .schritte .stufe-sterne { gap: 0; }
+  #start .schritte .stufe-sterne svg { width: clamp(11px, 3.2vw, 22px); height: clamp(11px, 3.2vw, 22px); }
+  /* Hochkant: Lok ragt links halb aus dem Bild, dafür sind die Zahlen größer */
+  #spiel { --u: calc(97vw / (var(--wagen) + .78)); }
+  #spiel .zug { justify-content: flex-end; padding-right: 1vw; }
+  /* Ziggy schaut am Himmel vorbei und verdeckt keine Antwort */
+  #spiel .ziggy { bottom: 57vh; height: 13vh; left: auto; right: 4vw; transform: translateX(150%) rotate(15deg); flex-direction: row; }
+  #spiel .ziggy.da { transform: none; }
+}
+@media (orientation: landscape) { #spiel .ziggy { height: 26vh; left: 1vw; bottom: 2vh; } }
+/* Handy quer: Platz für die Stufen-Knöpfe */
+@media (orientation: landscape) and (max-height: 520px) {
+  #start { padding: 8px 16px; gap: 10px; }
+  #start .start-logo { display: none; }
+  #start .start-zug { --u: 15vh; }
+  #start .stufen { gap: 10px; }
+  #start .knopf.stufe { font-size: 1.2rem; min-width: 128px; padding: .25em .6em; }
+  #start .stufe-sterne svg { width: 16px; height: 16px; }
+  #spiel .ziggy .blase { font-size: 1.1rem; padding: 2px 10px; margin-bottom: 2px; border-width: 3px; }
+  #ende { padding: 8px 16px; } #ende .ende-film { height: 38vh; } #ende h2 { font-size: 2rem; } #ende .ende-sterne svg { width: 44px; height: 44px; }
+}

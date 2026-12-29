@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Zahlenzug – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/zug.css">
+</head>
+<body data-musik="musik-titelsong.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.zug.titel">Zahlenzug</h1>
+    <div class="start-zug">
+      <div class="lok" aria-hidden="true">
+        <svg viewBox="0 0 230 210"><g stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round">
+          <path d="M36 82 L30 40 H78 L72 82Z" fill="#3a3f47"/><rect x="24" y="28" width="60" height="16" rx="6" fill="#F7EC7E"/>
+          <rect x="112" y="8" width="104" height="22" rx="9" fill="#3a3f47"/><rect x="122" y="28" width="86" height="130" fill="#e2574c"/>
+          <rect x="134" y="42" width="62" height="58" rx="8" fill="#dff1fa"/>
+          <rect x="14" y="80" width="112" height="78" rx="22" fill="#e2574c"/><path d="M52 82V156M92 82V156" stroke="#F7EC7E" stroke-width="9"/>
+          <circle cx="16" cy="112" r="11" fill="#F7EC7E"/><path d="M14 158 H222 V176 H4Z" fill="#3a3f47"/>
+          <g class="lok-rad"><circle cx="48" cy="182" r="24" fill="#c9d3dc"/><path d="M48 160V204M26 182H70" stroke-width="6"/></g>
+          <g class="lok-rad"><circle cx="108" cy="182" r="24" fill="#c9d3dc"/><path d="M108 160V204M86 182H130" stroke-width="6"/></g>
+          <g class="lok-rad"><circle cx="176" cy="176" r="30" fill="#c9d3dc"/><path d="M176 148V204M148 176H204" stroke-width="6"/></g>
+        </g></svg>
+        <img class="lok-lucas" src="../bilder/figuren/lucas-film.png" alt=""><b class="dampf"></b><b class="dampf"></b>
+      </div>
+      <div class="wagen"><div class="gast"><img src="../bilder/figuren/zahl-1.png" alt=""></div><div class="platte"><i class="rad"></i><i class="rad"></i></div></div><div class="wagen"><div class="gast"><img src="../bilder/figuren/zahl-2.png" alt=""></div><div class="platte"><i class="rad"></i><i class="rad"></i></div></div><div class="wagen leer"><div class="gast"><span>?</span></div><div class="platte"><i class="rad"></i><i class="rad"></i></div></div><div class="wagen"><div class="gast"><img src="../bilder/figuren/zahl-4.png" alt=""></div><div class="platte"><i class="rad"></i><i class="rad"></i></div></div>
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="punkte">●</span><span data-text="spiele.zug.leicht">Leicht</span><small>1 – 5</small></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="punkte">●●</span><span data-text="spiele.zug.mittel">Mittel</span><small>0 – 10</small></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="punkte">●●●</span><span data-text="spiele.zug.schwer">Schwer</span><small data-text="spiele.zug.vor_zurueck">vor und zurück</small></button>
+    </div>
+    <div class="stufen schritte">
+      <button class="knopf stufe" data-stufe="schritt2"><span data-text="spiele.zug.schritt2">2er</span><small>2, 4, 6 …</small></button>
+      <button class="knopf stufe" data-stufe="schritt3"><span data-text="spiele.zug.schritt3">3er</span><small>3, 6, 9 …</small></button>
+      <button class="knopf stufe" data-stufe="schritt4"><span data-text="spiele.zug.schritt4">4er</span><small>4, 8, 12 …</small></button>
+      <button class="knopf stufe" data-stufe="schritt5"><span data-text="spiele.zug.schritt5">5er</span><small>5, 10, 15 …</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <!-- Lucas stellt die Fragen -->
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas-film.png" alt="Lucas">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text"></span>
+        <span class="nochmal-hoeren" aria-label="Nochmal hören"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </div>
+    </div>
+
+    <!-- Der Zug: Lok links, dahinter die Wagen (js/zug.js) -->
+    <div class="gleis" aria-hidden="true"></div>
+    <div id="zug" class="zug">
+      <div class="lok" aria-hidden="true">
+        <svg viewBox="0 0 230 210"><g stroke="#2b2b2b" stroke-width="7" stroke-linejoin="round">
+          <path d="M36 82 L30 40 H78 L72 82Z" fill="#3a3f47"/><rect x="24" y="28" width="60" height="16" rx="6" fill="#F7EC7E"/>
+          <rect x="112" y="8" width="104" height="22" rx="9" fill="#3a3f47"/><rect x="122" y="28" width="86" height="130" fill="#e2574c"/>
+          <rect x="134" y="42" width="62" height="58" rx="8" fill="#dff1fa"/>
+          <rect x="14" y="80" width="112" height="78" rx="22" fill="#e2574c"/><path d="M52 82V156M92 82V156" stroke="#F7EC7E" stroke-width="9"/>
+          <circle cx="16" cy="112" r="11" fill="#F7EC7E"/><path d="M14 158 H222 V176 H4Z" fill="#3a3f47"/>
+          <g class="lok-rad"><circle cx="48" cy="182" r="24" fill="#c9d3dc"/><path d="M48 160V204M26 182H70" stroke-width="6"/></g>
+          <g class="lok-rad"><circle cx="108" cy="182" r="24" fill="#c9d3dc"/><path d="M108 160V204M86 182H130" stroke-width="6"/></g>
+          <g class="lok-rad"><circle cx="176" cy="176" r="30" fill="#c9d3dc"/><path d="M176 148V204M148 176H204" stroke-width="6"/></g>
+        </g></svg>
+        <img class="lok-lucas" src="../bilder/figuren/lucas-film.png" alt=""><b class="dampf"></b><b class="dampf"></b>
+      </div>
+    </div>
+
+    <!-- Antworten: antippen oder in den leeren Wagen ziehen -->
+    <div id="antworten" class="antworten"></div>
+
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.zug.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <video id="ende-film" class="ende-film" src="../video/zug-geschafft.mp4" poster="../video/zug-geschafft.jpg" muted loop playsinline preload="metadata"></video>
+    <h2 class="titel" data-text="spiele.zug.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.zug.nochmal_spielen">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.zug.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/zug.js"></script>
+</body>
+</html>

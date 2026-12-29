@@ -32,7 +32,17 @@
     "siebzehn",
     "achtzehn",
     "neunzehn",
-    "zwanzig"
+    "zwanzig",
+    "einundzwanzig",
+    "zweiundzwanzig",
+    "dreiundzwanzig",
+    "vierundzwanzig",
+    "fünfundzwanzig",
+    "sechsundzwanzig",
+    "siebenundzwanzig",
+    "achtundzwanzig",
+    "neunundzwanzig",
+    "dreißig"
   ],
   "zahlnamen": [
     "Null",
@@ -114,6 +124,28 @@
       "geschafft": "Geschafft! Schritt für Schritt!",
       "nochmal": "Nochmal",
       "andere_stufe": "Andere Stufe"
+    },
+    "zug": {
+      "titel": "Zahlenzug",
+      "beschreibung": "Welche Zahl fehlt?",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "vor_zurueck": "vor und zurück",
+      "frage": "Welche Zahl fehlt?",
+      "richtig": "Super! Genau {zahl}!",
+      "juhu": "Juhu! {zahl}!",
+      "nochmal": "Versuch es noch mal!",
+      "ups": "Ups!",
+      "abfahrt": "Tut tut!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal_spielen": "Nochmal",
+      "andere_stufe": "Andere Stufe",
+      "ja_richtig": "Ja, richtig!",
+      "schritt2": "2er",
+      "schritt3": "3er",
+      "schritt4": "4er",
+      "schritt5": "5er"
     },
     "laufen": {
       "titel": "Lauf, Lucas!",
