@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `laufen.html` (Lauf, Lucas!) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -40,6 +40,13 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `klatschen.mp3` | benim ürettiğim alkış | doğru cevap |
 | `lied-alles-im-paar.mp3` | Alles im Paar | Gerade oder Ungerade oyunu için saklı |
 | `lied-hallo-ich-bin-die-eins.mp3` | Hallo, ich bin die Eins | Figuren / Hallo-oyunu için saklı |
+
+**Lauf, Lucas! (`spiele/laufen.html`)** – yeni ses dosyaları: `huepf.mp3` (zıplama) ve `platsch.mp3` (su birikintisi), ikisi de üretildi. Bitişteki kısa film `video/laufen-jubel.mp4`, intro videosundan kesildi. Koşan Lucas `bilder/figuren/lucas-lauf-*.png` parçalarından oluşur; bunlar `lucas-film.png` resminden kesildi. Bu oyunda Lucas sadece videolardaki kendi sesiyle konuşur, tarayıcı sesi hiç kullanılmaz. Henüz kaydı olmayan, bu yüzden oyunda söylenmeyen cümleler:
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-tippe-springe.mp3` | „Tippe, dann springe ich!“ |
+| `lucas-wie-viel-ist.mp3`, `lucas-plus.mp3` | „Wie viel ist …“, „plus“ (Plus und Minus için de gerekli) |
 
 **Obst sammeln – Lucas'ın cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lucas söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 

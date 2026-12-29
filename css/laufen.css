@@ -1,0 +1,91 @@
+/* Spiel: Lauf, Lucas! (gemeinsame Teile in spiel.css) */
+#welt { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.start-figuren canvas { height: 100%; width: auto; }
+
+/* Anzeige oben: ein Platz je Frucht */
+.anzeige { position: absolute; z-index: 20; top: 12px; left: 50%; transform: translateX(-50%); min-height: 72px;
+  display: flex; align-items: center; justify-content: center; gap: 12px; max-width: calc(100vw - 580px); pointer-events: none;
+  background: rgba(255,255,255,.88); border: 4px solid var(--dunkel); border-radius: 28px; padding: 6px 16px; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+.anzeige:empty { display: none; }
+.anzeige .plaetze { display: grid; grid-auto-flow: column; gap: 4px; }
+.anzeige .plaetze.viele { grid-auto-flow: row; grid-template-columns: repeat(5, auto); }
+.anzeige .platz { width: 42px; height: 42px; position: relative; }
+.anzeige .plaetze.viele .platz { width: 32px; height: 32px; }
+.anzeige .platz .obst-bild { opacity: .22; filter: grayscale(1); }
+.anzeige .platz.voll .obst-bild { opacity: 1; filter: none; }
+.anzeige .platz.voll { animation: popEinfach .35s ease-out; }
+.anzeige .platz.zaehlt { animation: zaehlen .6s ease-out; }
+.anzeige .ziffer { font-family: var(--titel); font-size: 3rem; line-height: 1; -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; }
+.anzeige .rechen { font-family: var(--titel); font-size: 2.6rem; line-height: 1; }
+.anzeige .gruppe { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.anzeige .gruppe .ziffer { font-size: 2.2rem; }
+.anzeige .gruppe .platz, .anzeige .gruppe .plaetze.viele .platz { width: 32px; height: 32px; }
+@keyframes zaehlen { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.5); } }
+
+/* Lucas mit Sprechblase: groß in der Mitte vor dem Lauf, sonst nur die Blase */
+#spiel .erzaehler { left: 50%; right: auto; transform: translateX(-50%); top: 26vh; height: 44vh; width: max-content; max-width: 94vw; }
+#spiel .erzaehler::before { display: none; }
+#spiel .erzaehler.versteckt { display: none; }
+#spiel .erzaehler.nurblase { top: 118px; height: auto; }
+#spiel .erzaehler.nurblase > .lucas-buehne, #spiel .erzaehler.nurblase > img { display: none; }
+#spiel .erzaehler.nurblase .sprechblase { margin-top: 0; }
+#spiel .erzaehler.nurblase .sprechblase::after { display: none; }
+
+.springen { position: absolute; z-index: 30; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); }
+.knopf.rund.springen { --knopf: 104px; }
+.finger { position: absolute; z-index: 31; right: 34px; bottom: 6px; width: 60px; opacity: 0; pointer-events: none; }
+.finger.da { opacity: 1; animation: tippen .8s ease-in-out infinite; }
+@keyframes tippen { 0%, 100% { transform: translateY(22px); } 50% { transform: translateY(0) scale(.92); } }
+.springen.weg, .finger.weg { display: none; }
+
+/* Antworten (Stufe schwer) */
+.antworten { position: absolute; z-index: 40; left: 0; right: 0; bottom: 2vh; height: 25vh; display: flex; justify-content: center; gap: 4vw; }
+.antworten:empty { display: none; }
+.antwort { height: 100%; min-width: 88px; background: rgba(255,255,255,.88); border: 4px solid var(--dunkel); border-radius: 26px; padding: 1vh 1.6vh;
+  cursor: pointer; display: flex; align-items: flex-end; justify-content: center; box-shadow: 0 6px 0 var(--dunkel); animation: herein .5s ease-out backwards; }
+.antwort img { height: 100%; min-width: 0; object-fit: contain; pointer-events: none; }
+.antwort.zehn img { height: 92%; margin: 0 -1vh; }
+.antwort.nein { animation: wackelnNein .3s 2; }
+.antwort.falsch { opacity: .35; pointer-events: none; }
+.antwort.richtig { background: var(--sonne); animation: huepfen .5s ease-out 4; }
+.antworten.gesperrt { pointer-events: none; }
+@keyframes herein { from { transform: translateY(40vh); } }
+
+.jubel { width: min(86vw, 640px); max-height: 46vh; aspect-ratio: 16 / 9; object-fit: cover; border: 5px solid var(--dunkel); border-radius: 28px; background: var(--himmel); }
+
+@media (orientation: portrait), (max-width: 860px) {
+  .anzeige { top: 96px; max-width: 96vw; }
+}
+@media (orientation: portrait) {
+  #start { padding-top: 100px; gap: 1.2vh; }
+  #start .start-logo { width: 62vw; } #start .start-figuren { height: 20vh; }
+  #start .stufen { flex-direction: column; gap: 14px; }
+  #start .knopf.stufe { font-size: 1.6rem; min-width: 210px; padding: .15em 1em .3em; line-height: 1.15; }
+  #start .stufe-sterne { margin-top: 1px; }
+  #spiel .erzaehler { top: 190px; height: auto; flex-direction: column; align-items: center; gap: 14px; width: 92vw; }
+  #spiel .erzaehler > .lucas-buehne, #spiel .erzaehler > img { height: 30vh; flex: none; }
+  #spiel .erzaehler .sprechblase { margin-top: 0; } #spiel .erzaehler .sprechblase::after { display: none; }
+  #spiel .erzaehler.nurblase { top: 200px; }
+  .antworten { height: 19vh; bottom: 5vh; gap: 2vw; }
+  .antwort { min-width: 0; flex: 0 1 31vw; padding: 1vh .6vh; }
+  .antwort img { height: auto; max-height: 100%; max-width: 100%; }
+  .antwort.zehn img { height: auto; max-width: 56%; }
+}
+@media (orientation: portrait) and (max-height: 700px) { #start .start-logo { display: none; } #start .start-figuren { height: 17vh; } }
+/* Quer: Antworten rechts, damit Lucas links frei steht */
+@media (orientation: landscape) { .antworten { left: 40vw; gap: 2vw; } }
+/* Handy quer: wenig Höhe */
+@media (orientation: landscape) and (max-height: 480px) {
+  .anzeige { top: 10px; min-height: 60px; padding: 2px 10px; gap: 8px; max-width: calc(100vw - 360px); }
+  .anzeige .platz, .anzeige .plaetze.viele .platz { width: 26px; height: 26px; }
+  .anzeige .gruppe { flex-direction: row; gap: 6px; }
+  .anzeige .gruppe .platz, .anzeige .gruppe .plaetze.viele .platz { width: 18px; height: 18px; }
+  .anzeige .gruppe .plaetze { grid-auto-flow: row; grid-template-columns: repeat(3, auto); gap: 1px; }
+  #spiel .erzaehler.nurblase { top: 88px; }
+  .auftrag-text { font-size: 1.3rem; } .auftrag-zahl { font-size: 3rem; }
+  .knopf.rund.springen { --knopf: 84px; }
+  .finger { right: 26px; width: 48px; }
+  .antworten { height: 31vh; left: 44vw; }
+  #start { gap: 1vh; padding-top: 12px; } #start .start-logo { display: none; } #start .start-figuren { height: 30vh; }
+  .jubel { height: 38vh; width: auto; max-height: none; } #ende { padding-top: 12px; } #ende h2 { font-size: 1.8rem; } #ende .ende-sterne svg { width: 40px; height: 40px; }
+}

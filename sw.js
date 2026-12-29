@@ -1,6 +1,6 @@
 /* Die Zahlenkumpels – Service Worker für Offline-Betrieb.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden. */
-const VERSION = "zk-v15";
+const VERSION = "zk-v16";
 const DATEIEN = [
   "./",
   "./index.html",
@@ -8,13 +8,16 @@ const DATEIEN = [
   "./spiele/index.html",
   "./spiele/obstkorb.html",
   "./spiele/plusminus.html",
+  "./spiele/laufen.html",
   "./css/basis.css",
   "./css/obstkorb.css",
   "./css/plusminus.css",
+  "./css/laufen.css",
   "./css/spiel.css",
   "./js/kumpels.js",
   "./js/obstkorb.js",
   "./js/plusminus.js",
+  "./js/laufen.js",
   "./js/spielhelfer.js",
   "./lang/de.json",
   "./schrift/LilitaOne.woff2",
@@ -26,6 +29,10 @@ const DATEIEN = [
   "./bilder/figuren/bruno.png",
   "./bilder/figuren/lucas.png",
   "./bilder/figuren/lucas-film.png",
+  "./bilder/figuren/lucas-lauf-koerper.png",
+  "./bilder/figuren/lucas-lauf-arml.png",
+  "./bilder/figuren/lucas-lauf-armr.png",
+  "./bilder/figuren/lucas-lauf-bein.png",
   "./video/lucas/lucas-ruhe.mp4",
   "./bilder/figuren/zahl-0.png",
   "./bilder/figuren/zahl-1.png",
