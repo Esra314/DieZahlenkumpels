@@ -50,8 +50,8 @@
       <div class="bild"><img src="../bilder/figuren/lucas-film.png" alt="" style="height:85%"><img src="../bilder/figuren/zahl-4.png" alt="" style="height:70%"></div>
       <h2 class="titel" data-text="spiele.laufen.titel">Lauf, Lucas!</h2>
       <p data-text="spiele.laufen.beschreibung">Laufen, springen, zählen</p>
-      <span class="alter">3–7</span>
-      <span class="karte-sterne" data-spiel="laufen"></span>
+      <span class="alter">3–8</span>
+      <span class="karte-sterne" data-spiel="laufen" data-max="20"></span>
     </a>
   </div>
   <script src="../js/kumpels.js"></script>
@@ -62,7 +62,7 @@
     document.querySelectorAll(".karte-sterne").forEach(function (box) {
       const stufen = Spiel.leseSterne()[box.dataset.spiel] || {};
       const summe = Object.values(stufen).reduce(function (a, b) { return a + b; }, 0);
-      box.innerHTML = Spiel.sterneHTML(1).split("</svg>")[0] + "</svg>" + "<span>" + summe + " / 15</span>";
+      box.innerHTML = Spiel.sterneHTML(1).split("</svg>")[0] + "</svg>" + "<span>" + summe + " / " + (box.dataset.max || 15) + "</span>";
     });
   </script>
 </body>

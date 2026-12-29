@@ -22,6 +22,13 @@
 .anzeige .gruppe .platz, .anzeige .gruppe .plaetze.viele .platz { width: 32px; height: 32px; }
 @keyframes zaehlen { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.5); } }
 
+.anzeige .plaetze.zehner { grid-auto-flow: row; grid-template-columns: repeat(10, 13px); gap: 2px; }
+.anzeige .plaetze.zehner .platz.punkt { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--dunkel); background: #fff; }
+.anzeige .plaetze.zehner .platz.punkt.voll { background: #ff9f2e; }
+.anzeige .plaetze.zehner .platz.punkt:nth-child(10n+5) { margin-right: 3px; }
+.knopf.stufe[data-stufe="zehner"] { background: #d9d2ff; }
+.auftrag-zahl .ziffer { display: inline-flex; }
+
 /* Lucas mit Sprechblase: groß in der Mitte vor dem Lauf, sonst nur die Blase */
 #spiel .erzaehler { left: 50%; right: auto; transform: translateX(-50%); top: 26vh; height: 44vh; width: max-content; max-width: 94vw; }
 #spiel .erzaehler::before { display: none; }
@@ -58,9 +65,9 @@
 }
 @media (orientation: portrait) {
   #start { padding-top: 100px; gap: 1.2vh; }
-  #start .start-logo { width: 62vw; } #start .start-figuren { height: 20vh; }
-  #start .stufen { flex-direction: column; gap: 14px; }
-  #start .knopf.stufe { font-size: 1.6rem; min-width: 210px; padding: .15em 1em .3em; line-height: 1.15; }
+  #start .start-logo { width: 62vw; } #start .start-figuren { height: 27vh; }
+  #start .stufen { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  #start .knopf.stufe { font-size: 1.6rem; min-width: 0; padding: .3em .5em .45em; line-height: 1.15; }
   #start .stufe-sterne { margin-top: 1px; }
   #spiel .erzaehler { top: 190px; height: auto; flex-direction: column; align-items: center; gap: 14px; width: 92vw; }
   #spiel .erzaehler > .lucas-buehne, #spiel .erzaehler > img { height: 30vh; flex: none; }
@@ -71,7 +78,7 @@
   .antwort img { height: auto; max-height: 100%; max-width: 100%; }
   .antwort.zehn img { height: auto; max-width: 56%; }
 }
-@media (orientation: portrait) and (max-height: 700px) { #start .start-logo { display: none; } #start .start-figuren { height: 17vh; } }
+@media (orientation: portrait) and (max-height: 700px) { #start .start-logo { display: none; } #start .start-figuren { height: 26vh; } }
 /* Quer: Antworten rechts, damit Lucas links frei steht */
 @media (orientation: landscape) { .antworten { left: 40vw; gap: 2vw; } }
 /* Handy quer: wenig Höhe */
@@ -84,8 +91,11 @@
   #spiel .erzaehler.nurblase { top: 88px; }
   .auftrag-text { font-size: 1.3rem; } .auftrag-zahl { font-size: 3rem; }
   .knopf.rund.springen { --knopf: 84px; }
+  .anzeige .plaetze.zehner { grid-template-columns: repeat(10, 9px); gap: 1px; }
+  .anzeige .plaetze.zehner .platz.punkt { width: 9px; height: 9px; border-width: 1px; }
   .finger { right: 26px; width: 48px; }
   .antworten { height: 31vh; left: 44vw; }
   #start { gap: 1vh; padding-top: 12px; } #start .start-logo { display: none; } #start .start-figuren { height: 30vh; }
+  #start .knopf.stufe { min-width: 150px; font-size: 1.6rem; }
   .jubel { height: 38vh; width: auto; max-height: none; } #ende { padding-top: 12px; } #ende h2 { font-size: 1.8rem; } #ende .ende-sterne svg { width: 40px; height: 40px; }
 }

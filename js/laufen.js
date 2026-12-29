@@ -3,6 +3,7 @@
    Tippen (oder Leertaste) = springen. Verpasste Früchte kommen später noch einmal,
    deshalb hat Lucas am Ziel immer genau die verlangte Menge.
    Leicht/Mittel: „Die Drei möchte drei Äpfel!“ – jede Frucht wird laut mitgezählt.
+   Zehner: 20, 30, 40 und 50 Früchte in Zehner-Reihen, der Zähler läuft bei jeder Frucht mit.
    Schwer: a Früchte, dann b Früchte; am Ziel wählt das Kind a + b (höchstens 10).
    Mathe-Regel: Anzeige, Stimme und Früchte kommen immer aus demselben Zähler.
    Lucas spricht hier nur mit seinen Aufnahmen, nie mit der Browserstimme. */
@@ -15,7 +16,8 @@
   const STUFEN = {
     leicht: { tempo: 30, abstand: 46, pfuetzen: false, plus: false },
     mittel: { tempo: 36, abstand: 60, pfuetzen: true, plus: false },
-    schwer: { tempo: 36, abstand: 60, pfuetzen: true, plus: true }
+    schwer: { tempo: 36, abstand: 60, pfuetzen: true, plus: true },
+    zehner: { tempo: 38, abstand: 8.5, pfuetzen: false, plus: false, zehner: true }
   };
   // Muss zu den Aufnahmen lucas-obst-0 … 9 passen (wie in Obst sammeln)
   const LIEBLINGSOBST = ["orange", "birne", "pflaume", "apfel", "erdbeere",
@@ -33,6 +35,9 @@
         return { gruppen: [a, c - a], summe: c, art: OBSTARTEN[S.zufall(0, OBSTARTEN.length - 1)] };
       });
     }
+    if (stufe === "zehner") return [20, 30, 40, 50].map(function (n) {
+      return { gruppen: [n], summe: n, art: OBSTARTEN[S.zufall(0, OBSTARTEN.length - 1)] };
+    });
     const zahlen = S.mische(stufe === "leicht" ? bereich(1, 5) : bereich(3, 9)).slice(0, RUNDEN);
     if (stufe === "leicht") zahlen.sort();   // für die Kleinsten: jeder Weg etwas länger
     return zahlen.map(function (n) { return { gruppen: [n], summe: n, art: LIEBLINGSOBST[n] }; });
@@ -45,8 +50,8 @@
   /* ---------- Bilder ---------- */
   function lade(pfad) { const i = new Image(); i.src = K.BASIS + pfad; return i; }
   function da(i) { return i && i.complete && i.naturalWidth > 0; }
-  const teile = { koerper: lade("bilder/figuren/lucas-lauf-koerper.png"), arml: lade("bilder/figuren/lucas-lauf-arml.png"),
-                  armr: lade("bilder/figuren/lucas-lauf-armr.png"), bein: lade("bilder/figuren/lucas-lauf-bein.png") };
+  // Laufbilder aus eak's Zeichentrickfilm (Folge 1): 18 Bilder, 6 × 3, je 263 × 420
+  const laeuft = lade("bilder/figuren/lucas-laeuft.webp"), steht = lade("bilder/figuren/lucas-film.png");
   const fern = lade("hintergruende/dorfweg.jpg");
   const obst = {};
   OBSTARTEN.forEach(function (art) {
@@ -57,6 +62,9 @@
     eigen.src = K.BASIS + "bilder/obst/" + art + ".png";
   });
   const zahlBilder = bereich(0, 9).map(function (n) { return lade("bilder/figuren/zahl-" + n + ".png"); });
+
+  // Figuren einer Zahl: 13 = Eins und Drei nebeneinander
+  function zahlTeile(n) { return String(n).split("").map(function (d) { return zahlBilder[d]; }); }
 
   /* ---------- Leinwand ----------
      1 Einheit (u) ist so groß, dass immer 90 bis 170 Einheiten in die Breite passen.
@@ -82,7 +90,7 @@
       dinge: [], naechstes: 62, deko: [], naechsteDeko: -30, ziel: null, haus: null, hausSicht: 0, kamera: 0, rein: lucasX + 16,
       gesprungen: false, blase: null, figurHuepft: 0 };
     // Haus der Zahl taucht am Ende auf. Bei Plus-Aufgaben das Dorf, damit das Ergebnis nicht verraten wird.
-    w.haus = lade("hintergruende/" + (STUFEN[st.stufe].plus ? "dorf.jpg" : "haus-" + auf.summe + ".jpg"));
+    w.haus = lade("hintergruende/" + (STUFEN[st.stufe].plus || auf.summe > 9 ? "dorf.jpg" : "haus-" + auf.summe + ".jpg"));
     while (w.naechsteDeko < sicht + 20) neueDeko();
   }
   function hoehe(x) { return 2.2 * Math.sin(x / 31) + 1.6 * Math.sin(x / 17 + 1); }
@@ -95,8 +103,22 @@
   function rechterRand() { return w.x - lucasX + sicht; }
 
   // Legt neue Früchte, Pfützen und das Plus-Schild knapp hinter den rechten Bildrand
+  // Zehner: Reihen aus zehn Früchten, flach oder als Bogen zum Springen
+  function fuelleZehner() {
+    const ziel = w.auf.summe;
+    while (w.gruppe === 0 && w.zahl + w.unterwegs < ziel && w.naechstes < rechterRand() + 40) {
+      const schon = w.zahl + w.unterwegs, menge = 10 - schon % 10;
+      const bogen = menge === 10 && (w.reihe = (w.reihe || 0) + 1) % 2 === 0;
+      for (let i = 0; i < menge; i++) {
+        w.dinge.push({ typ: "obst", x: w.naechstes, y: bogen ? 12 + 28 * Math.sin(Math.PI * i / 9) : 12, oben: bogen && i === 2, klein: true });
+        w.unterwegs++; w.naechstes += 5.4;
+      }
+      w.naechstes += 32;
+    }
+  }
   function fuelleWeg() {
     const s = STUFEN[st.stufe];
+    if (s.zehner) fuelleZehner(); else
     while (w.gruppe < w.auf.gruppen.length && w.zahl + w.unterwegs < w.auf.gruppen[w.gruppe] && w.naechstes < rechterRand() + 40) {
       // Leicht: abwechselnd am Boden (läuft von selbst hinein) und oben (springen)
       w.fruchtNr = (w.fruchtNr || 0) + 1;
@@ -114,9 +136,11 @@
     const platz = $("anzeige").querySelectorAll('.plaetze[data-gruppe="' + w.gruppe + '"] .platz')[n - 1];
     if (platz) platz.classList.add("voll");
     w.blase = { n: n, t: 0 };
-    K.spiele("zaehl-ding-" + n + ".mp3");
+    K.spiele("zaehl-ding-" + ((n - 1) % 10 + 1) + ".mp3");
     const nr = st.nr;
-    setTimeout(function () { if (nr === st.nr) K.spiele("stimmen/lucas-zahl-" + n + ".mp3"); }, 200);
+    // In Zehner-Reihen geht es zu schnell zum Mitsprechen: Lucas sagt nur „Zehn!“.
+    // Für 20, 30, 40, 50 gibt es noch keine Aufnahme, deshalb sagt er dort nichts.
+    if (!STUFEN[st.stufe].zehner || n === 10) setTimeout(function () { if (nr === st.nr) K.spiele("stimmen/lucas-zahl-" + n + ".mp3"); }, 200);
     if (n === w.auf.gruppen[w.gruppe]) {
       w.gruppe++; 
       if (w.gruppe < w.auf.gruppen.length) {
@@ -153,7 +177,7 @@
       for (const d of w.dinge) {
         const dx = d.x - w.x;
         if (d.typ === "obst" && !d.weg) {
-          if (Math.abs(dx) < 11 && d.y > w.y - 3 && d.y < w.y + 33) { d.weg = true; funken(d); gesammelt(); }
+          if (Math.abs(dx) < (d.klein ? 7 : 11) && d.y > w.y - 3 && d.y < w.y + 33) { d.weg = true; if (!d.klein || w.zahl % 10 === 9) funken(d); gesammelt(); }
           else if (dx < -12) {               // verpasst: dieselbe Frucht kommt später noch einmal
             d.weg = d.vorbei = true; w.unterwegs--; st.verpasst++;
             w.naechstes = Math.max(w.naechstes, rechterRand() + 6);
@@ -240,44 +264,28 @@
       g.fillStyle = "#F7EC7E"; kreis(x, y - 4.6 * gr, 1.1 * gr); g.fill();
     }
   }
+  // Mehrstellige Zahlen: jede Ziffer in ihrer Farbe
+  function malZahl(n, x, y, gr) {
+    const z = String(n).split("");
+    z.forEach(function (d, i) { schrift(d, x + (i - (z.length - 1) / 2) * gr * 0.56, y, gr, K.ZAHLFARBEN[d]); });
+  }
   function schrift(text, x, y, gr, farbe) {
     g.font = gr + 'px "Lilita One", system-ui, sans-serif'; g.textAlign = "center"; g.textBaseline = "middle";
     g.lineJoin = "round"; g.lineWidth = gr * 0.16; g.strokeStyle = DUNKEL; g.strokeText(text, x, y);
     g.fillStyle = farbe; g.fillText(text, x, y);
   }
 
-  /* Lucas aus seinem Film-Bild (584 × 866), Arme und Beine schwingen beim Laufen.
-     ctx: Leinwand, x/y: Füße, h: Höhe, phase: Laufschritt, art: "lauf" | "luft" | "steht" */
-  function malLucas(ctx, x, y, h, phase, art) {
-    if (!da(teile.koerper) || !da(teile.bein) || !da(teile.arml) || !da(teile.armr)) return;
-    const f = h / 866, si = Math.sin(phase);
-    const schwung = art === "lauf" ? 0.62 : 0, huepf = art === "lauf" ? Math.abs(Math.cos(phase)) * 26 : 0;
-    ctx.save();
-    ctx.translate(x, y - huepf * f); ctx.scale(f, f); ctx.translate(-296, -862);
-    function teil(bild, bx, by, dx, dy, winkel, stauchen) {
-      ctx.save(); ctx.translate(dx, dy); ctx.rotate(winkel); ctx.scale(1, stauchen || 1); ctx.drawImage(bild, bx - dx, by - dy); ctx.restore();
+  /* Lucas: beim Laufen die echten Laufbilder aus dem Zeichentrickfilm, sonst sein Film-Bild.
+     ctx: Leinwand, x/y: Füße, h: Höhe, takt: Bildnummer, art: "lauf" | "luft" | "steht" */
+  function malLucas(ctx, x, y, h, takt, art) {
+    ctx.save(); ctx.translate(x, y);
+    if (art === "steht") {
+      if (da(steht)) { const b = h * 584 / 866; ctx.drawImage(steht, -b / 2, -h, b, h); }
+    } else if (da(laeuft)) {
+      const n = art === "luft" ? 0 : Math.floor(takt) % 18, f = h / 415;
+      ctx.rotate(art === "luft" ? -0.06 : 0.05);
+      ctx.drawImage(laeuft, (n % 6) * 263, Math.floor(n / 6) * 420, 263, 420, -131 * f, -415 * f, 263 * f, 420 * f);
     }
-    function bein(hx, richtung) {
-      const luft = art === "luft" ? (richtung > 0 ? -0.55 : 0.45) : 0;
-      const hebt = art === "lauf" ? Math.max(0, richtung * Math.cos(phase)) : 0;    // vorderes Bein hebt sich
-      ctx.save(); ctx.translate(hx - 334, 0);
-      teil(teile.bein, 307, 563, 334, 556, -richtung * si * schwung + luft - 0.02, 1 - hebt * 0.22 - (art === "luft" ? 0.15 : 0));
-      ctx.restore();
-    }
-    const arm = art === "lauf" ? si * 0.55 : art === "luft" ? 1.5 : 0;
-    ctx.save();
-    if (art === "lauf") { ctx.translate(296, 560); ctx.rotate(0.07); ctx.translate(-296, -560); }
-    teil(teile.arml, 1, 398, 160, 402, art === "luft" ? arm : arm + 0.15);
-    teil(teile.armr, 440, 407, 436, 408, art === "luft" ? -arm : arm - 0.15);
-    ctx.restore();
-    if (art === "steht") {     // im Stand wie im Original: linker Schuh zeigt nach links
-      ctx.save(); ctx.translate(589, 0); ctx.scale(-1, 1); ctx.drawImage(teile.bein, 307, 563); ctx.restore();
-      ctx.drawImage(teile.bein, 307, 563);
-    } else { bein(262, -1); bein(330, 1); }
-    ctx.save();
-    if (art === "lauf") { ctx.translate(296, 560); ctx.rotate(0.07); ctx.translate(-296, -560); }
-    ctx.drawImage(teile.koerper, 86, 1);
-    ctx.restore();
     ctx.restore();
   }
 
@@ -306,7 +314,7 @@
         g.fillStyle = "#F7EC7E"; kreis(x, y - 24 * u, r); g.fill(); g.stroke();
         g.fillStyle = DUNKEL; g.fillRect(x - 5 * u, y - 25.2 * u, 10 * u, 2.4 * u); g.fillRect(x - 1.2 * u, y - 29 * u, 2.4 * u, 10 * u);
       } else if (!d.weg || d.vorbei) {
-        const gr = 13 * u, y = py(d.x, d.y + Math.sin(w.zeit * 3 + d.x) * 0.8);
+        const gr = (d.klein ? 7.5 : 13) * u, y = py(d.x, d.y + Math.sin(w.zeit * 3 + d.x) * 0.8);
         g.globalAlpha = 0.45; g.fillStyle = "#fff"; kreis(x, y, gr * 0.62); g.fill(); g.globalAlpha = d.vorbei ? 0.5 : 1;
         if (da(obst[w.art])) g.drawImage(obst[w.art], x - gr / 2, y - gr / 2, gr, gr);
         g.globalAlpha = 1;
@@ -314,11 +322,11 @@
     });
     // Zahl wartet am Ziel (nur Leicht/Mittel; bei Plus wählt das Kind sie erst)
     if (w.ziel && (w.zeigeZahl || !STUFEN[st.stufe].plus)) {
-      const n = w.auf.summe, zx = w.ziel + Math.min(60, sicht * 0.56), hoch = 27 * u;
+      const n = w.auf.summe, zx = w.ziel + Math.min(60, sicht * 0.56), hoch = (w.auf.summe > 9 ? 23 : 27) * u;
       const huepf = st.phase === "jubel" ? Math.abs(Math.sin(w.zeit * 7)) * 5 : 0;
-      const ziffern = n === 10 ? [1, 0] : [n];
+      const ziffern = zahlTeile(n);
       ziffern.forEach(function (z, i) {
-        const b = zahlBilder[z]; if (!da(b)) return;
+        const b = z; if (!da(b)) return;
         const breit = hoch * b.naturalWidth / b.naturalHeight;
         g.drawImage(b, px(zx) - breit / 2 + (ziffern.length > 1 ? (i - 0.5) * breit * 0.8 : 0), py(zx, huepf - 2) - hoch, breit, hoch);
       });
@@ -327,12 +335,12 @@
     if (st.phase === "auftrag") return;               // solange spricht Lucas groß in der Mitte
     const x = px(w.x - w.rein), y = py(w.x, 0);
     g.fillStyle = "rgba(0,0,0,.18)"; g.beginPath(); g.ellipse(x, y + 0.6 * u, Math.max(3, 9 - w.y * 0.2) * u, 1.6 * u, 0, 0, 7); g.fill();
-    malLucas(g, x, y - w.y * u + 0.6 * u, 30 * u, w.lauf / 5.2, w.y > 0.5 ? "luft" : st.phase === "lauf" ? "lauf" : "steht");
+    malLucas(g, x, y - w.y * u + 0.6 * u, 30 * u, w.lauf * 1.25, w.y > 0.5 ? "luft" : st.phase === "lauf" ? "lauf" : "steht");
     teilchen.forEach(function (t) { g.globalAlpha = 1 - t.t / 0.6; g.fillStyle = t.f; kreis(px(t.x), boden - t.y * u, t.r * u); g.fill(); });
     g.globalAlpha = 1;
     if (w.blase) {
-      const t = w.blase.t, gr = 17 * u * Math.min(1, 0.4 + t * 5);
-      schrift(String(w.blase.n), x, Math.max(gr * 0.65, py(w.x, w.y + 37 + t * 4)), gr, w.blase.n === 10 ? "#F7EC7E" : K.ZAHLFARBEN[w.blase.n]);
+      const t = w.blase.t, ganz = STUFEN[st.stufe].zehner && w.blase.n % 10 === 0, gr = (ganz ? 24 : 17) * u * (STUFEN[st.stufe].zehner && !ganz ? 1 : Math.min(1, 0.4 + t * 5));
+      malZahl(w.blase.n, x, Math.max(gr * 0.65, py(w.x, w.y + 37 + t * 4)), gr);
     }
   }
 
@@ -347,11 +355,16 @@
   /* ---------- Anzeige und Sprechblase ---------- */
   function ziffer(n) {
     const z = document.createElement("span"); z.className = "ziffer";
-    (n === 10 ? [1, 0] : [n]).forEach(function (d) { const e = document.createElement("span"); e.textContent = d; e.style.color = K.ZAHLFARBEN[d]; z.appendChild(e); });
+    String(n).split("").forEach(function (d) { const e = document.createElement("span"); e.textContent = d; e.style.color = K.ZAHLFARBEN[d]; z.appendChild(e); });
     return z;
   }
   function zeichen(text) { const s = document.createElement("span"); s.className = "rechen"; s.textContent = text; return s; }
   function plaetze(n, gruppe) {
+    if (n > 10) {                            // je Zeile ein Zehner aus zehn Punkten
+      const q = document.createElement("span"); q.className = "plaetze zehner"; q.dataset.gruppe = gruppe;
+      for (let i = 0; i < n; i++) { const e = document.createElement("span"); e.className = "platz punkt"; q.appendChild(e); }
+      return q;
+    }
     const p = document.createElement("span"); p.className = "plaetze" + (n > 5 ? " viele" : ""); p.dataset.gruppe = gruppe;
     for (let i = 0; i < n; i++) { const e = document.createElement("span"); e.className = "platz"; e.appendChild(S.obstBild(w.art)); p.appendChild(e); }
     return p;
@@ -387,7 +400,11 @@
     $("springen").classList.remove("weg");
     if (st.phase === "aus") { st.phase = "auftrag"; letzte = performance.now(); requestAnimationFrame(bild); }
     st.phase = "auftrag";
-    if (plus) sage("", K.t("spiele.laufen.schritt"));
+    const zehner = STUFEN[st.stufe].zehner;
+    if (plus || zehner) {
+      sage("", K.t("spiele.laufen.schritt"));
+      if (zehner) { $("auftrag-zahl").innerHTML = ""; $("auftrag-zahl").appendChild(ziffer(auf.summe)); }
+    }
     else {
       sage("", auftragsText(auf.summe, auf.art));
       $("auftrag-zahl").textContent = auf.summe; $("auftrag-zahl").style.color = K.ZAHLFARBEN[auf.summe];
@@ -395,7 +412,7 @@
     await warte(350);
     if (nr !== st.nr) return;
     // Lucas läuft los, sobald der Satz fertig ist
-    await Promise.all([sprichUndMerke([plus ? "schritt-fuer-schritt" : "obst-" + auf.summe]), warte(2300)]);
+    await Promise.all([sprichUndMerke([plus || zehner ? "schritt-fuer-schritt" : "obst-" + auf.summe]), warte(2300)]);
     if (nr !== st.nr) return;
     sage("versteckt");
     st.phase = "lauf";
@@ -403,7 +420,11 @@
 
   function amZiel() {
     $("springen").classList.add("weg"); $("finger").classList.remove("da");
-    if (STUFEN[st.stufe].plus) { st.phase = "frage"; zeigeAntworten(); } else jubel(["juhu", "richtig-" + w.auf.summe],
+    if (STUFEN[st.stufe].plus) { st.phase = "frage"; zeigeAntworten(); }
+    else if (STUFEN[st.stufe].zehner) {
+      jubel(["juhu"], K.t("spiele.obstkorb.juhu"));
+      $("auftrag-zahl").innerHTML = ""; $("auftrag-zahl").appendChild(ziffer(w.auf.summe));
+    } else jubel(["juhu", "richtig-" + w.auf.summe],
       K.t("spiele.obstkorb.juhu") + " " + K.t("spiele.obstkorb.richtig", { zahl: K.t("zahlwoerter")[w.auf.summe] }));
   }
   async function jubel(namen, text) {
@@ -482,8 +503,8 @@
   function ende() {
     stoppe();
     S.zeige("ende");
-    // Verpasste Früchte zählen nur leicht: je drei ein Fehler
-    const n = S.sterneFuer(st.fehler + Math.floor(st.verpasst / 3));
+    // Verpasste Früchte zählen nur leicht: je drei (bei den Zehnern je zehn) ein Fehler
+    const n = S.sterneFuer(st.fehler + Math.floor(st.verpasst / (st.stufe === "zehner" ? 10 : 3)));
     S.speichereSterne("laufen", st.stufe, n);
     S.zeigeEndSterne($("ende-sterne"), n);
     S.zeigeStufenSterne("laufen");
@@ -497,7 +518,7 @@
   (function startBild(zeit) {
     if ($("start").classList.contains("aktiv")) {
       startG.clearRect(0, 0, 600, 480);
-      malLucas(startG, 300, 465, 440, (zeit || 0) / 150, "lauf");
+      malLucas(startG, 300, 465, 440, (zeit || 0) / 26, "lauf");
     }
     requestAnimationFrame(startBild);
   })(0);
