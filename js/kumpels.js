@@ -99,6 +99,9 @@
   const STIMMEN = new Set(["ja-richtig", "juhu", "korb-leer", "lecker", "nochmal", "nochmal-zaehlen", "obst-0", "obst-1", "obst-2", "obst-3", "obst-4", "obst-5", "obst-6", "obst-7", "obst-8", "obst-9", "richtig-0", "richtig-1", "richtig-2", "richtig-3", "richtig-4", "richtig-5", "richtig-6", "richtig-7", "richtig-8", "richtig-9", "schritt-fuer-schritt", "wo-landet-lucas", "zahl-1", "zahl-10", "zahl-2", "zahl-3", "zahl-4", "zahl-5", "zahl-6", "zahl-7", "zahl-8", "zahl-9", "zu-viel", "zu-viel-null", "zu-wenig"]);
   // Zu diesen Sätzen gibt es einen kurzen Lucas-Film (ohne Ton, läuft synchron zur Aufnahme).
   const LUCAS_FILME = new Set(["ja-richtig", "juhu", "korb-leer", "lecker", "nochmal", "nochmal-zaehlen", "obst-0", "obst-1", "obst-2", "obst-3", "obst-4", "obst-5", "obst-6", "obst-7", "obst-8", "obst-9", "richtig-0", "richtig-1", "richtig-2", "richtig-4", "richtig-6", "richtig-7", "richtig-8", "richtig-9", "schritt-fuer-schritt", "wo-landet-lucas", "zahl-1", "zahl-10", "zahl-2", "zahl-6", "zahl-7", "zahl-8", "zahl-9", "zu-viel", "zu-viel-null", "zu-wenig"]);
+  STIMMEN.add("zahl-0");   // „Null!“, aus „Super! Null – gar nichts!“ geschnitten
+  // Gibt es für alle diese Dateien eine Lucas-Aufnahme?
+  function hatStimme(dateien) { return dateien.every(function (d) { return STIMMEN.has(stimmName(d)) && !fehlt[d]; }); }
   function stimmName(pfad) { return pfad.replace(/^stimmen\/lucas-/, "").replace(/\.mp3$/, ""); }
   /* Lucas als Film: unten läuft immer ein ruhiger Film (Lucas steht und bewegt sich leicht),
      oben der Film des Satzes, der gerade gesprochen wird. So springt Lucas nie auf ein
@@ -251,6 +254,7 @@
   }
 
   window.Kumpels = {
+    hatStimme: hatStimme,
     BASIS: BASIS, ZAHLFARBEN: ZAHLFARBEN,
     ladeTexte: ladeTexte, t: t,
     spiele: spiele, spieleNacheinander: spieleNacheinander, sprich: sprich, vorlesen: vorlesen, vorladen: vorladen,
