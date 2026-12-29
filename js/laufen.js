@@ -1,11 +1,10 @@
 /* Spiel: Lauf, Lucas!
    Lucas läuft einen Weg entlang und sammelt die Zahlen der Reihe nach ein: 1, 2, 3 …
    Tippen (oder Leertaste) = springen: über Hindernisse und auf schwebende Inseln, auf denen Zahlen stehen.
-   Punkte: Primzahl 5, andere Zahl 2. Erst beim zweiten Mal erwischt: Primzahl 2, andere 1.
-   Ein Hindernis kostet keine Punkte, Lucas stolpert nur kurz. Eine verpasste Zahl rennt nach vorne und kommt noch
-   einmal, bevor die nächste dran ist – so wird immer richtig weitergezählt.
+   Punkte: Primzahl 5, andere Zahl 2. Ein Hindernis kostet keine Punkte, Lucas stolpert nur kurz.
+   Eine verpasste Zahl zählt nicht und kommt nicht wieder; ihr Platz oben bleibt leer und rot.
    Bei jeder Primzahl gibt es Sterne und „Primzahl!“.
-   Mathe-Regel: w.zahl bestimmt alles, was zu sehen und zu hören ist.
+   Mathe-Regel: gesagt und gezeigt wird immer genau die Zahl, die Lucas gerade berührt hat.
    Lucas spricht hier nur mit seinen Aufnahmen, nie mit der Browserstimme. */
 (function () {
   "use strict";
@@ -21,7 +20,7 @@
   };
 
   const st = { stufe: "leicht", verpasst: 0, punkte: 0, phase: "aus", nr: 0 };
-  function punkteFuer(n, zweiterVersuch) { return S.istPrim(n) ? (zweiterVersuch ? 2 : 5) : (zweiterVersuch ? 1 : 2); }
+  function punkteFuer(n) { return S.istPrim(n) ? 5 : 2; }
   function bereich(von, bis) { const l = []; for (let i = von; i <= bis; i++) l.push(i); return l; }
 
   /* ---------- Stimme: nur Aufnahmen ----------
@@ -100,39 +99,34 @@
       if (n > 1 && Math.random() < s.hindernis) {            // Hindernis mit Platz zum Landen davor und danach
         const hx = w.naechstes + (w.letzteOben ? 4 : -8);
         w.naechstes = hx + s.tempo * 1.4 + (insel && !treppe ? b - 4 : 4);
-        w.hindernisse.push({ n: n, x: hx, soll: hx, art: HINDERNIS[S.zufall(0, 2)], t: 0 });
+        w.hindernisse.push({ n: n, x: hx, art: HINDERNIS[S.zufall(0, 2)], t: 0 });
       }
       if (treppe) {
         w.naechstes += b + 18;
         const tx = w.naechstes - b - 18;
-        w.inseln.push({ n: n, x: tx, soll: tx, b: 13, h: 11 });
+        w.inseln.push({ n: n, x: tx, b: 13, h: 11 });
       }
       const x = w.naechstes, h = treppe ? 22 : 13;
-      if (insel) w.inseln.push({ n: n, x: x, soll: x, b: b, h: h });
+      if (insel) w.inseln.push({ n: n, x: x, b: b, h: h });
       w.letzteOben = oben;
-      w.dinge.push({ n: n, x: x, soll: x, y: insel ? h : oben ? 24 : 0, oben: oben, insel: insel, treppe: treppe ? b + 18 : 0 });
+      w.dinge.push({ n: n, x: x, y: insel ? h : oben ? 24 : 0, oben: oben, insel: insel });
       w.naechstes += s.abstand + (S.istPrim(n) ? s.prim : 0);     // nach einer Primzahl Zeit für „Primzahl!“
       if (n + 8 <= w.bis) zahlTeile(n + 8);
     }
     if (!w.ziel) while (w.naechsteDeko < rechterRand() + 30) neueDeko();
   }
-  // Verpasst: die Zahl rennt nach vorne, alle späteren rücken nach hinten
+  // Verpasst: zählt nicht und kommt nicht wieder
   function verpasst(d) {
-    st.verpasst++;
-    const s = STUFEN[st.stufe], weiter = w.dinge.filter(function (e) { return e.n > d.n; });
-    const ersteX = weiter.length ? weiter[0].soll : Math.max(w.naechstes, w.x + 60);
-    const neu = Math.max(ersteX, w.x + 58), schub = neu + s.abstand + (S.istPrim(d.n) ? s.prim : 0) + (weiter.length ? weiter[0].treppe : 0) - ersteX;
-    d.soll = neu; d.y = 0; d.oben = d.insel = false; d.nochmal = true;   // jetzt unten, dann klappt es sicher
-    const rueckt = function (e) { e.soll += schub; };
-    weiter.forEach(rueckt);
-    w.inseln.filter(function (e) { return e.n > d.n; }).forEach(rueckt);
-    w.hindernisse.filter(function (e) { return e.n > d.n + 1; }).forEach(rueckt);   // das nächste bleibt vor der verpassten Zahl
-    w.naechstes = weiter.length ? w.naechstes + schub : neu + s.abstand + s.prim;
+    d.vorbei = true; st.verpasst++;
+    punkt(d.n).classList.add("verpasst");
+    if (d.n === w.bis) zumZiel();
   }
+  function zumZiel() { w.ziel = Math.max(rechterRand() + 20, w.x + 90); }
   function gesammelt(d) {
-    const n = w.zahl = d.n, prim = S.istPrim(n), nr = st.nr, plus = punkteFuer(n, d.nochmal);
-    st.punkte += plus;
+    const n = w.zahl = d.n, prim = S.istPrim(n), nr = st.nr, plus = punkteFuer(n);
+    st.punkte += plus; st.gesammelt++;
     zeigeStand(); zeigePunkte();
+    $("prim").classList.remove("da");                       // „Primzahl!“ nie über der nächsten Zahl
     w.blase = { n: n, t: 0, prim: prim, plus: plus };
     K.spiele("zaehl-ding-" + ((n - 1) % 10 + 1) + ".mp3");
     warte(150).then(function () { return nr === st.nr ? ruf("zahl-" + n) : null; }).then(async function () {
@@ -145,7 +139,7 @@
       const b = $("prim"); b.classList.remove("da"); void b.offsetWidth; b.classList.add("da");
       ruf("primzahl");
     });
-    if (n === w.bis) w.ziel = Math.max(rechterRand() + 20, w.x + 90);
+    if (n === w.bis) zumZiel();
   }
 
   function springe() {
@@ -174,10 +168,6 @@
     if (w.steht && w.wunsch > 0) springe();
   }
 
-  function rutsche(d, dt) {
-    d.rennt = d.soll - d.x > 0.5;
-    if (d.rennt) d.x = Math.min(d.soll, d.x + Math.max(110, (d.soll - d.x) * 3) * dt);
-  }
   function schritt(dt) {
     const s = STUFEN[st.stufe];
     w.zeit += dt;
@@ -190,18 +180,15 @@
       w.lauf += w.tempo * dt;
       fuelleWeg();
       for (const d of w.dinge) {
-        rutsche(d, dt);
-        if (d.weg || d.rennt) continue;
+        if (d.vorbei) continue;
         const dx = d.x - w.x;
-        if (d.n === w.zahl + 1 && Math.abs(dx) < 10 && (!d.oben || w.y > (d.insel ? d.y - 5 : 7))) { d.weg = true; funken(d); gesammelt(d); }
+        if (Math.abs(dx) < 10 && (!d.oben || w.y > (d.insel ? d.y - 5 : 7))) { d.weg = true; funken(d); gesammelt(d); }
         else if (dx < -11) verpasst(d);
       }
-      w.dinge = w.dinge.filter(function (d) { return !d.weg; });
-      w.inseln.forEach(function (i) { rutsche(i, dt); });
+      w.dinge = w.dinge.filter(function (d) { return !d.weg && d.x > w.x - lucasX - 40; });
       w.hindernisse.forEach(function (h) {
-        rutsche(h, dt);
         if (h.weg) h.t += dt;
-        else if (!h.rennt && Math.abs(h.x - w.x) < 5 && w.y < HOCH - 2.5) {   // angestoßen: es kullert weg, Lucas stolpert kurz
+        else if (Math.abs(h.x - w.x) < 5 && w.y < HOCH - 2.5) {   // angestoßen: es kullert weg, Lucas stolpert kurz
           h.weg = true; w.stolpert = 0.7; w.tempo *= 0.2; st.gestolpert++;
           K.spiele("plumps.mp3");
         }
@@ -375,7 +362,7 @@
     w.dinge.forEach(function (d) {
       const x = px(d.x);
       if (x < -40 * u || x > B + 40 * u) return;
-      const huepf = d.rennt ? Math.abs(Math.sin(w.zeit * 16)) * 3 : d.oben ? Math.sin(w.zeit * 3 + d.x) * 0.8 : Math.max(0, Math.sin(w.zeit * 6 + d.n)) * 1.2;
+      const huepf = d.oben ? Math.sin(w.zeit * 3 + d.x) * 0.8 : Math.max(0, Math.sin(w.zeit * 6 + d.n)) * 1.2;
       if (d.oben && !d.insel) {                                         // Seifenblase
         const br = (d.n > 9 ? 17 : 13) * u, y = py(d.x, d.y + 10 + huepf);
         g.fillStyle = "rgba(255,255,255,.45)"; kreis(x, y, br); g.fill(); g.lineWidth = 0.4 * u; g.strokeStyle = "rgba(255,255,255,.95)"; g.stroke();
@@ -419,24 +406,15 @@
   }
 
   /* ---------- Anzeige und Sprechblase ---------- */
-  function ziffer(n) {
-    const z = document.createElement("span"); z.className = "ziffer";
-    String(n).split("").forEach(function (d) { const e = document.createElement("span"); e.textContent = d; e.style.color = K.ZAHLFARBEN[d]; z.appendChild(e); });
-    return z;
-  }
-  // Ein Punkt je Zahl, zehn in einer Zeile; Primzahlen werden zu Sternen
+  // Ein Punkt je Zahl, zehn in einer Zeile: gesammelt = voll, Primzahl = Stern, verpasst = leer und rot
   function baueAnzeige() {
     const a = $("anzeige"); a.innerHTML = "";
     const p = document.createElement("span"); p.className = "punkte-feld" + (w.bis <= 10 ? " gross" : "");
     bereich(1, w.bis).forEach(function () { const e = document.createElement("span"); e.className = "punkt"; p.appendChild(e); });
-    const z = ziffer(0); z.id = "stand"; z.style.visibility = "hidden";
-    a.append(z, p);
+    a.append(p);
   }
-  function zeigeStand() {
-    const z = ziffer(w.zahl); z.id = "stand"; $("stand").replaceWith(z);
-    const p = document.querySelectorAll("#anzeige .punkt")[w.zahl - 1];
-    p.classList.add("voll"); if (S.istPrim(w.zahl)) p.classList.add("stern-punkt");
-  }
+  function punkt(n) { return document.querySelectorAll("#anzeige .punkt")[n - 1]; }
+  function zeigeStand() { const p = punkt(w.zahl); p.classList.add("voll"); if (S.istPrim(w.zahl)) p.classList.add("stern-punkt"); }
   function zeigePunkte() {
     const e = $("punkte"); $("punkte-zahl").textContent = st.punkte;
     e.classList.remove("huepf"); void e.offsetWidth; if (st.punkte) e.classList.add("huepf");
@@ -471,7 +449,6 @@
     $("springen").classList.add("weg"); $("finger").classList.remove("da");
     st.phase = "jubel";
     sage("nurblase", K.t("spiele.obstkorb.juhu"));
-    $("auftrag-zahl").appendChild(ziffer(w.bis));
     S.sterne(); S.konfetti();
     K.spiele("klatschen.mp3"); K.spiele("jingle-geschafft.mp3");
     await Promise.all([sprichUndMerke(["juhu"]), warte(3600)]);
@@ -480,7 +457,7 @@
 
   /* ---------- Start & Ende ---------- */
   function starte(stufe) {
-    st.stufe = stufe; st.verpasst = st.punkte = st.gestolpert = 0;
+    st.stufe = stufe; st.verpasst = st.punkte = st.gesammelt = st.gestolpert = 0;
     $("jubel").pause();
     S.zeige("spiel");
     neueRunde();
@@ -492,6 +469,7 @@
     const alle = bereich(1, STUFEN[st.stufe].bis).reduce(function (sum, n) { return sum + punkteFuer(n); }, 0);
     const n = S.sterneFuer(Math.floor((1 - st.punkte / alle) / 0.12));    // Sterne nach Punkten: ab 88 % alle fünf
     $("ende-punkte-zahl").textContent = st.punkte;
+    $("ende-gesammelt").textContent = K.t("spiele.laufen.gesammelt").replace("{n}", st.gesammelt).replace("{bis}", STUFEN[st.stufe].bis);
     S.speichereSterne("laufen", st.stufe, n);
     S.zeigeEndSterne($("ende-sterne"), n);
     S.zeigeStufenSterne("laufen");
