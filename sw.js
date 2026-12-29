@@ -1,6 +1,6 @@
 /* Die Zahlenkumpels – Service Worker für Offline-Betrieb.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden. */
-const VERSION = "zk-v16";
+const VERSION = "zk-v17";
 const DATEIEN = [
   "./",
   "./index.html",
@@ -8,13 +8,16 @@ const DATEIEN = [
   "./spiele/index.html",
   "./spiele/obstkorb.html",
   "./spiele/plusminus.html",
+  "./spiele/laufen.html",
   "./css/basis.css",
   "./css/obstkorb.css",
   "./css/plusminus.css",
+  "./css/laufen.css",
   "./css/spiel.css",
   "./js/kumpels.js",
   "./js/obstkorb.js",
   "./js/plusminus.js",
+  "./js/laufen.js",
   "./js/spielhelfer.js",
   "./lang/de.json",
   "./schrift/LilitaOne.woff2",
@@ -26,6 +29,7 @@ const DATEIEN = [
   "./bilder/figuren/bruno.png",
   "./bilder/figuren/lucas.png",
   "./bilder/figuren/lucas-film.png",
+  "./bilder/figuren/lucas-laeuft.webp",
   "./video/lucas/lucas-ruhe.mp4",
   "./bilder/figuren/zahl-0.png",
   "./bilder/figuren/zahl-1.png",
@@ -37,6 +41,15 @@ const DATEIEN = [
   "./bilder/figuren/zahl-7.png",
   "./bilder/figuren/zahl-8.png",
   "./bilder/figuren/zahl-9.png",
+  "./bilder/figuren/zahl-1-stern.png",
+  "./bilder/figuren/zahl-2-ohne.png",
+  "./bilder/figuren/zahl-3-ohne.png",
+  "./bilder/figuren/zahl-4-stern.png",
+  "./bilder/figuren/zahl-5-ohne.png",
+  "./bilder/figuren/zahl-6-stern.png",
+  "./bilder/figuren/zahl-7-ohne.png",
+  "./bilder/figuren/zahl-8-stern.png",
+  "./bilder/figuren/zahl-9-stern.png",
   "./bilder/figuren/ziggy.png",
   "./hintergruende/dorf.jpg",
   "./hintergruende/dorfweg.jpg",
