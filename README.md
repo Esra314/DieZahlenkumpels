@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -38,7 +38,7 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `falsch-ups.mp3` | 08 Ups | Ziggy gelince |
 | `zaehl-ding-1.mp3` … `zaehl-ding-10.mp3` | 09 Zähl-Ding 1 bis 10 (saniye saniye bölündü) | sepete giren 1., 2., … meyve |
 | `klatschen.mp3` | benim ürettiğim alkış | doğru cevap |
-| `lied-alles-im-paar.mp3` | Alles im Paar | Gerade oder Ungerade oyunu için saklı |
+| `lied-alles-im-paar.mp3` | Alles im Paar | Gerade oder Ungerade? oyununun müziği |
 | `lied-hallo-ich-bin-die-eins.mp3` | Hallo, ich bin die Eins | Figuren / Hallo-oyunu için saklı |
 
 **Lauf, Lucas! (`spiele/laufen.html`)** – Lucas koşarken sayıları sırayla toplar (1–10, 1–20, 1–30, 1–50). Asal sayılarda yıldızlar çıkar ve „Primzahl!“ yazar. Bazı sayılar havadaki adacıkların üstünde durur, yolda taş, kütük ve kutu vardır. Puan: asal sayı 5, diğer sayılar 2; kaçırılan sayı sayılmaz, tekrar gelmez ve yukarıda boş kırmızı kalır. Engele çarpınca 1 puan eksilir (0'ın altına inmez). Yeni sesler `huepf.mp3` (zıplama), `plumps.mp3` (engele çarpma) ve `primzahl-funkeln.mp3` (yıldızlar) üretildi. Bitişteki kısa film `video/laufen-jubel.mp4` intro videosundan, koşan Lucas (`bilder/figuren/lucas-laeuft.webp`, 18 kare) çizgi filmin 1. bölümünden kesildi. Bu oyunda Lucas sadece videolardaki sesiyle konuşur. Kaydı olmayan sayılarda susar. Yeni kayıt gelince dosyayı `sounds/stimmen/` içine koy ve adını `js/kumpels.js` içindeki `STIMMEN` listesine ekle:
@@ -47,6 +47,14 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 |---|---|
 | `lucas-primzahl.mp3` | „Primzahl!“ |
 | `lucas-zahl-11.mp3` … `lucas-zahl-50.mp3` | „Elf!“ … „Fünfzig!“ |
+
+**Gerade oder Ungerade? (`spiele/gerade.html`)** – Sayılar dans pistine gelir, çocuk her birini doğru takıma gönderir (dokunarak ya da sürükleyerek). Alttaki noktalar sayı kadardır; dokununca ikişer eş olurlar, biri yalnız kalırsa sayı tektir. Kolay 0–9, orta 10–20 (son rakamın ayakkabısı belirler), zor 21–99 (ayakkabılar kutuda saklı). Sadece Lucas'ın kendi kayıtları çalar. Eksik kayıtlar (dosyayı koyup adını `STIMMEN` listesine ekleyince kendiliğinden kullanılır):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-gerade-oder-ungerade.mp3` | „Gerade oder ungerade?“ |
+| `lucas-gerade.mp3` | „gerade!“ (cümle sonu: „vier“ + „ist“ + „gerade!“) |
+| `lucas-ungerade.mp3` | „ungerade!“ |
 
 **Obst sammeln – Lucas'ın cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lucas söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 
