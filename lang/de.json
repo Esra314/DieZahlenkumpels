@@ -147,6 +147,28 @@
       "schritt4": "4er",
       "schritt5": "5er"
     },
+    "zehnerfreunde": {
+      "titel": "Zehnerfreunde-Party",
+      "beschreibung": "Zusammen sind wir 10!",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "profi": "Profi",
+      "frage_leicht": "Wer ist der Zehnerfreund der {zahl}?",
+      "frage_mittel": "Finde zwei Zehnerfreunde!",
+      "frage_schwer": "Drei Freunde machen zusammen 10!",
+      "frage_profi": "Wer macht mit der {zahl} zusammen 100?",
+      "zu_wenig_1": "Es fehlt noch 1!",
+      "zu_wenig": "Es fehlen noch {n}!",
+      "zu_viel_1": "Das ist 1 zu viel!",
+      "zu_viel": "Das sind {n} zu viel!",
+      "zehn": "Zehn!",
+      "hundert": "Hundert!",
+      "ups": "Ups!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal": "Nochmal",
+      "andere_stufe": "Andere Stufe"
+    },
     "laufen": {
       "titel": "Lauf, Lucas!",
       "beschreibung": "Zählen bis 50",
