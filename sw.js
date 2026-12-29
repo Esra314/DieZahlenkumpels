@@ -1,6 +1,6 @@
 /* Die Zahlenkumpels – Service Worker für Offline-Betrieb.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden. */
-const VERSION = "zk-v15";
+const VERSION = "zk-v16";
 const DATEIEN = [
   "./",
   "./index.html",
@@ -8,13 +8,16 @@ const DATEIEN = [
   "./spiele/index.html",
   "./spiele/obstkorb.html",
   "./spiele/plusminus.html",
+  "./spiele/markt.html",
   "./css/basis.css",
   "./css/obstkorb.css",
   "./css/plusminus.css",
+  "./css/markt.css",
   "./css/spiel.css",
   "./js/kumpels.js",
   "./js/obstkorb.js",
   "./js/plusminus.js",
+  "./js/markt.js",
   "./js/spielhelfer.js",
   "./lang/de.json",
   "./schrift/LilitaOne.woff2",
@@ -50,6 +53,7 @@ const DATEIEN = [
   "./hintergruende/haus-7.jpg",
   "./hintergruende/haus-8.jpg",
   "./hintergruende/haus-9.jpg",
+  "./video/feier-bild.jpg",
   "./video/intro-bild.jpg"
 ];
 // Töne werden mitgespeichert, sobald sie einmal abgespielt wurden. Das Intro-Video wird nicht vorab geladen.

@@ -47,11 +47,14 @@
   // Spielt einen Ton. Fehlt die Datei, passiert einfach nichts.
   // Gibt ein Promise zurück, das endet, wenn der Ton fertig ist (oder sofort, falls stumm/fehlend).
   // Ergebnis: true = abgespielt, false = stumm oder Datei fehlt
-  function spiele(pfad) {
+  let laufendeStimme = null;   // was Lucas gerade sagt; ein neuer Satz löst den alten ab
+  function stoppeStimme() { const l = laufendeStimme; laufendeStimme = null; if (l) { l.a.pause(); l.fertig(false); } }
+  function spiele(pfad, alsStimme) {
     return new Promise(function (fertig) {
       if (!einst.effekte || fehlt[pfad]) return fertig(false);
       const a = holeAudio(pfad).cloneNode();
       a.volume = einst.effektLaut;
+      if (alsStimme === true) laufendeStimme = { a: a, fertig: fertig };
       a.addEventListener("ended", function () { fertig(true); });
       a.addEventListener("error", function () { fehlt[pfad] = true; fertig(false); });
       const p = a.play();
@@ -96,9 +99,11 @@
   /* Aufnahmen, die es schon gibt (aus eak's Lucas-Videos). Nur wenn ALLE Teile eines Satzes
      da sind, spricht die Aufnahme – sonst liest der Browser den ganzen Satz vor, damit nie
      ein Stück fehlt. Neue Aufnahmen: Datei nach sounds/stimmen/ und Namen hier eintragen. */
-  const STIMMEN = new Set(["ja-richtig", "juhu", "korb-leer", "lecker", "nochmal", "nochmal-zaehlen", "obst-0", "obst-1", "obst-2", "obst-3", "obst-4", "obst-5", "obst-6", "obst-7", "obst-8", "obst-9", "richtig-0", "richtig-1", "richtig-2", "richtig-3", "richtig-4", "richtig-5", "richtig-6", "richtig-7", "richtig-8", "richtig-9", "schritt-fuer-schritt", "wo-landet-lucas", "zahl-1", "zahl-10", "zahl-2", "zahl-3", "zahl-4", "zahl-5", "zahl-6", "zahl-7", "zahl-8", "zahl-9", "zu-viel", "zu-viel-null", "zu-wenig"]);
+  const STIMMEN = new Set(["ja-richtig", "juhu", "korb-leer", "lecker", "nochmal", "nochmal-zaehlen", "obst-0", "obst-1", "obst-2", "obst-3", "obst-4", "obst-5", "obst-6", "obst-7", "obst-8", "obst-9", "richtig-0", "richtig-1", "richtig-2", "richtig-3", "richtig-4", "richtig-5", "richtig-6", "richtig-7", "richtig-8", "richtig-9", "schritt-fuer-schritt", "wo-landet-lucas", "zahl-1", "zahl-10", "zahl-2", "zahl-3", "zahl-4", "zahl-5", "zahl-6", "zahl-7", "zahl-8", "zahl-9", "zu-viel", "zu-viel-null", "zu-wenig", "obst-birne-einer", "obst-apfel-viele", "obst-birne-viele", "obst-erdbeere-viele", "obst-kirsche-viele", "obst-orange-viele", "obst-pflaume-viele", "wort-0", "wort-1", "wort-2", "wort-3", "wort-4", "wort-5", "wort-6", "wort-7", "wort-8", "wort-9", "wort-10"]);
   // Zu diesen Sätzen gibt es einen kurzen Lucas-Film (ohne Ton, läuft synchron zur Aufnahme).
   const LUCAS_FILME = new Set(["ja-richtig", "juhu", "korb-leer", "lecker", "nochmal", "nochmal-zaehlen", "obst-0", "obst-1", "obst-2", "obst-3", "obst-4", "obst-5", "obst-6", "obst-7", "obst-8", "obst-9", "richtig-0", "richtig-1", "richtig-2", "richtig-4", "richtig-6", "richtig-7", "richtig-8", "richtig-9", "schritt-fuer-schritt", "wo-landet-lucas", "zahl-1", "zahl-10", "zahl-2", "zahl-6", "zahl-7", "zahl-8", "zahl-9", "zu-viel", "zu-viel-null", "zu-wenig"]);
+  // Sind alle Teile eines Satzes aufgenommen? (Spiele, in denen nur Lucas' echte Stimme sprechen soll)
+  function hatStimme(dateien) { return dateien.length > 0 && dateien.every(function (d) { return STIMMEN.has(stimmName(d)) && !fehlt[d]; }); }
   function stimmName(pfad) { return pfad.replace(/^stimmen\/lucas-/, "").replace(/\.mp3$/, ""); }
   /* Lucas als Film: unten läuft immer ein ruhiger Film (Lucas steht und bewegt sich leicht),
      oben der Film des Satzes, der gerade gesprochen wird. So springt Lucas nie auf ein
@@ -147,6 +152,7 @@
   async function sprich(text, dateien) {
     if (!einst.effekte) return;
     const nr = ++sprichNr;
+    stoppeStimme();
     dateien = dateien || [];
     const alleDa = dateien.length && dateien.every(function (d) { return STIMMEN.has(stimmName(d)) && !fehlt[d]; });
     if (!alleDa) { filmAus(); return vorlesen(text); }
@@ -154,8 +160,10 @@
     for (let i = 0; i < dateien.length; i++) {
       if (nr !== sprichNr) return;
       const name = stimmName(dateien[i]);
-      if (LUCAS_FILME.has(name)) lucasFilm(name); else filmAus();
-      const ok = await spiele(dateien[i]);
+      if (LUCAS_FILME.has(name)) lucasFilm(name);
+      else if (/^(wort-|obst-[a-z])/.test(name)) sprechSchleife(true);   // einzelne Wörter: ruhiger Sprech-Film
+      else filmAus();
+      const ok = await spiele(dateien[i], true);
       if (!ok && i === 0 && nr === sprichNr && fehlt[dateien[0]]) { filmAus(); return vorlesen(text); }
     }
     if (nr === sprichNr) setTimeout(function () { if (nr === sprichNr) filmAus(); }, 150);
@@ -253,7 +261,7 @@
   window.Kumpels = {
     BASIS: BASIS, ZAHLFARBEN: ZAHLFARBEN,
     ladeTexte: ladeTexte, t: t,
-    spiele: spiele, spieleNacheinander: spieleNacheinander, sprich: sprich, vorlesen: vorlesen, vorladen: vorladen,
+    spiele: spiele, spieleNacheinander: spieleNacheinander, sprich: sprich, hatStimme: hatStimme, vorlesen: vorlesen, vorladen: vorladen,
     baueLeiste: baueLeiste, musikSperre: musikSperre
   };
 })();

@@ -22,7 +22,17 @@
     "sieben",
     "acht",
     "neun",
-    "zehn"
+    "zehn",
+    "elf",
+    "zwölf",
+    "dreizehn",
+    "vierzehn",
+    "fünfzehn",
+    "sechzehn",
+    "siebzehn",
+    "achtzehn",
+    "neunzehn",
+    "zwanzig"
   ],
   "zahlnamen": [
     "Null",
@@ -85,6 +95,25 @@
       "frage_minus": "Hier sind {a} {obst}. Wenn ich {b} esse, wie viele bleiben übrig?",
       "ja_richtig": "Ja, richtig! {a} {op} {b} ist {c}!",
       "nochmal_zaehlen": "Hmm, wollen wir nochmal zählen?"
+    },
+    "markt": {
+      "titel": "Auf dem Markt",
+      "beschreibung": "Einkaufen und zusammenzählen",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "zettel": "Wir brauchen {liste}!",
+      "und": "und",
+      "frage": "Wie viele Früchte sind das zusammen?",
+      "genug": "Genug! Wir brauchen nur {menge}.",
+      "plus": "plus",
+      "gleich": "gleich",
+      "richtig": "Juhu! {aufgabe} = {summe}",
+      "nochmal_zaehlen": "Hmm, wollen wir nochmal zählen?",
+      "ups": "Ups!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal": "Nochmal",
+      "andere_stufe": "Andere Stufe"
     }
   },
   "obst": {

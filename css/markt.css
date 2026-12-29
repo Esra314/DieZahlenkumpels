@@ -1,0 +1,126 @@
+/* Spiel: Auf dem Markt (gemeinsame Teile in spiel.css) */
+#spiel { background-image: url(../hintergruende/dorfweg.jpg); }
+#spiel .erzaehler { left: 96px; right: 250px; top: 1vh; height: 24vh; }
+.start-figuren .start-obst { width: 11vh; height: 11vh; align-self: flex-end; margin-left: -1.5vw; }
+
+.markt { position: absolute; left: 1.5vw; right: 1.5vw; top: 27vh; bottom: 2vh; display: grid; gap: 2vh 2vw;
+  grid-template: "stand zettel" auto "stand koerbe" minmax(0, 1fr) / minmax(0, 1.05fr) minmax(0, 1fr); }
+
+/* Marktstand */
+.stand { grid-area: stand; position: relative; display: flex; flex-direction: column; transition: transform .45s ease-in, opacity .3s; }
+.stand::before { content: ""; position: absolute; left: 5%; right: 5%; top: 6vh; bottom: 0; border: solid #9b6a3c; border-width: 0 1.6vh; }
+.markise { position: relative; z-index: 2; height: 11vh; flex: none; filter: drop-shadow(0 .5vh 0 rgba(0,0,0,.25)); }
+.markise svg { width: 100%; height: 100%; display: block; }
+.kisten { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; gap: 1vw; padding: 1.5vh 7% 5vh; align-items: stretch; }
+.stand::after { content: ""; position: absolute; left: 1%; right: 1%; bottom: 0; height: 4.5vh; background: #c98b4d; border: 4px solid var(--dunkel); border-radius: 12px; }
+.kiste { flex: 1; min-width: 64px; min-height: 64px; display: flex; align-items: flex-end; padding: 1vh .6vw 3.4vh; cursor: grab; touch-action: none;
+  border: 4px solid var(--dunkel); border-radius: 16px; font: inherit;
+  background: linear-gradient(transparent calc(100% - 3vh), #a8692c calc(100% - 3vh) calc(100% - 2.6vh), #d99a52 0), #fbe7c6; }
+.kiste.fertig { filter: saturate(.35) brightness(.93); }
+.kiste.nein { animation: wackelnNein .3s 2; }
+.kisten-obst { width: 100%; max-height: 100%; display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: .5vh; pointer-events: none; }
+.kisten-obst .frucht { width: min(10vh, 30%); }
+.kisten-obst.wenig .frucht { width: min(11vh, 44%); }
+.frucht { display: block; aspect-ratio: 1; filter: drop-shadow(0 2px 0 rgba(0,0,0,.22)); }
+.kisten-obst .leer { visibility: hidden; }
+.fliegt { position: fixed; z-index: 100; transform: translate(-50%, -50%); pointer-events: none;
+  transition: left .32s ease-in, top .32s ease-in, height .7s; }
+
+/* Einkaufszettel = Rechenaufgabe */
+.zettel { grid-area: zettel; --h: min(13vh, calc((43vw - var(--zeichen) * 6vh) / var(--ziffern) / 1.08)); background: #fffdf4; border: 4px solid var(--dunkel); border-radius: 20px; box-shadow: 0 6px 0 rgba(0,0,0,.2);
+  display: flex; align-items: flex-end; justify-content: center; gap: .7vw; padding: 1.2vh 1vw; }
+.posten { display: flex; flex-direction: column; align-items: center; gap: .8vh; }
+.felder { display: grid; grid-template-columns: repeat(5, auto); gap: .2vh; }
+.felder .frucht { width: calc(var(--h) * .19); opacity: .28; filter: grayscale(.7); }
+.felder .frucht.da { opacity: 1; filter: none; animation: popEinfach .35s ease-out; }
+.zahl { height: var(--h); display: flex; justify-content: center; }
+.zahl img, .laeufer img { height: 100%; }
+.zweistellig img + img { margin-left: -1.4vh; }
+.posten.fertig .zahl { animation: huepfen .45s ease-out 1; }
+.ergebnis { min-width: var(--h); }
+.ergebnis > span { width: var(--h); border: 5px dashed var(--dunkel); border-radius: 18px; display: flex; align-items: center; justify-content: center; font-family: var(--titel); font-size: calc(var(--h) * .7); }
+.fragt .ergebnis > span { background: var(--sonne); animation: wackeln .9s ease-in-out infinite; }
+.ergebnis.huepft img { animation: huepfen .5s ease-out 4; }
+.zeichen { position: relative; width: 4.4vh; height: 4.4vh; margin-bottom: calc(var(--h) / 2 - 2.2vh); flex: none; }
+.zeichen::before, .zeichen::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.2vh; margin-top: -.6vh; background: var(--dunkel); border-radius: 1vh; }
+.zeichen.plus::after { transform: rotate(90deg); }
+.zeichen.gleich::before { margin-top: -1.7vh; }
+.zeichen.gleich::after { margin-top: .6vh; }
+
+/* Körbe: zwei Reihen zu fünf, ein voller Korb hat zehn */
+.koerbe { grid-area: koerbe; position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 1vw; min-height: 0; --f: min(10vh, 7vw); }
+.korb { display: flex; flex-direction: column; align-items: center; }
+.korb > svg { width: calc(var(--f) * 6.2); height: calc(var(--f) * 1.7); }
+.korb-inhalt { display: grid; grid-template-columns: repeat(5, var(--f)); grid-template-rows: repeat(2, var(--f)); gap: 2px; }
+.korb-inhalt .frucht.neu { animation: plumps .3s ease-out; }
+.korb-inhalt .frucht.zaehlt { animation: zaehlen .7s ease-out; }
+.koerbe.zwei { --f: min(8.4vh, 3.7vw); }
+.koerbe.offen .korb > svg, .korb.voll > svg { filter: drop-shadow(0 0 5px var(--sonne)); }
+.zaehler { position: absolute; left: 0; bottom: 2vh; width: 68px; height: 68px; border-radius: 50%; background: var(--sonne); border: 5px solid var(--dunkel);
+  display: flex; align-items: center; justify-content: center; font-family: var(--titel); font-size: 2.3rem; z-index: 5; }
+.zaehler:empty { display: none; }
+.zaehler.pop { animation: popEinfach .3s ease-out; }
+
+/* Antworten kommen dorthin, wo der Stand war */
+.antworten { grid-area: stand; display: none; align-items: center; justify-content: center; gap: 1.6vw; z-index: 3; }
+.fragt .antworten { display: flex; }
+.fragt .stand { transform: translateX(-110%); opacity: 0; pointer-events: none; }
+.antwort { flex: 0 1 31%; min-width: 64px; height: 26vh; padding: 1vh .6vw; border: 4px solid var(--dunkel); border-radius: 24px; background: #fff; box-shadow: 0 6px 0 var(--dunkel);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; animation: anlaufen .7s cubic-bezier(.2,.8,.3,1.1) backwards; }
+.antwort img { min-width: 0; width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+.antwort.zweistellig img { width: 56%; }
+.antwort:active { box-shadow: 0 1px 0 var(--dunkel); }
+.antwort.falsch { opacity: .35; pointer-events: none; animation: wackelnNein .3s 2; }
+.antwort.weg { visibility: hidden; }
+
+.ende-film { width: min(88vw, 66vh); aspect-ratio: 16 / 9; object-fit: cover; border: 4px solid var(--dunkel); border-radius: 22px; background: #f6eedf; }
+
+@keyframes plumps { 0% { transform: translateY(-40px); } 100% { transform: translateY(0); } }
+@keyframes anlaufen { from { transform: translateX(-110vw); } to { transform: translateX(0); } }
+@keyframes zaehlen { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.35); } }
+
+@media (orientation: portrait) {
+  #spiel .erzaehler { left: 2vw; right: 2vw; top: 10vh; height: 16vh; }
+  .markt { top: 28vh; grid-template: "zettel" auto "stand" minmax(0, 1fr) "koerbe" auto / minmax(0, 1fr); }
+  .zettel { --h: min(10vh, calc((90vw - var(--zeichen) * 5vh) / var(--ziffern) / 1.08)); }
+  .kisten-obst .frucht { width: min(4.6vh, 21%); }
+  .kisten-obst.wenig .frucht { width: min(6vh, 27%); }
+  .zeichen { width: 3.4vh; height: 3.4vh; margin-bottom: calc(var(--h) / 2 - 1.7vh); }
+  .markise { height: 7vh; }
+  .stand::before { top: 4vh; }
+  .koerbe { --f: min(5.4vh, 12vw); gap: 2vw; }
+  .koerbe.zwei { --f: min(6.4vh, 7.4vw); }
+  .antwort { height: 22vh; }
+}
+@media (orientation: portrait) and (min-width: 600px) {
+  .kisten { padding-bottom: 4vh; }
+  .kiste { padding-bottom: 2.6vh; background: linear-gradient(transparent calc(100% - 2.2vh), #a8692c calc(100% - 2.2vh) calc(100% - 1.8vh), #d99a52 0), #fbe7c6; }
+  .stand::after { height: 3.4vh; }
+  .kisten-obst .frucht { width: min(4.2vh, 14.5%); }
+  .kisten-obst.wenig .frucht { width: min(4.4vh, 27%); }
+}
+@media (max-height: 480px) {
+  #start { padding: 8px 96px; gap: 1vh; }
+  .start-logo { display: none; }
+  .start-figuren { height: 28vh; }
+  .knopf.stufe { min-width: 150px; font-size: 1.5rem; padding: .2em .8em .3em; }
+  #ende { padding: 8px 90px; gap: 1vh; }
+  .ende-film { width: 62vh; }
+  #ende h2 { font-size: 1.7rem; }
+  .ende-sterne svg { width: 40px; height: 40px; }
+  .ende-knoepfe .knopf { min-height: 64px; font-size: 1.3rem; }
+  .auftrag-text { font-size: 1.15rem; }
+  .sprechblase { padding: 4px 14px; margin-top: 0; }
+  .nochmal-hoeren { width: 48px; height: 48px; }
+  .zaehler { width: 48px; height: 48px; font-size: 1.6rem; border-width: 4px; }
+}
+@media (max-width: 480px) {
+  #start { padding-top: 96px; gap: 1.2vh; }
+  .start-logo { width: 62vw; }
+  .start-figuren { height: 17vh; }
+  .start-figuren img[src*="zahl-"] { display: none; }
+  .knopf.stufe { width: 74vw; font-size: 1.6rem; }
+  .auftrag-text { font-size: 1.2rem; }
+  .sprechblase { padding: 8px 12px; gap: 8px; }
+  .zaehler { width: 54px; height: 54px; font-size: 1.8rem; }
+}
