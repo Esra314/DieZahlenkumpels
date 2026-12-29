@@ -99,7 +99,36 @@
     Array.from(box.children).forEach(function (s, i) { s.style.animationDelay = (i * 0.18) + "s"; });
   }
 
-  window.Spiel = { sterneFuer: sterneFuer, leseSterne: leseSterne, speichereSterne: speichereSterne,
+  /* ---------- Zahlen als Figuren ----------
+     Der Stern gehört zur ganzen Zahl, nicht zur Ziffer: Ist eine mehrstellige Zahl eine Primzahl
+     (11, 13, 17 …), tragen alle ihre Figuren den Stern, sonst keine (12, 15, 20 …). */
+  function istPrim(n) {
+    if (n < 2) return false;
+    for (let t = 2; t * t <= n; t++) if (n % t === 0) return false;
+    return true;
+  }
+  // Bildpfade der Figuren einer Zahl, z. B. 13 -> [zahl-1-stern.png, zahl-3.png]
+  function figurBilder(n) {
+    const prim = istPrim(n);
+    return String(n).split("").map(function (z) {
+      const hatStern = istPrim(Number(z));                   // so ist die Figur gezeichnet
+      const art = hatStern === prim ? "" : prim ? "-stern" : "-ohne";
+      return BASIS + "bilder/figuren/zahl-" + z + art + ".png";
+    });
+  }
+  // Zeichnet die Zahl in box: eine Figur je Ziffer, nebeneinander
+  function zahlBild(n, box) {
+    box.innerHTML = "";
+    const bilder = figurBilder(n);
+    box.classList.toggle("zweistellig", bilder.length === 2);
+    bilder.forEach(function (pfad) {
+      const img = document.createElement("img");
+      img.src = pfad; img.alt = ""; img.draggable = false;
+      box.appendChild(img);
+    });
+  }
+
+  window.Spiel = { istPrim: istPrim, figurBilder: figurBilder, zahlBild: zahlBild, sterneFuer: sterneFuer, leseSterne: leseSterne, speichereSterne: speichereSterne,
     sterneHTML: sterneHTML, zeigeStufenSterne: zeigeStufenSterne, zeigeEndSterne: zeigeEndSterne, OBST_SVG: OBST_SVG, STERN_SVG: STERN_SVG, obstBild: obstBild,
     zufall: zufall, mische: mische, zeige: zeige, konfetti: konfetti, sterne: sterne };
 })();
