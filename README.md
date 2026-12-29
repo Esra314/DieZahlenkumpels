@@ -150,6 +150,8 @@ Lucas'ın sesi eak'in Veo videolarından kesildi: `sounds/stimmen/lucas-*.mp3`. 
 
 Her vagonda bir sayı var, biri eksik. Çocuk eksik sayıya dokunur ya da onu boş vagona sürükler.
 Kolay: 1–5, dört vagon. Orta: 0–10, beş vagon. Zor: geriye doğru ve ikişer ikişer (0–10).
+Sayma adımları: 2'şer (20'ye kadar), 3'er, 4'er, 5'er (30'a kadar), dört vagon.
+10'dan büyük sayıların Lucas kaydı henüz yok: bu trenlerde sayı yazıyla gösterilir ve sadece „ding“ çalar.
 
 Bu oyunda tarayıcı sesi hiç kullanılmaz, sadece Lucas'ın kendi kayıtları konuşur. Soruyu treni sayarak sorar ve boş vagonda durur.
 

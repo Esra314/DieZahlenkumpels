@@ -2,7 +2,8 @@
    Jeder Wagen trägt eine Zahl, ein Wagen ist leer. Das Kind findet die fehlende Zahl
    (antippen oder in den Wagen ziehen). Dann zählt Lucas den ganzen Zug und er fährt los.
    Mathe-Regel: state.zahlen (gleicher Schritt von Wagen zu Wagen) und state.luecke
-   bestimmen alles, was zu sehen und zu hören ist. Alle Zahlen liegen zwischen 0 und 10.
+   bestimmen alles, was zu sehen und zu hören ist. Leicht/Mittel/Schwer bleiben bei 0 bis 10,
+   die Schritte (2er bis 5er) gehen vorwärts über die Vielfachen, höchstens bis 30.
    Stimme: nur Lucas' eigene Aufnahmen, nie die Browserstimme. Fehlt eine Aufnahme, steht der
    Satz nur in der Sprechblase. */
 (function () {
@@ -13,7 +14,11 @@
   const STUFEN = {
     leicht: { wagen: 4, von: 1, bis: 5, arten: [1], ersteLuecke: 1, wahlBis: 7 },
     mittel: { wagen: 5, von: 0, bis: 10, arten: [1], ersteLuecke: 0, wahlBis: 10 },
-    schwer: { wagen: 5, von: 0, bis: 10, arten: [-1, 2, -1, 2, -2], ersteLuecke: 0, wahlBis: 10 }
+    schwer: { wagen: 5, von: 0, bis: 10, arten: [-1, 2, -1, 2, -2], ersteLuecke: 0, wahlBis: 10 },
+    schritt2: { wagen: 4, von: 0, bis: 20, arten: [2], raster: 2, ersteLuecke: 0, wahlBis: 20 },
+    schritt3: { wagen: 4, von: 0, bis: 30, arten: [3], raster: 3, ersteLuecke: 0, wahlBis: 30 },
+    schritt4: { wagen: 4, von: 0, bis: 28, arten: [4], raster: 4, ersteLuecke: 0, wahlBis: 30 },
+    schritt5: { wagen: 4, von: 0, bis: 30, arten: [5], raster: 5, ersteLuecke: 0, wahlBis: 30 }
   };
   const state = { stufe: "leicht", runde: 0, fehler: 0, aufgaben: [], zahlen: [], luecke: 0, gesperrt: true };
 
@@ -46,7 +51,7 @@
     while (liste.length < RUNDEN) {
       const schritt = arten[liste.length % arten.length];
       const weite = Math.abs(schritt) * (s.wagen - 1);
-      const klein = S.zufall(s.von, s.bis - weite);
+      const r = s.raster || 1, klein = r * S.zufall(s.von / r, (s.bis - weite) / r);   // Schritte starten auf einem Vielfachen
       const start = schritt > 0 ? klein : klein + weite;
       const zahlen = [];
       for (let i = 0; i < s.wagen; i++) zahlen.push(start + i * schritt);
@@ -68,22 +73,19 @@
 
   /* ---------- Bilder ---------- */
   function wort(n) { const w = K.t("zahlwoerter")[n]; return w.charAt(0).toUpperCase() + w.slice(1); }
-  function zahlBild(n, box) {   // 10 = Eins und Null zusammen, wie bei Plus und Minus
-    box.innerHTML = "";
-    box.classList.toggle("zehn", n === 10);
-    (n === 10 ? [1, 0] : [n]).forEach(function (z) {
-      const img = document.createElement("img");
-      img.src = K.BASIS + "bilder/figuren/zahl-" + z + ".png"; img.alt = ""; img.draggable = false;
-      box.appendChild(img);
-    });
-    box.setAttribute("aria-label", wort(n));
-  }
+  // Figuren zeichnet Spiel.zahlBild (zweistellig: zwei Figuren, Stern nach der ganzen Zahl)
+  function zahlBild(n, box) { S.zahlBild(n, box); box.setAttribute("aria-label", wort(n)); }
+  // Platzbedarf in Figurenbreiten: zweistellige Zahlen sind gleich hoch, also breiter
+  function breite(n) { return n > 9 ? 1.5 : 1; }
+  function summe(zahlen) { return zahlen.reduce(function (s, n) { return s + breite(n); }, 0); }
+  // Der leere Wagen ist breit, sobald eine Antwort zweistellig ist – sonst verriete er die Lösung
+  function platz(i) { return i === state.luecke ? Math.max.apply(null, state.wahl.map(breite)) : breite(state.zahlen[i]); }
   function baueZug() {
     const zug = $("zug");
     zug.querySelectorAll(".wagen").forEach(function (w) { w.remove(); });
-    $("spiel").style.setProperty("--wagen", state.zahlen.length);
+    $("spiel").style.setProperty("--wagen", state.zahlen.reduce(function (s, n, i) { return s + platz(i); }, 0));
     state.zahlen.forEach(function (n, i) {
-      const w = document.createElement("div"); w.className = "wagen";
+      const w = document.createElement("div"); w.className = "wagen"; w.style.setProperty("--b", platz(i));
       const gast = document.createElement("div"); gast.className = "gast"; gast.setAttribute("role", "img");
       if (i === state.luecke) { w.classList.add("leer"); gast.innerHTML = "<span>?</span>"; gast.setAttribute("aria-label", K.t("spiele.zug.frage")); }
       else zahlBild(n, gast);
@@ -101,6 +103,7 @@
     state.gesperrt = true;
     const auf = state.aufgaben[state.runde];
     state.zahlen = auf.zahlen; state.luecke = auf.luecke;
+    state.wahl = macheWahl(state.zahlen, state.luecke, STUFEN[state.stufe].wahlBis);
     $("auftrag-text").textContent = K.t("spiele.zug.frage");
     $("antworten").innerHTML = "";
     const zug = $("zug");
@@ -111,9 +114,10 @@
     K.spiele("zug-fahrt.mp3");
     await a.pause(1700);
     zug.classList.remove("faehrt");
-    macheWahl(state.zahlen, state.luecke, STUFEN[state.stufe].wahlBis).forEach(function (n, i) {
+    $("antworten").style.setProperty("--wahl", summe(state.wahl));
+    state.wahl.forEach(function (n, i) {
       const k = document.createElement("button");
-      k.className = "antwort"; k.dataset.zahl = n;
+      k.className = "antwort"; k.style.setProperty("--b", breite(n)); k.dataset.zahl = n;
       zahlBild(n, k);
       k.style.animationDelay = (i * 0.12) + "s";
       ziehbar(k);
@@ -128,13 +132,16 @@
     await a.sag(["welche-zahl-fehlt"], 300);
     await zaehle(a);
   }
-  async function zaehle(a) {
+  async function zaehle(a, zeigeWort) {
+    // Lucas zählt nur, wenn es den ganzen Zug als Aufnahme gibt – nie mitten im Zug verstummen
+    const stimme = K.hatStimme(state.zahlen.map(function (n) { return "stimmen/lucas-zahl-" + n + ".mp3"; }));
     for (let i = 0; i < state.zahlen.length; i++) {
       const w = wagen(i);
       w.classList.remove("dran"); void w.offsetWidth; w.classList.add("dran");
       if (w.classList.contains("leer")) { await a.pause(1100); continue; }
       K.spiele("zaehl-ding-" + (i + 1) + ".mp3");
-      await a.sag(["zahl-" + state.zahlen[i]], 750);
+      if (zeigeWort) $("auftrag-text").textContent = wort(state.zahlen[i]) + "!";
+      await a.sag(stimme ? ["zahl-" + state.zahlen[i]] : [], stimme ? 750 : 850);
     }
   }
 
@@ -193,12 +200,13 @@
     $("erzaehler").classList.add("huepft");
     S.konfetti(); S.sterne();
     K.spiele("klatschen.mp3");
-    // „Super! Genau vier!“ – für 0 und 10 passt „Juhu! Null!“ / „Juhu! Zehn!“
-    const genau = c >= 1 && c <= 9;
-    $("auftrag-text").textContent = genau ? K.t("spiele.zug.richtig", { zahl: K.t("zahlwoerter")[c] }) : K.t("spiele.zug.juhu", { zahl: wort(c) });
-    await a.sag(genau ? ["richtig-" + c] : ["juhu", "zahl-" + c], 1800);
+    // „Super! Genau vier!“ – 0 und 10: „Juhu! Null!“ / „Juhu! Zehn!“ – größere Zahlen haben noch
+    // keine Aufnahme: „Ja, richtig!“, sobald es zahl-12 usw. gibt, auch „Juhu! Zwölf!“
+    const genau = c >= 1 && c <= 9, gross = !K.hatStimme(["stimmen/lucas-zahl-" + c + ".mp3"]);
+    $("auftrag-text").textContent = genau ? K.t("spiele.zug.richtig", { zahl: K.t("zahlwoerter")[c] }) : K.t(gross ? "spiele.zug.ja_richtig" : "spiele.zug.juhu", { zahl: wort(c) });
+    await a.sag(genau ? ["richtig-" + c] : gross ? ["ja-richtig"] : ["juhu", "zahl-" + c], 1800);
     $("erzaehler").classList.remove("huepft");
-    await zaehle(a);
+    await zaehle(a, true);
     $("auftrag-text").textContent = K.t("spiele.zug.abfahrt");
     K.spiele("zug-tuten.mp3");
     await a.pause(900);

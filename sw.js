@@ -1,6 +1,6 @@
 /* Die Zahlenkumpels – Service Worker für Offline-Betrieb.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden. */
-const VERSION = "zk-v16";
+const VERSION = "zk-v17";
 const DATEIEN = [
   "./",
   "./index.html",
@@ -40,6 +40,15 @@ const DATEIEN = [
   "./bilder/figuren/zahl-7.png",
   "./bilder/figuren/zahl-8.png",
   "./bilder/figuren/zahl-9.png",
+  "./bilder/figuren/zahl-1-stern.png",
+  "./bilder/figuren/zahl-2-ohne.png",
+  "./bilder/figuren/zahl-3-ohne.png",
+  "./bilder/figuren/zahl-4-stern.png",
+  "./bilder/figuren/zahl-5-ohne.png",
+  "./bilder/figuren/zahl-6-stern.png",
+  "./bilder/figuren/zahl-7-ohne.png",
+  "./bilder/figuren/zahl-8-stern.png",
+  "./bilder/figuren/zahl-9-stern.png",
   "./bilder/figuren/ziggy.png",
   "./hintergruende/dorf.jpg",
   "./hintergruende/dorfweg.jpg",

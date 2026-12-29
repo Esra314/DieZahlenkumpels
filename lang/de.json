@@ -22,7 +22,27 @@
     "sieben",
     "acht",
     "neun",
-    "zehn"
+    "zehn",
+    "elf",
+    "zwölf",
+    "dreizehn",
+    "vierzehn",
+    "fünfzehn",
+    "sechzehn",
+    "siebzehn",
+    "achtzehn",
+    "neunzehn",
+    "zwanzig",
+    "einundzwanzig",
+    "zweiundzwanzig",
+    "dreiundzwanzig",
+    "vierundzwanzig",
+    "fünfundzwanzig",
+    "sechsundzwanzig",
+    "siebenundzwanzig",
+    "achtundzwanzig",
+    "neunundzwanzig",
+    "dreißig"
   ],
   "zahlnamen": [
     "Null",
@@ -101,7 +121,12 @@
       "abfahrt": "Tut tut!",
       "geschafft": "Geschafft! Schritt für Schritt!",
       "nochmal_spielen": "Nochmal",
-      "andere_stufe": "Andere Stufe"
+      "andere_stufe": "Andere Stufe",
+      "ja_richtig": "Ja, richtig!",
+      "schritt2": "2er",
+      "schritt3": "3er",
+      "schritt4": "4er",
+      "schritt5": "5er"
     }
   },
   "obst": {
