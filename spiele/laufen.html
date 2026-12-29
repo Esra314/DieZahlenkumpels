@@ -33,6 +33,9 @@
     <div id="anzeige" class="anzeige" aria-live="polite"></div>
     <div id="prim" class="prim" data-text="spiele.laufen.primzahl">Primzahl!</div>
 
+    <!-- Punkte: Primzahlen zählen mehr -->
+    <div id="punkte" class="punkte-stand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#FFC21F" stroke="#2b2b2b" stroke-width="4"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="#fff3b8" stroke-width="3"/></svg><span id="punkte-zahl">0</span></div>
+
     <!-- Lucas sagt, was gesammelt wird -->
     <div id="erzaehler" class="erzaehler">
       <img src="../bilder/figuren/lucas-film.png" alt="Lucas">
@@ -55,6 +58,7 @@
     <video id="jubel" class="jubel" src="../video/laufen-jubel.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
     <h2 class="titel" data-text="spiele.laufen.schritt">Schritt für Schritt!</h2>
     <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="punkte-stand ende-punkte"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#FFC21F" stroke="#2b2b2b" stroke-width="4"/><circle cx="20" cy="20" r="10.5" fill="none" stroke="#fff3b8" stroke-width="3"/></svg><span id="ende-punkte-zahl">0</span><span data-text="spiele.laufen.punkte">Punkte</span></div>
     <div class="ende-knoepfe">
       <button id="nochmal" class="knopf gruen" data-text="spiele.laufen.nochmal">Nochmal</button>
       <button id="andere-stufe" class="knopf gelb" data-text="spiele.laufen.andere_stufe">Andere Stufe</button>
