@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `zug.html` (Zahlenzug) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -40,6 +40,13 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `klatschen.mp3` | benim ürettiğim alkış | doğru cevap |
 | `lied-alles-im-paar.mp3` | Alles im Paar | Gerade oder Ungerade oyunu için saklı |
 | `lied-hallo-ich-bin-die-eins.mp3` | Hallo, ich bin die Eins | Figuren / Hallo-oyunu için saklı |
+
+**Lauf, Lucas! (`spiele/laufen.html`)** – Lucas koşarken sayıları sırayla toplar (1–10, 1–20, 1–30, 1–50). Asal sayılarda yıldızlar çıkar ve „Primzahl!“ yazar. Bazı sayılar havadaki adacıkların üstünde durur, yolda taş, kütük ve kutu vardır. Puan: asal sayı 5, diğer sayılar 2; kaçırılan sayı sayılmaz, tekrar gelmez ve yukarıda boş kırmızı kalır. Engele çarpınca 1 puan eksilir (0'ın altına inmez). Yeni sesler `huepf.mp3` (zıplama), `plumps.mp3` (engele çarpma) ve `primzahl-funkeln.mp3` (yıldızlar) üretildi. Bitişteki kısa film `video/laufen-jubel.mp4` intro videosundan, koşan Lucas (`bilder/figuren/lucas-laeuft.webp`, 18 kare) çizgi filmin 1. bölümünden kesildi. Bu oyunda Lucas sadece videolardaki sesiyle konuşur. Kaydı olmayan sayılarda susar. Yeni kayıt gelince dosyayı `sounds/stimmen/` içine koy ve adını `js/kumpels.js` içindeki `STIMMEN` listesine ekle:
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-primzahl.mp3` | „Primzahl!“ |
+| `lucas-zahl-11.mp3` … `lucas-zahl-50.mp3` | „Elf!“ … „Fünfzig!“ |
 
 **Obst sammeln – Lucas'ın cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lucas söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 
