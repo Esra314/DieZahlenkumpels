@@ -41,13 +41,12 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lied-alles-im-paar.mp3` | Alles im Paar | Gerade oder Ungerade oyunu için saklı |
 | `lied-hallo-ich-bin-die-eins.mp3` | Hallo, ich bin die Eins | Figuren / Hallo-oyunu için saklı |
 
-**Lauf, Lucas! (`spiele/laufen.html`)** – yeni ses dosyaları: `huepf.mp3` (zıplama) ve `platsch.mp3` (su birikintisi), ikisi de üretildi. Bitişteki kısa film `video/laufen-jubel.mp4`, intro videosundan kesildi. Koşan Lucas `bilder/figuren/lucas-laeuft.webp` içindeki 18 karedir; kareler çizgi filmin 1. bölümünden kesildi. Bu oyunda Lucas sadece videolardaki kendi sesiyle konuşur, tarayıcı sesi hiç kullanılmaz. Henüz kaydı olmayan, bu yüzden oyunda söylenmeyen cümleler:
+**Lauf, Lucas! (`spiele/laufen.html`)** – Lucas koşarken sayıları sırayla toplar (1–10, 1–20, 1–30, 1–50). Asal sayılarda yıldızlar çıkar ve „Primzahl!“ yazar. Yeni sesler `huepf.mp3` (zıplama) ve `primzahl-funkeln.mp3` (yıldızlar) üretildi. Bitişteki kısa film `video/laufen-jubel.mp4` intro videosundan, koşan Lucas (`bilder/figuren/lucas-laeuft.webp`, 18 kare) çizgi filmin 1. bölümünden kesildi. Bu oyunda Lucas sadece videolardaki sesiyle konuşur. Kaydı olmayan sayılarda susar. Yeni kayıt gelince dosyayı `sounds/stimmen/` içine koy ve adını `js/kumpels.js` içindeki `STIMMEN` listesine ekle:
 
 | Dosya | Cümle |
 |---|---|
-| `lucas-tippe-springe.mp3` | „Tippe, dann springe ich!“ |
-| `lucas-wie-viel-ist.mp3`, `lucas-plus.mp3` | „Wie viel ist …“, „plus“ (Plus und Minus için de gerekli) |
-| `lucas-zahl-20.mp3`, `-30`, `-40`, `-50` | „Zwanzig!“, „Dreißig!“, „Vierzig!“, „Fünfzig!“ |
+| `lucas-primzahl.mp3` | „Primzahl!“ |
+| `lucas-zahl-11.mp3` … `lucas-zahl-50.mp3` | „Elf!“ … „Fünfzig!“ |
 
 **Obst sammeln – Lucas'ın cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lucas söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 

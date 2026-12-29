@@ -253,7 +253,7 @@
   window.Kumpels = {
     BASIS: BASIS, ZAHLFARBEN: ZAHLFARBEN,
     ladeTexte: ladeTexte, t: t,
-    spiele: spiele, spieleNacheinander: spieleNacheinander, sprich: sprich, vorlesen: vorlesen, vorladen: vorladen,
+    spiele: spiele, spieleNacheinander: spieleNacheinander, sprich: sprich, hatStimme: function (name) { return STIMMEN.has(name); }, vorlesen: vorlesen, vorladen: vorladen,
     baueLeiste: baueLeiste, musikSperre: musikSperre
   };
 })();

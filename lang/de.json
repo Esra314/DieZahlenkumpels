@@ -88,14 +88,13 @@
     },
     "laufen": {
       "titel": "Lauf, Lucas!",
-      "beschreibung": "Laufen, springen, zählen",
+      "beschreibung": "Zählen bis 50",
       "leicht": "Leicht",
       "mittel": "Mittel",
       "schwer": "Schwer",
-      "zehner": "Zehner",
-      "ups": "Ups!",
+      "profi": "Profi",
+      "primzahl": "Primzahl!",
       "schritt": "Schritt für Schritt!",
-      "ja_richtig": "Ja, richtig!",
       "nochmal": "Nochmal",
       "andere_stufe": "Andere Stufe"
     }
