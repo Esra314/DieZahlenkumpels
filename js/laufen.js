@@ -1,7 +1,7 @@
 /* Spiel: Lauf, Lucas!
    Lucas läuft einen Weg entlang und sammelt die Zahlen der Reihe nach ein: 1, 2, 3 …
    Tippen (oder Leertaste) = springen: über Hindernisse und auf schwebende Inseln, auf denen Zahlen stehen.
-   Punkte: Primzahl 5, andere Zahl 2. Ein Hindernis kostet keine Punkte, Lucas stolpert nur kurz.
+   Punkte: Primzahl 5, andere Zahl 2. Wer an ein Hindernis stößt, verliert 1 Punkt (nie unter 0).
    Eine verpasste Zahl zählt nicht und kommt nicht wieder; ihr Platz oben bleibt leer und rot.
    Bei jeder Primzahl gibt es Sterne und „Primzahl!“.
    Mathe-Regel: gesagt und gezeigt wird immer genau die Zahl, die Lucas gerade berührt hat.
@@ -190,6 +190,7 @@
         if (h.weg) h.t += dt;
         else if (Math.abs(h.x - w.x) < 5 && w.y < HOCH - 2.5) {   // angestoßen: es kullert weg, Lucas stolpert kurz
           h.weg = true; w.stolpert = 0.7; w.tempo *= 0.2; st.gestolpert++;
+          if (st.punkte > 0) { st.punkte--; w.minus = 0.001; zeigePunkte(); }
           K.spiele("plumps.mp3");
         }
       });
@@ -212,6 +213,7 @@
     w.kamera += (sollKamera - w.kamera) * Math.min(1, dt * 4);
     fallen(dt);
     if (st.phase === "jubel" && w.steht) { w.vy = 46; w.steht = false; }
+    if (w.minus && (w.minus += dt) > 1.1) w.minus = 0;
     if (w.blase && (w.blase.t += dt) > 1.1) w.blase = null;
     teilchen.forEach(function (t) { t.t += dt; t.x += t.vx * dt; t.y += t.vy * dt; t.vy -= (t.stern ? 85 : 120) * dt; });
     teilchen = teilchen.filter(function (t) { return t.t < t.dauer; });
@@ -388,6 +390,7 @@
       else { g.fillStyle = t.f; kreis(px(t.x), boden - t.y * u, t.r * u); g.fill(); }
     });
     g.globalAlpha = 1;
+    if (w.minus) schrift("−1", x + 17 * u, py(w.x, w.y + 20 + w.minus * 8), 11 * u * Math.min(1, 0.4 + w.minus * 5), "#ff4b4b");   // rechts neben Lucas
     if (w.blase) {
       const t = w.blase.t, gr = 20 * u * Math.min(1, 0.4 + t * 5), y = Math.max(gr * 0.65, py(w.x, w.y + 37 + t * 4));
       malZahl(w.blase.n, x, y, gr);
