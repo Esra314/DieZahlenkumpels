@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -152,6 +152,14 @@ Dosyaları değiştirdikten sonra `sw.js` içindeki `VERSION` değerini bir art�
 ## Lucas'ın sesleri ve videoları (Aralık 2026)
 
 Lucas'ın sesi eak'in Veo videolarından kesildi: `sounds/stimmen/lucas-*.mp3`. Konuşurken oynayan sessiz kısa filmler: `video/lucas/lucas-*.mp4` (parmakları yanlış sayı gösteren cümlelerde film yok, sadece ses). Hazır olan sesler `js/kumpels.js` içindeki `STIMMEN` listesinde, filmler `LUCAS_FILME` listesinde. Bir cümlenin parçalarından biri eksikse cümlenin tamamını tarayıcı sesi okur. Eksik olanlar: Video 15–20 (Plus und Minus soru parçaları).
+
+**Auf dem Markt – Lucas'ın cümleleri.** Bu oyunda tarayıcı sesi hiç kullanılmaz: kaydı olmayan cümle yalnızca konuşma balonunda yazar. Liste hazır parçalardan birleşir: „drei“ + „Äpfel“ … „eine Birne“. Yeni kayıt gelince dosyayı `sounds/stimmen/` içine koy ve adını `js/kumpels.js` içindeki `STIMMEN` listesine ekle.
+
+| Dosya | Cümle | Durum |
+|---|---|---|
+| `lucas-obst-birne-einer.mp3` | „eine Birne“ (`lucas-obst-1.mp3` içinden kesildi) | var |
+| `lucas-wie-viele-zusammen.mp3` | „Wie viele Früchte sind das zusammen?“ | eksik |
+| `lucas-genug.mp3` | „Genug!“ | eksik |
 
 ## Zahlenzug
 

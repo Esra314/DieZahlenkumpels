@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Auf dem Markt – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/markt.css">
+</head>
+<body data-musik="musik-titelsong.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.markt.titel">Auf dem Markt</h1>
+    <div class="start-figuren">
+      <img src="../bilder/figuren/zahl-3.png" alt="">
+      <span class="start-obst" data-obst="apfel"></span>
+      <img src="../bilder/figuren/lucas-film.png" alt="">
+      <span class="start-obst" data-obst="birne"></span>
+      <img src="../bilder/figuren/zahl-2.png" alt="">
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="punkte">●</span><span data-text="spiele.markt.leicht">Leicht</span><small>bis 5</small></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="punkte">●●</span><span data-text="spiele.markt.mittel">Mittel</span><small>bis 10</small></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="punkte">●●●</span><span data-text="spiele.markt.schwer">Schwer</span><small>bis 20</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <!-- Lucas stellt die Fragen -->
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas-film.png" alt="Lucas">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text"></span>
+        <span class="nochmal-hoeren" aria-label="Nochmal hören"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </div>
+    </div>
+
+    <div class="markt">
+      <!-- Marktstand: eine Kiste je Obstsorte -->
+      <div id="stand" class="stand">
+        <div class="markise"><svg viewBox="-3 -3 506 101" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H50 V70 a25 25 0 0 1 -50 0 Z" fill="#F25C68" stroke="#222" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M50 0 H100 V70 a25 25 0 0 1 -50 0 Z" fill="#fff" stroke="#222" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M100 0 H150 V70 a25 25 0 0 1 -50 0 Z" fill="#F25C68" stroke="#222" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M150 0 H200 V70 a25 25 0 0 1 -50 0 Z" fill="#fff" stroke="#222" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M200 0 H250 V70 a25 25 0 0 1 -50 0 Z" fill="#F25C68" stroke="#222" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M250 0 H300 V70 a25 25 0 0 1 -50 0 Z" fill="#fff" stroke="#222" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M300 0 H350 V70 a25 25 0 0 1 -50 0 Z" fill="#F25C68" stroke="#222" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M350 0 H400 V70 a25 25 0 0 1 -50 0 Z" fill="#fff" stroke="#222" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M400 0 H450 V70 a25 25 0 0 1 -50 0 Z" fill="#F25C68" stroke="#222" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M450 0 H500 V70 a25 25 0 0 1 -50 0 Z" fill="#fff" stroke="#222" stroke-width="5" vector-effect="non-scaling-stroke"/></svg></div>
+        <div id="kisten" class="kisten"></div>
+      </div>
+      <!-- Antworten: drei Zahlen, erst nach dem Einkauf -->
+      <div id="antworten" class="antworten"></div>
+      <!-- Einkaufszettel, zugleich die Aufgabe: 3 + 2 = ? -->
+      <div id="zettel" class="zettel"></div>
+      <div id="koerbe" class="koerbe"></div>
+    </div>
+    <template id="korb-vorlage"><svg viewBox="0 0 300 82" preserveAspectRatio="none" aria-hidden="true"><path d="M10 14 H290 L268 78 H32 Z" fill="#d99a52" stroke="#222" stroke-width="5" stroke-linejoin="round"/><path d="M20 36 H280 M27 57 H273 M80 14 L88 78 M150 14 V78 M220 14 L212 78" stroke="#a8692c" stroke-width="4" fill="none"/><rect x="4" y="4" width="292" height="15" rx="7" fill="#e8b273" stroke="#222" stroke-width="5"/></svg></template>
+
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.markt.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <video id="ende-film" class="ende-film" src="../video/feier-lucas-2-8.mp4" poster="../video/feier-bild.jpg" muted playsinline preload="auto"></video>
+    <h2 class="titel" data-text="spiele.markt.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.markt.nochmal">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.markt.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/markt.js"></script>
+</body>
+</html>

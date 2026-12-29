@@ -106,6 +106,25 @@
       "ja_richtig": "Ja, richtig! {a} {op} {b} ist {c}!",
       "nochmal_zaehlen": "Hmm, wollen wir nochmal zählen?"
     },
+    "markt": {
+      "titel": "Auf dem Markt",
+      "beschreibung": "Einkaufen und zusammenzählen",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "zettel": "Wir brauchen {liste}!",
+      "und": "und",
+      "frage": "Wie viele Früchte sind das zusammen?",
+      "genug": "Genug! Wir brauchen nur {menge}.",
+      "plus": "plus",
+      "gleich": "gleich",
+      "richtig": "Juhu! {aufgabe} = {summe}",
+      "nochmal_zaehlen": "Hmm, wollen wir nochmal zählen?",
+      "ups": "Ups!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal": "Nochmal",
+      "andere_stufe": "Andere Stufe"
+    },
     "zug": {
       "titel": "Zahlenzug",
       "beschreibung": "Welche Zahl fehlt?",
