@@ -93,14 +93,7 @@
 
   /* ---------- Bilder der Zahlen (ab 10 stehen zwei Figuren nebeneinander) ---------- */
   function zahlBild(n, box) {
-    box.innerHTML = "";
-    const ziffern = String(n).split("");
-    box.classList.toggle("zweistellig", ziffern.length === 2);
-    ziffern.forEach(function (z) {
-      const img = document.createElement("img");
-      img.src = K.BASIS + "bilder/figuren/zahl-" + z + ".png"; img.alt = ""; img.draggable = false;
-      box.appendChild(img);
-    });
+    S.zahlBild(n, box);
     box.setAttribute("aria-label", Wort(n));
   }
   function frucht(art) {
