@@ -84,6 +84,9 @@
   const STERN_VOLL = '<svg class="stern-voll" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z" fill="#FFD21F" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   const STERN_LEER = '<svg class="stern-leer" viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z" fill="#fff" fill-opacity=".6" stroke="#222" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="2 1.5"/></svg>';
   function sterneHTML(n) { let h = ""; for (let i = 0; i < 5; i++) h += i < n ? STERN_VOLL : STERN_LEER; return h; }
+  // Von der Spiele-Seite kommt die Station mit (?stufe=mittel): dieser Knopf leuchtet, alle anderen bleiben offen.
+  // Er startet nicht von selbst, weil Lucas auf manchen Geräten erst nach einer Berührung sprechen darf.
+  let wunschStufe = new URLSearchParams(location.search).get("stufe");
   // Zeigt die besten Sterne auf den Stufen-Knöpfen (.stufe[data-stufe])
   function zeigeStufenSterne(spiel) {
     const alle = leseSterne()[spiel] || {};
@@ -91,12 +94,27 @@
       let box = b.querySelector(".stufe-sterne");
       if (!box) { box = document.createElement("span"); box.className = "stufe-sterne"; b.appendChild(box); }
       box.innerHTML = sterneHTML(alle[b.dataset.stufe] || 0);
+      b.classList.toggle("dran", b.dataset.stufe === wunschStufe);
     });
   }
   // Endbildschirm: Sterne nacheinander einblenden
   function zeigeEndSterne(box, n) {
+    wunschStufe = null;
+    zeigeWeiter();
     box.innerHTML = sterneHTML(n);
     Array.from(box.children).forEach(function (s, i) { s.style.animationDelay = (i * 0.18) + "s"; });
+  }
+
+  // „Weiter“ führt vom Endbildschirm zurück auf den Lernweg, dort leuchtet die nächste Station
+  function zeigeWeiter() {
+    const nochmal = document.getElementById("nochmal");
+    if (!nochmal || document.getElementById("weiter")) return;
+    const a = document.createElement("a");
+    a.id = "weiter"; a.className = "knopf gruen"; a.href = "index.html";
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 13h12.17l-5.59 5.59L12 20l8-8-8-8-1.41 1.41L16.17 11H4z"/></svg>';
+    a.prepend(K.t("spiele.auswahl.weiter"));
+    nochmal.classList.remove("gruen");
+    nochmal.before(a);
   }
 
   /* ---------- Zahlen als Figuren ----------

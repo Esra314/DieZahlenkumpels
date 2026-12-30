@@ -1,0 +1,77 @@
+/* Spiele-Seite: Lernweg nach Klassen */
+body { min-height: 100vh; height: auto; overflow: auto; touch-action: auto; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 14px 48px;
+  --vorschule: #ffc48f; --klasse1: #b9efb0; --klasse2: #e4bdf9; --klasse3: #a9e3ef; background: var(--himmel); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("../hintergruende/dorfweg.jpg") center bottom / cover no-repeat; }
+h1 { margin: 4px 0 0; line-height: 72px; font-size: clamp(2.2rem, 7vw, 3.6rem); color: #fff; -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; text-shadow: 0 5px 0 var(--dunkel); }
+.vorschule { --farbe: var(--vorschule); } .klasse1 { --farbe: var(--klasse1); } .klasse2 { --farbe: var(--klasse2); } .klasse3 { --farbe: var(--klasse3); }
+
+.klassen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; max-width: 860px; }
+.klasse { position: relative; border: 4px solid var(--dunkel); border-radius: 26px; background: #fff; box-shadow: 0 6px 0 var(--dunkel); min-height: 124px; padding: 8px 4px; cursor: pointer;
+  color: var(--dunkel); font-family: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; transition: transform .1s, box-shadow .1s; }
+.klasse img { height: 64px; }
+.klasse .titel { font-size: clamp(1.05rem, 3.4vw, 1.6rem); white-space: nowrap; }
+.klasse small { font-weight: 700; font-size: .95rem; }
+.klasse.aktiv { background: var(--farbe); transform: translateY(4px); box-shadow: 0 2px 0 var(--dunkel); }
+.klasse .pokal, .nummer { background: #3da63d; border: 4px solid var(--dunkel); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.klasse .pokal { position: absolute; top: -12px; right: -8px; width: 40px; height: 40px; }
+.pokal svg, .nummer svg { width: 74%; height: 74%; }
+
+main { width: 100%; max-width: 1040px; }
+.teil { display: flex; flex-direction: column; align-items: center; gap: 28px; scroll-margin-top: 90px; }
+.stationen { position: relative; width: 100%; display: grid; gap: 64px 44px; grid-template-columns: repeat(var(--spalten, 3), minmax(0, 1fr)); padding: 44px 20px 24px; }
+
+.station { position: relative; z-index: 1; background: #fff; border: 4px solid var(--dunkel); border-radius: 26px; box-shadow: 0 7px 0 var(--dunkel); padding: 10px 10px 14px; min-width: 0;
+  color: var(--dunkel); text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform .1s, box-shadow .1s; }
+.station:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--dunkel); }
+.station .bild { width: 100%; height: 104px; border-radius: 16px; background: var(--farbe); display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding: 8px 6px 4px; }
+.station .bild img { height: 100%; min-width: 0; object-fit: contain; }
+.station .obst { width: 54px; height: 54px; align-self: center; flex: 0 1 auto; }
+.station .zeichen { font-family: var(--titel); font-size: 2.6rem; align-self: center; color: #fff; -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; }
+.station .thema { margin-top: 8px; font-size: .92rem; font-weight: 700; }
+.station > .titel { font-size: 1.35rem; line-height: 1.1; font-weight: 400; hyphens: auto; overflow-wrap: anywhere; }
+.station .umfang { margin-top: 5px; font-weight: 700; font-size: 1.05rem; background: var(--sonne); border-radius: 999px; padding: 1px 12px; }
+.sternreihe { display: flex; margin-top: auto; padding-top: 8px; }
+.sternreihe svg { width: 24px; height: 24px; }
+.nummer { position: absolute; z-index: 2; top: -22px; left: -14px; width: 50px; height: 50px; background: #fff; font-family: var(--titel); font-size: 1.6rem; }
+.fertig .nummer { background: #3da63d; }
+
+/* Die nächste Station leuchtet, Lucas steht schon da */
+.station.dran { background: #fffbe0; animation: leuchten 1.5s ease-in-out infinite; }
+@keyframes leuchten { 0%, 100% { box-shadow: 0 7px 0 var(--dunkel), 0 0 0 5px #ffd21f, 0 0 16px 8px rgba(255, 210, 31, .6); } 50% { box-shadow: 0 7px 0 var(--dunkel), 0 0 0 11px #ffd21f, 0 0 40px 22px rgba(255, 210, 31, .85); } }
+.lucas-da { position: absolute; z-index: 3; right: -30px; top: -46px; height: 100px; pointer-events: none; }
+.lucas-da img { height: 100%; transform-origin: 50% 100%; animation: winken 1.4s ease-in-out infinite; }
+@keyframes winken { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.los { position: absolute; bottom: -24px; background: #2f8f2f; color: #fff; border: 4px solid var(--dunkel); border-radius: 999px; padding: 2px 18px; font-family: var(--titel); font-size: 1.3rem; white-space: nowrap; }
+.dran .sternreihe { padding-bottom: 10px; }
+
+.strasse { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.strasse path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.strasse .rand { stroke: var(--dunkel); stroke-width: 44; } .strasse .belag { stroke: var(--boden); stroke-width: 36; } .strasse .striche { stroke: #fff; stroke-width: 5; stroke-dasharray: 14 18; }
+
+.stationen.leer { display: flex; justify-content: center; }
+.bald { background: #fff; border: 4px solid var(--dunkel); border-radius: 30px; box-shadow: 0 7px 0 var(--dunkel); padding: 22px 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 1.6rem; }
+.bald img { height: 170px; }
+.bald .titel { font-weight: 400; }
+
+/* Ansicht „karten“: alle Klassen untereinander */
+.ansicht-karten::before { background: var(--himmel); }
+.ansicht-karten main { display: flex; flex-direction: column; gap: 28px; }
+.ansicht-karten .teil { background: var(--farbe); border: 4px solid var(--dunkel); border-radius: 34px; padding: 14px 10px 26px; gap: 6px; align-items: stretch; }
+.ansicht-karten .teil h2 { margin: 0 14px; font-size: 2.2rem; display: flex; align-items: center; gap: 12px; }
+.ansicht-karten .teil h2 img { height: 76px; }
+.ansicht-karten .stationen { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 44px 28px; padding-top: 34px; }
+.ansicht-karten .station .bild { background: linear-gradient(var(--himmel) 0 70%, var(--boden) 70% 100%); }
+.weiter-klasse { align-self: center; }
+
+@media (max-width: 640px) {
+  h1 { margin-top: 74px; line-height: 1.1; }
+  .klassen { gap: 7px; }
+  .klasse { min-height: 104px; border-radius: 20px; padding: 6px 2px; }
+  .klasse img { height: 48px; }
+  .klasse .titel { font-size: .98rem; letter-spacing: 0; }
+  .stationen, .ansicht-karten .stationen { gap: 54px 26px; padding-left: 14px; padding-right: 14px; }
+  .ansicht-karten .stationen { grid-template-columns: 1fr 1fr; }
+  .station .bild { height: 84px; } .station .obst { width: 42px; height: 42px; } .station .zeichen { font-size: 2rem; }
+  .station > .titel { font-size: 1.15rem; } .station .umfang { font-size: .95rem; padding: 1px 9px; }
+  .lucas-da { height: 80px; right: -20px; top: -42px; }
+}
