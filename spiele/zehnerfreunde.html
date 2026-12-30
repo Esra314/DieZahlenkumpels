@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Zehnerfreunde-Party – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/zehnerfreunde.css">
+</head>
+<body data-musik="musik-titelsong.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.zehnerfreunde.titel">Zehnerfreunde-Party</h1>
+    <div class="start-figuren">
+      <img src="../bilder/figuren/zahl-7.png" alt="">
+      <img src="../bilder/figuren/zahl-3-klatsch.png" alt="">
+      <img src="../bilder/figuren/lucas-film.png" alt="">
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="punkte">●</span><span data-text="spiele.zehnerfreunde.leicht">Leicht</span><small>7 + ? = 10</small></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="punkte">●●</span><span data-text="spiele.zehnerfreunde.mittel">Mittel</span><small>? + ? = 10</small></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="punkte">●●●</span><span data-text="spiele.zehnerfreunde.schwer">Schwer</span><small>5 + ? + ? = 10</small></button>
+      <button class="knopf stufe" data-stufe="profi"><span class="punkte">●●●●</span><span data-text="spiele.zehnerfreunde.profi">Profi</span><small>30 + ? = 100</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <div class="abend" aria-hidden="true"></div>
+    <div class="strahlen" aria-hidden="true"></div>
+
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas-film.png" alt="Lucas">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text" aria-live="polite"></span>
+        <span class="nochmal-hoeren" aria-label="Nochmal hören"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </div>
+    </div>
+
+    <!-- Lichterkette: für jede gefundene Gruppe geht eine Laterne an -->
+    <div id="lichterkette" class="lichterkette" aria-hidden="true"></div>
+
+    <div class="party">
+      <!-- Tanzfläche: hier treffen sich die Freunde -->
+      <div id="buehne" class="buehne">
+        <div id="boden" class="boden" aria-hidden="true"></div>
+        <div id="plaetze" class="plaetze"></div>
+        <div id="zehn" class="zehn" aria-hidden="true"></div>
+      </div>
+      <!-- Zehnerfeld: zeigt, wie viele noch fehlen -->
+      <div id="tafel" class="tafel">
+        <div id="rechnung" class="rechnung"></div>
+        <div id="feld" class="feld" aria-hidden="true"></div>
+        <div id="ueber" class="feld ueber" aria-hidden="true"></div>
+      </div>
+      <!-- Die Gäste -->
+      <div id="gaeste" class="gaeste"></div>
+    </div>
+
+    <div id="zeiger" class="zeiger" aria-hidden="true"><svg viewBox="0 0 60 70"><path d="M22 66 C14 54 6 46 5 38 C5 32 12 32 16 38 L18 41 V10 C18 3 28 3 28 10 V30 C28 25 37 25 37 31 C38 27 46 28 46 33 C48 30 55 31 55 37 C55 50 52 58 47 66 Z" fill="#fff" stroke="#222" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.zehnerfreunde.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <div id="tanz" class="tanz" aria-hidden="true"></div>
+    <h2 class="titel" data-text="spiele.zehnerfreunde.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.zehnerfreunde.nochmal">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.zehnerfreunde.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/zehnerfreunde.js"></script>
+</body>
+</html>
