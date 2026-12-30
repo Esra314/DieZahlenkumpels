@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `zehnerfreunde.html` (Zehnerfreunde-Party) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `zehnerfreunde.html` (Zehnerfreunde-Party), `bauplan.html` (Ziggys Bauplan) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -64,6 +64,22 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-gerade-oder-ungerade.mp3` | „Gerade oder ungerade?“ |
 | `lucas-gerade.mp3` | „gerade!“ (cümle sonu: „vier“ + „ist“ + „gerade!“) |
 | `lucas-ungerade.mp3` | „ungerade!“ |
+
+**Ziggys Bauplan (`spiele/bauplan.html`)** – Ziggy bir sayının evine çarpar, „Ups!“, ev dağılır; çocuk evi yeniden kurar. Vorschule: daire, üçgen ve kareyi gölgesine koymak · 1. Klasse: parçaları çevirmek, sonra şekilleri saymak, en sonda çizgisiz gölgeyi doldurmak · 2. Klasse: aynadaki ve sudaki diğer yarıyı kurmak · 3. Klasse: Bauplan'a göre küplerle bina, uyan plan, önden görünüş, küp açınımı. Geometri kuralları `js/bauplan-mathe.js` içinde. Aynı turda en çok bir yıldız eksilir; doğru şekil yanlış dönmüşse hata sayılmaz. `bau-krach.mp3` (yıkılma), `bau-klick.mp3` (parça yerine oturunca), `bau-dreh.mp3` (çevirme), `bau-falten.mp3` (katlama) üretildi. Sadece Lucas'ın kendi kayıtları çalar. İsteğe bağlı kayıtlar (gelince adını `STIMMEN` listesine ekle):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-bau-das-haus-wieder-auf.mp3` | „Bau das Haus wieder auf!“ |
+| `lucas-bau-das-spiegelbild.mp3` | „Bau die andere Hälfte wie im Spiegel!“ |
+| `lucas-bau-das-spiegelbild-im-wasser.mp3` | „Bau das Spiegelbild im Wasser!“ |
+| `lucas-bau-nach-dem-bauplan.mp3` | „Bau nach dem Bauplan!“ |
+| `lucas-wie-viele-dreieck.mp3` | „Wie viele Dreiecke hast du verbaut?“ |
+| `lucas-wie-viele-quadrat.mp3` | „Wie viele Quadrate hast du verbaut?“ |
+| `lucas-wie-viele-viereck.mp3` | „Wie viele Vierecke hast du verbaut?“ |
+| `lucas-wie-viele-wuerfel.mp3` | „Wie viele Würfel sind das zusammen?“ |
+| `lucas-welcher-bauplan-passt.mp3` | „Welcher Bauplan passt zum Haus?“ |
+| `lucas-was-siehst-du-von-vorne.mp3` | „Was siehst du von vorne?“ |
+| `lucas-welches-netz-wird-ein-wuerfel.mp3` | „Welches Netz wird ein Würfel?“ |
 
 **Obst sammeln – Lucas'ın cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lucas söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 
