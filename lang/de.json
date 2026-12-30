@@ -274,6 +274,130 @@
       "andere_stufe": "Andere Stufe",
       "ja_richtig": "Ja, richtig!",
       "juhu": "Juhu!"
+    },
+    "turmuhr": {
+      "titel": "Lucas’ Turmuhr",
+      "beschreibung": "Stell die Uhr für Lucas’ Tag!",
+      "vorschule": "Vorschule",
+      "klasse1": "1. Klasse",
+      "klasse2": "2. Klasse",
+      "klasse3": "3. Klasse",
+      "tag": "Mein Tag",
+      "tag_umfang": "morgens – abends",
+      "voll": "Volle Stunden",
+      "halb": "Halb und Viertel",
+      "minuten": "Minuten",
+      "dauer": "Wie lange?",
+      "uhr": "Uhr",
+      "wort_halb": "halb",
+      "wort_nach": "Viertel nach",
+      "wort_vor": "Viertel vor",
+      "zeit_halb": "halb {stunde}",
+      "zeit_nach": "Viertel nach {stunde}",
+      "zeit_vor": "Viertel vor {stunde}",
+      "wie_spaet": "Wie spät ist es?",
+      "was_zuerst": "Was macht Lucas zuerst?",
+      "was_dann": "Und was kommt dann?",
+      "mein_tag": "So ist mein Tag!",
+      "ja_richtig": "Ja, richtig!",
+      "es_ist": "Es ist {zeit}.",
+      "dauer_satz": "Von {a} bis {b} Uhr sind es {n} Minuten.",
+      "nochmal": "Versuch es noch mal!",
+      "hilfe_tag": "Schau auf die Sonne und den Mond!",
+      "hilfe_kurz": "Der kurze rote Zeiger zeigt die Stunde!",
+      "hilfe_lang": "Der lange blaue Zeiger zeigt die Minuten!",
+      "hilfe_beide": "Rot und kurz: die Stunde. Blau und lang: die Minuten.",
+      "hilfe_vertauscht": "Tausche die Zeiger! Rot und kurz ist die Stunde.",
+      "hilfe_halb": "Halb {stunde}: Der kurze Zeiger ist erst halb auf dem Weg zur {Stunde}!",
+      "hilfe_halb_lesen": "Der kurze Zeiger ist halb auf dem Weg. Zu welcher Zahl?",
+      "hilfe_lesen": "Schau zuerst auf den kurzen roten Zeiger!",
+      "hilfe_quer": "Geh erst bis zur vollen Stunde, dann weiter!",
+      "hilfe_fuenf": "Zähl in Fünferschritten!",
+      "ups": "Ups!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal_spielen": "Nochmal",
+      "andere_stufe": "Andere Stufe",
+      "szenen": {
+        "aufstehen": {
+          "kurz": "Lucas steht auf",
+          "um": "Um {zeit} steht Lucas auf."
+        },
+        "fruehstueck": {
+          "kurz": "Lucas frühstückt",
+          "um": "Um {zeit} frühstückt Lucas.",
+          "ende": "Lucas frühstückt {n} Minuten. Wann ist er fertig?",
+          "minuten": "Lucas frühstückt von {a} bis {b} Uhr. Wie viele Minuten sind das?",
+          "anfang": "Lucas hat {n} Minuten gefrühstückt. Wann hat er angefangen?"
+        },
+        "schule": {
+          "kurz": "Lucas geht in die Schule",
+          "um": "Um {zeit} beginnt die Schule."
+        },
+        "pause": {
+          "kurz": "Lucas hat Pause",
+          "um": "Um {zeit} ist Pause.",
+          "ende": "Die Pause dauert {n} Minuten. Wann ist sie zu Ende?",
+          "minuten": "Die Pause geht von {a} bis {b} Uhr. Wie viele Minuten sind das?",
+          "anfang": "Die Pause hat {n} Minuten gedauert. Wann hat sie angefangen?"
+        },
+        "malen": {
+          "kurz": "Lucas malt",
+          "um": "Um {zeit} malt Lucas ein Bild.",
+          "ende": "Lucas malt {n} Minuten. Wann ist er fertig?",
+          "minuten": "Lucas malt von {a} bis {b} Uhr. Wie viele Minuten sind das?",
+          "anfang": "Lucas hat {n} Minuten gemalt. Wann hat er angefangen?"
+        },
+        "mittag": {
+          "kurz": "Lucas isst zu Mittag",
+          "um": "Um {zeit} isst Lucas zu Mittag.",
+          "ende": "Lucas isst {n} Minuten zu Mittag. Wann ist er fertig?",
+          "minuten": "Lucas isst von {a} bis {b} Uhr zu Mittag. Wie viele Minuten sind das?",
+          "anfang": "Lucas hat {n} Minuten zu Mittag gegessen. Wann hat er angefangen?"
+        },
+        "hausaufgaben": {
+          "kurz": "Lucas macht Hausaufgaben",
+          "um": "Um {zeit} macht Lucas Hausaufgaben.",
+          "ende": "Lucas macht {n} Minuten Hausaufgaben. Wann ist er fertig?",
+          "minuten": "Lucas macht von {a} bis {b} Uhr Hausaufgaben. Wie viele Minuten sind das?",
+          "anfang": "Lucas hat {n} Minuten Hausaufgaben gemacht. Wann hat er angefangen?"
+        },
+        "eis": {
+          "kurz": "Lucas isst ein Eis",
+          "um": "Um {zeit} holt sich Lucas ein Eis."
+        },
+        "fussball": {
+          "kurz": "Lucas spielt Fußball",
+          "um": "Um {zeit} spielt Lucas Fußball.",
+          "ende": "Lucas spielt {n} Minuten Fußball. Wann ist er fertig?",
+          "minuten": "Lucas spielt von {a} bis {b} Uhr Fußball. Wie viele Minuten sind das?",
+          "anfang": "Lucas hat {n} Minuten Fußball gespielt. Wann hat er angefangen?"
+        },
+        "baden": {
+          "kurz": "Lucas badet",
+          "um": "Um {zeit} badet Lucas.",
+          "ende": "Lucas badet {n} Minuten. Wann ist er fertig?",
+          "minuten": "Lucas badet von {a} bis {b} Uhr. Wie viele Minuten sind das?",
+          "anfang": "Lucas hat {n} Minuten gebadet. Wann hat er angefangen?"
+        },
+        "abendessen": {
+          "kurz": "Lucas isst zu Abend",
+          "um": "Um {zeit} isst Lucas zu Abend.",
+          "ende": "Lucas isst {n} Minuten zu Abend. Wann ist er fertig?",
+          "minuten": "Lucas isst von {a} bis {b} Uhr zu Abend. Wie viele Minuten sind das?",
+          "anfang": "Lucas hat {n} Minuten zu Abend gegessen. Wann hat er angefangen?"
+        },
+        "vorlesen": {
+          "kurz": "Lucas liest",
+          "um": "Um {zeit} liest Lucas eine Geschichte.",
+          "ende": "Lucas liest {n} Minuten. Wann ist er fertig?",
+          "minuten": "Lucas liest von {a} bis {b} Uhr. Wie viele Minuten sind das?",
+          "anfang": "Lucas hat {n} Minuten gelesen. Wann hat er angefangen?"
+        },
+        "schlafen": {
+          "kurz": "Lucas schläft",
+          "um": "Um {zeit} schläft Lucas."
+        }
+      }
     }
   },
   "obst": {
