@@ -17,7 +17,7 @@ h1 { margin: 4px 0 0; line-height: 72px; font-size: clamp(2.2rem, 7vw, 3.6rem); 
 .pokal svg, .nummer svg { width: 74%; height: 74%; }
 
 main { width: 100%; max-width: 1040px; }
-.teil { display: flex; flex-direction: column; align-items: center; gap: 28px; scroll-margin-top: 90px; }
+.teil { display: flex; flex-direction: column; align-items: center; gap: 28px; }
 .stationen { position: relative; width: 100%; display: grid; gap: 64px 44px; grid-template-columns: repeat(var(--spalten, 3), minmax(0, 1fr)); padding: 44px 20px 24px; }
 
 .station { position: relative; z-index: 1; background: #fff; border: 4px solid var(--dunkel); border-radius: 26px; box-shadow: 0 7px 0 var(--dunkel); padding: 10px 10px 14px; min-width: 0;
@@ -53,14 +53,6 @@ main { width: 100%; max-width: 1040px; }
 .bald img { height: 170px; }
 .bald .titel { font-weight: 400; }
 
-/* Ansicht „karten“: alle Klassen untereinander */
-.ansicht-karten::before { background: var(--himmel); }
-.ansicht-karten main { display: flex; flex-direction: column; gap: 28px; }
-.ansicht-karten .teil { background: var(--farbe); border: 4px solid var(--dunkel); border-radius: 34px; padding: 14px 10px 26px; gap: 6px; align-items: stretch; }
-.ansicht-karten .teil h2 { margin: 0 14px; font-size: 2.2rem; display: flex; align-items: center; gap: 12px; }
-.ansicht-karten .teil h2 img { height: 76px; }
-.ansicht-karten .stationen { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 44px 28px; padding-top: 34px; }
-.ansicht-karten .station .bild { background: linear-gradient(var(--himmel) 0 70%, var(--boden) 70% 100%); }
 .weiter-klasse { align-self: center; }
 
 @media (max-width: 640px) {
@@ -69,8 +61,7 @@ main { width: 100%; max-width: 1040px; }
   .klasse { min-height: 104px; border-radius: 20px; padding: 6px 2px; }
   .klasse img { height: 48px; }
   .klasse .titel { font-size: .98rem; letter-spacing: 0; }
-  .stationen, .ansicht-karten .stationen { gap: 54px 26px; padding-left: 14px; padding-right: 14px; }
-  .ansicht-karten .stationen { grid-template-columns: 1fr 1fr; }
+  .stationen { gap: 54px 26px; padding-left: 14px; padding-right: 14px; }
   .station .bild { height: 84px; } .station .obst { width: 42px; height: 42px; } .station .zeichen { font-size: 2rem; }
   .station > .titel { font-size: 1.15rem; } .station .umfang { font-size: .95rem; padding: 1px 9px; }
   .lucas-da { height: 80px; right: -20px; top: -42px; }

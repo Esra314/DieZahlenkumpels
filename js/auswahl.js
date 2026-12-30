@@ -1,10 +1,9 @@
 /* Die Zahlenkumpels – Spiele-Seite: zeigt den Lernweg (js/lernweg.js).
-   Zwei Ansichten zur Auswahl: "weg" (eine Klasse, Stationen am Weg) und "karten" (alle Klassen untereinander). */
+   Oben die vier Klassen, darunter die Stationen der gewählten Klasse am Weg. */
 (function () {
   "use strict";
   const K = window.Kumpels, S = window.Spiel, L = window.Lernweg;
   const T = "spiele.auswahl.";
-  const ANSICHT = new URLSearchParams(location.search).get("ansicht") === "karten" ? "karten" : "weg";
   const HAKEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5L20 7" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   let klasse = L.leseKlasse();
 
@@ -35,13 +34,13 @@
     return a;
   }
 
-  function stationenBox(k, mitDran) {
+  function stationenBox(k) {
     const liste = L.stationen(k), box = neu("div", "stationen"), n = L.naechste(liste);
     if (!liste.length) {
       const leer = neu("div", "bald"); leer.append(figur("ziggy"), neu("strong", "titel", K.t(T + "bald")));
       box.classList.add("leer"); box.appendChild(leer); return box;
     }
-    liste.forEach(function (st, i) { box.appendChild(karte(st, i + 1, mitDran && i === n, k)); });
+    liste.forEach(function (st, i) { box.appendChild(karte(st, i + 1, i === n, k)); });
     return box;
   }
   function geschafft(k) { const l = L.stationen(k); return l.length > 0 && L.naechste(l) < 0; }
@@ -61,13 +60,12 @@
   }
   function waehle(k) {
     klasse = k; L.merkeKlasse(k); zeichne();
-    if (ANSICHT === "karten") document.getElementById("teil-" + k).scrollIntoView({ behavior: "smooth", block: "start" });
-    else scrollTo({ top: 0, behavior: "smooth" });
+    scrollTo({ top: 0, behavior: "smooth" });
   }
 
   /* ---------- Weg: Stationen laufen in Schlangenlinie, die Straße verbindet sie ---------- */
   function legeWeg() {
-    const box = document.querySelector(".ansicht-weg .stationen:not(.leer)");
+    const box = document.querySelector(".stationen:not(.leer)");
     if (!box) return;
     const alt = box.querySelector("svg.strasse"); if (alt) alt.remove();
     const karten = Array.from(box.querySelectorAll(".station"));
@@ -93,20 +91,15 @@
   function zeichne() {
     reiter();
     const inhalt = document.getElementById("inhalt"); inhalt.innerHTML = "";
-    (ANSICHT === "weg" ? [klasse] : L.KLASSEN).forEach(function (k) {
-      const teil = neu("section", "teil " + k); teil.id = "teil-" + k;
-      if (ANSICHT === "karten") {
-        const h = neu("h2", "titel"); h.append(figur("zahl-" + L.KLASSEN.indexOf(k)), K.t(T + "klassen." + k)); teil.appendChild(h);
-      }
-      teil.appendChild(stationenBox(k, k === klasse));
-      inhalt.appendChild(teil);
-    });
+    const teil = neu("section", "teil " + klasse);
+    teil.appendChild(stationenBox(klasse));
+    inhalt.appendChild(teil);
     // Alles geschafft: weiter zur nächsten Klasse, in der es Spiele gibt
     const folge = L.KLASSEN[L.KLASSEN.indexOf(klasse) + 1];
     if (geschafft(klasse) && folge && L.stationen(folge).length) {
       const b = neu("button", "knopf gruen weiter-klasse", K.t(T + "weiter") + ": " + K.t(T + "klassen." + folge));
       b.addEventListener("click", function () { waehle(folge); });
-      document.getElementById("teil-" + klasse).appendChild(b);
+      teil.appendChild(b);
     }
     legeWeg();
   }
@@ -115,7 +108,6 @@
     if (d && d.getBoundingClientRect().bottom > innerHeight) d.scrollIntoView({ block: "center" });
   }
 
-  document.body.classList.add("ansicht-" + ANSICHT);
   K.ladeTexte("de").then(function () {
     K.baueLeiste({ zurueck: "../index.html" });
     zeichne(); zumDran();
