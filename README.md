@@ -193,3 +193,19 @@ Bu oyunda tarayıcı sesi hiç kullanılmaz, sadece Lucas'ın kendi kayıtları 
 | `lucas-zahl-0.mp3` | „Null!“ (`lucas-richtig-0.mp3` içinden kesildi) |
 | `zug-tuten.mp3`, `zug-fahrt.mp3` | kodla üretilen tren düdüğü ve tren sesi |
 | `video/zug-geschafft.mp4` | oyun sonu: intro videosundan kısa sessiz sahne |
+
+## Wo landet Lucas?
+
+Sayı doğrusunda tahmin oyunu (`spiele/landen.html`, `js/landen.js`, `css/landen.css`). Lucas paraşütle süzülür, çocuk onu aranan sayının yerine kaydırıp „Landen!“ düğmesine basar. Sonra çizgiler doğru yeri gösterir.
+
+| Seviye | Aralık | Doğru sayılan uzaklık |
+|---|---|---|
+| Leicht (Vorschule) | 0–10, çizgiden çizgiye | tam yeri |
+| Mittel (1. sınıf) | 0–20 | en fazla 1 |
+| Schwer (2. sınıf) | 0–100 | en fazla 5 |
+| Lineal (2. sınıf) | 0–15 cm, bant bazen 0'dan başlamaz | tam yeri |
+| Profi (3. sınıf) | 0–1000: önce kabaca (50), sonra büyüteçle o yüzlükte (5) | |
+
+Yanlışta indiği yerin gerçek sayısı görünür, her denemede yeni çizgi ve sayılar gelir, üç yanlıştan sonra doğru yer parlar. İlk denemede çok yakınsa altın paraşüt.
+Tarayıcı sesi kullanılmaz. 10'dan büyük sayılar `lucas-zahl-11.mp3` gibi kayıtlar gelince (`STIMMEN` listesine eklenince) kendiliğinden söylenir.
+`schirm-auf`, `segeln`, `landung`, `strich`, `lupe`, `volltreffer` sesleri kodla üretildi.
