@@ -150,7 +150,30 @@
       "beschreibung": "Zählen mit Obst"
     },
     "auswahl": {
-      "titel": "Spiele"
+      "titel": "Spiele",
+      "dran": "Los geht’s!",
+      "weiter": "Weiter",
+      "bald": "Hier kommen bald neue Spiele!",
+      "klassen": {
+        "vorschule": "Vorschule",
+        "klasse1": "1. Klasse",
+        "klasse2": "2. Klasse",
+        "klasse3": "3. Klasse"
+      },
+      "thema": {
+        "zaehlen": "Zählen",
+        "reihe": "Zahlenreihe",
+        "plusminus": "Plus und Minus",
+        "zehn": "Zehnerfreunde",
+        "gerade": "Gerade, ungerade",
+        "zahlen20": "Zahlen bis 20",
+        "plus20": "Plus bis 20",
+        "zahlen100": "Große Zahlen",
+        "hundert": "Zusammen 100",
+        "schritte": "In Schritten zählen",
+        "strahl": "Zahlenstrahl",
+        "laenge": "Längen messen"
+      }
     },
     "plusminus": {
       "titel": "Plus und Minus",
