@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `zehnerfreunde.html` (Zehnerfreunde-Party) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `zehnerfreunde.html` (Zehnerfreunde-Party), `waage.html` (Brunos Waage) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -56,6 +56,13 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-finde-zwei-zehnerfreunde.mp3` | „Finde zwei Zehnerfreunde!“ |
 | `lucas-drei-freunde-machen-zehn.mp3` | „Drei Freunde machen zusammen zehn!“ |
 | `lucas-finde-den-hunderterfreund.mp3` | „Finde den Hunderterfreund!“ |
+
+**Brunos Waage (`spiele/waage.html`)** – Bruno teraziyi yükler, „Ach, passt schon!“ der ama terazi eğridir. Çocuk sayı karakterlerini ya da ağırlıkları koyarak dengeler (dokunarak ya da sürükleyerek). Eşittir işareti burada denge demektir: yanlış seçimde tabelada gerçek işaret durur (7 > 3 + 2). Seviyeler: Vorschule (hangi taraf ağır, sonra eşitle) · 1. Klasse (7 = 3 + ?, 2 + 6 = 5 + ?) · 2. Klasse (4 · 3 = 6 + ?, 2 · 6 = 3 · ?, 100'e kadar) · 3. Klasse (gram ve kilogram). Aynı soruda en çok bir yıldız eksilir. Terazi sesleri `waage-klonk.mp3`, `waage-knarz.mp3`, `waage-ping.mp3` üretildi. Eksik kayıtlar (gelince adını `STIMMEN` listesine ekle):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-mach-die-waage-gerade.mp3` | „Mach die Waage gerade!“ |
+| `lucas-welche-seite-ist-schwerer.mp3` | „Welche Seite ist schwerer?“ |
 
 **Obst sammeln – Lucas'ın cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lucas söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 

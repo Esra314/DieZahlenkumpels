@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Brunos Waage – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/waage.css">
+</head>
+<body data-musik="musik-titelsong.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.waage.titel">Brunos Waage</h1>
+    <div class="zierwaage" aria-hidden="true">
+      <div class="stange"></div><div class="fuss"></div>
+      <div class="seite l"><img src="../bilder/figuren/bruno.png" alt=""></div>
+      <div class="seite r"><img src="../bilder/figuren/lucas-film.png" alt=""></div>
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="punkte">●</span><span data-text="spiele.waage.leicht">Vorschule</span><small data-text="spiele.waage.leicht_info">mehr oder weniger?</small></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="punkte">●●</span><span data-text="spiele.waage.mittel">1. Klasse</span><small>7 = 3 + ?</small></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="punkte">●●●</span><span data-text="spiele.waage.schwer">2. Klasse</span><small>4 · 3 = 6 + ?</small></button>
+      <button class="knopf stufe" data-stufe="profi"><span class="punkte">●●●●</span><span data-text="spiele.waage.profi">3. Klasse</span><small data-text="spiele.waage.profi_info">Gramm und Kilogramm</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas-film.png" alt="Lucas">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text" aria-live="polite"></span>
+        <span class="nochmal-hoeren" aria-label="Nochmal hören"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </div>
+    </div>
+
+    <!-- Ein Stern je geschaffter Aufgabe -->
+    <div id="fortschritt" class="fortschritt" aria-hidden="true"></div>
+
+    <div id="bruno" class="bruno"><img src="../bilder/figuren/bruno.png" alt="Bruno"><div id="bruno-text" class="blase"></div></div>
+
+    <!-- Die Waage: links lädt Bruno auf, rechts legt das Kind dazu -->
+    <div id="waage" class="waage">
+      <div id="hub" class="hub"></div>
+      <div class="klotz l"></div><div class="klotz r"></div>
+      <div class="saeule"></div>
+      <div class="balken"></div>
+      <div class="anzeige" aria-hidden="true"><i></i></div>
+      <div class="schale links"><div id="last-links" class="last"></div><div class="teller"></div></div>
+      <div class="schale rechts"><div id="last-rechts" class="last"></div><div class="teller"></div></div>
+      <!-- Sockel: die Rechnung und zwei Streifen zum Vergleichen -->
+      <div class="tafel">
+        <div id="rechnung" class="rechnung" aria-live="polite"></div>
+        <div id="streifen" class="streifen" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- Zahlen, Gewichte oder Obst zum Auflegen -->
+    <div id="ablage" class="ablage"></div>
+
+    <div id="zeiger" class="zeiger" aria-hidden="true"><svg viewBox="0 0 60 70"><path d="M22 66 C14 54 6 46 5 38 C5 32 12 32 16 38 L18 41 V10 C18 3 28 3 28 10 V30 C28 25 37 25 37 31 C38 27 46 28 46 33 C48 30 55 31 55 37 C55 50 52 58 47 66 Z" fill="#fff" stroke="#222" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.waage.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <div class="zierwaage" aria-hidden="true">
+      <div class="stange"></div><div class="fuss"></div>
+      <div class="seite l"><img src="../bilder/figuren/bruno.png" alt=""></div>
+      <div class="seite r"><img src="../bilder/figuren/lucas-film.png" alt=""></div>
+    </div>
+    <h2 class="titel" data-text="spiele.waage.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.waage.nochmal">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.waage.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/waage.js"></script>
+</body>
+</html>
