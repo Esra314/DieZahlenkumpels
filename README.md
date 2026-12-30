@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `zehnerfreunde.html` (Zehnerfreunde-Party) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -47,6 +47,15 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 |---|---|
 | `lucas-primzahl.mp3` | „Primzahl!“ |
 | `lucas-zahl-11.mp3` … `lucas-zahl-50.mp3` | „Elf!“ … „Fünfzig!“ |
+
+**Zehnerfreunde-Party (`spiele/zehnerfreunde.html`)** – Sahnede bekleyen sayıya, 10'a tamamlayan arkadaşı getirilir (dokunarak ya da sürükleyerek). 10'luk tablo (Zehnerfeld) kaç tane eksik olduğunu gösterir. Seviyeler: 7 + ? = 10, ? + ? = 10, üç sayı = 10, iki sayı = 100. `patsch.mp3` (çak sesi) üretildi. `bilder/figuren/zahl-1-klatsch.png` … `zahl-9-klatsch.png`: aynı resimler, sol el çak için yukarıda (kendi eli aynalandı). Lucas sadece kendi kayıtlarıyla konuşur. Eksik kayıtlar (gelince adını `STIMMEN` listesine ekle):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-wer-ist-der-zehnerfreund.mp3` | „Wer ist der Zehnerfreund?“ |
+| `lucas-finde-zwei-zehnerfreunde.mp3` | „Finde zwei Zehnerfreunde!“ |
+| `lucas-drei-freunde-machen-zehn.mp3` | „Drei Freunde machen zusammen zehn!“ |
+| `lucas-finde-den-hunderterfreund.mp3` | „Finde den Hunderterfreund!“ |
 
 **Gerade oder Ungerade? (`spiele/gerade.html`)** – Sayılar dans pistine gelir, çocuk her birini doğru takıma gönderir (dokunarak ya da sürükleyerek). Alttaki noktalar sayı kadardır; dokununca ikişer eş olurlar, biri yalnız kalırsa sayı tektir. Kolay 0–9, orta 10–20 (son rakamın ayakkabısı belirler), zor 21–99 (ayakkabılar kutuda saklı). Sadece Lucas'ın kendi kayıtları çalar. Eksik kayıtlar (dosyayı koyup adını `STIMMEN` listesine ekleyince kendiliğinden kullanılır):
 
