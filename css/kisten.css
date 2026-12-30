@@ -213,6 +213,13 @@
   .knopf.stufe { width: 44vw; min-width: 0; font-size: 1.5rem; padding: .3em .2em .4em; }
   .knopf.stufe small { font-size: .82rem; }
   .stufen { gap: 12px 8px; }
+  #ende { padding: 88px 12px 12px; gap: 1.2vh; }
+  #ende h2 { font-size: 1.9rem; }
+  .ende-fahrt { --w: min(34vh, 64vw); }
+  .ende-sterne svg { width: 48px; height: 48px; }
+  .ende-knoepfe { gap: 12px; }
+  .ende-knoepfe .knopf { min-height: 64px; font-size: 1.25rem; }
+  .ende-knoepfe #weiter { width: 100%; }
   .auftrag-text { font-size: 1.1rem; }
   .sprechblase { padding: 6px 12px; gap: 8px; margin-top: 0; }
   .spalte { border-width: 3px; border-radius: 16px; }
