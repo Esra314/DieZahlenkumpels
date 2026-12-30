@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `zehnerfreunde.html` (Zehnerfreunde-Party) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `zehnerfreunde.html` (Zehnerfreunde-Party), `ueberzehn.html` (Über die Zehn) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -56,6 +56,12 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-finde-zwei-zehnerfreunde.mp3` | „Finde zwei Zehnerfreunde!“ |
 | `lucas-drei-freunde-machen-zehn.mp3` | „Drei Freunde machen zusammen zehn!“ |
 | `lucas-finde-den-hunderterfreund.mp3` | „Finde den Hunderterfreund!“ |
+
+**Über die Zehn (`spiele/ueberzehn.html`)** – Lucas dereyi taşlardan geçer, kıyı tam onlukta (10, 40, 300). Çocuk ikinci sayının zincirini ikiye böler: ilk parça tam kıyıya kadar, kalan sonra (8 + 5: önce 2, sonra 3). Sonra Lucas'ın nereye varacağını seçer. Seviyeler: 8 + 5, 13 − 5 (1. sınıf), 38 + 5 / 43 − 5 (2. sınıf), 296 + 7 / 303 − 7 (3. sınıf). `platsch.mp3` (su) ve `klick.mp3` (zinciri bölme) üretildi. Lucas sadece kendi kayıtlarıyla konuşur. Eksik kayıt (gelince adını `STIMMEN` listesine ekle):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-teile-die-kette.mp3` | „Teile die Kette! Zuerst genau bis zum Ufer!“ |
 
 **Obst sammeln – Lucas'ın cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lucas söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 
