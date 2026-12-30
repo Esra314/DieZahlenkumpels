@@ -10,89 +10,16 @@
   <link rel="apple-touch-icon" href="../bilder/icon-192.png">
   <link rel="stylesheet" href="../css/basis.css">
   <link rel="stylesheet" href="../css/spiel.css">
-  <style>
-    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 3vh;
-      background: linear-gradient(var(--himmel) 0 60%, var(--boden) 60% 100%) fixed; padding: 96px 16px 32px; }
-    h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 4rem); color: #fff; -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; text-shadow: 0 5px 0 var(--dunkel); }
-    .karten { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; width: 100%; max-width: 1100px; }
-    .karte { width: min(88vw, 420px); background: #fff; border: 5px solid var(--dunkel); border-radius: 32px; box-shadow: 0 8px 0 var(--dunkel);
-      text-decoration: none; color: var(--dunkel); display: flex; flex-direction: column; align-items: center; padding: 18px 18px 22px; transition: transform .1s, box-shadow .1s; }
-    .karte:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--dunkel); }
-    .karte .bild { height: 210px; width: 100%; border-radius: 22px; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding-top: 10px;
-      background: linear-gradient(var(--himmel) 0 70%, var(--boden) 70% 100%); }
-    .karte .bild img { height: 92%; }
-    .karte .bild .gross { font-family: var(--titel); font-size: 4rem; align-self: center; color: #fff; -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; }
-    .karte .bild .obstbild { height: 38%; aspect-ratio: 1; align-self: center; }
-    .karte h2 { margin: 14px 0 2px; font-size: 2.2rem; }
-    .karte p { margin: 0; font-size: 1.1rem; font-weight: 600; opacity: .75; }
-    body { overflow: auto; touch-action: auto; }
-    .karte .alter { margin-top: 10px; background: var(--sonne); border: 3px solid var(--dunkel); border-radius: 999px; padding: 2px 14px; font-weight: 700; }
-  </style>
+  <link rel="stylesheet" href="../css/auswahl.css">
 </head>
 <body>
   <h1 class="titel" data-text="spiele.auswahl.titel">Spiele</h1>
-  <div class="karten">
-    <a class="karte" href="obstkorb.html">
-      <div class="bild"><img src="../bilder/figuren/zahl-3.png" alt=""><img src="../bilder/figuren/lucas-film.png" alt="" style="height:75%"></div>
-      <h2 class="titel" data-text="spiele.obstkorb.titel">Obst sammeln</h2>
-      <p data-text="spiele.obstkorb.beschreibung">Zählen mit Obst</p>
-      <span class="alter">2–6</span>
-      <span class="karte-sterne" data-spiel="obstkorb"></span>
-    </a>
-    <a class="karte" href="plusminus.html">
-      <div class="bild"><img src="../bilder/figuren/zahl-2.png" alt="" style="height:70%"><span class="gross">+</span><img src="../bilder/figuren/zahl-3.png" alt="" style="height:70%"><span class="gross">=</span><span class="gross">?</span></div>
-      <h2 class="titel" data-text="spiele.plusminus.titel">Plus und Minus</h2>
-      <p data-text="spiele.plusminus.beschreibung">Rechnen mit Lucas</p>
-      <span class="alter">5–8</span>
-      <span class="karte-sterne" data-spiel="plusminus"></span>
-    </a>
-    <a class="karte" href="markt.html">
-      <div class="bild"><span class="obstbild" data-obst="apfel"></span><img src="../bilder/figuren/lucas-film.png" alt="" style="height:85%"><span class="gross">+</span><span class="obstbild" data-obst="birne"></span></div>
-      <h2 class="titel" data-text="spiele.markt.titel">Auf dem Markt</h2>
-      <p data-text="spiele.markt.beschreibung">Einkaufen und zusammenzählen</p>
-      <span class="alter">4–8</span>
-      <span class="karte-sterne" data-spiel="markt"></span>
-    </a>
-    <a class="karte" href="laufen.html">
-      <div class="bild"><img src="../bilder/figuren/lucas-film.png" alt="" style="height:85%"><img src="../bilder/figuren/zahl-4.png" alt="" style="height:70%"></div>
-      <h2 class="titel" data-text="spiele.laufen.titel">Lauf, Lucas!</h2>
-      <p data-text="spiele.laufen.beschreibung">Zählen bis 50</p>
-      <span class="alter">3–8</span>
-      <span class="karte-sterne" data-spiel="laufen" data-max="20"></span>
-    </a>
-    <a class="karte" href="zug.html">
-      <div class="bild"><img src="../bilder/figuren/zahl-1.png" alt="" style="height:62%"><img src="../bilder/figuren/zahl-2.png" alt="" style="height:62%"><span class="gross">?</span><img src="../bilder/figuren/zahl-4.png" alt="" style="height:62%"></div>
-      <h2 class="titel" data-text="spiele.zug.titel">Zahlenzug</h2>
-      <p data-text="spiele.zug.beschreibung">Welche Zahl fehlt?</p>
-      <span class="alter">4–8</span>
-      <span class="karte-sterne" data-spiel="zug" data-max="35"></span>
-    </a>
-    <a class="karte" href="zehnerfreunde.html">
-      <div class="bild"><img src="../bilder/figuren/zahl-7.png" alt="" style="height:72%"><img src="../bilder/figuren/zahl-3-klatsch.png" alt="" style="height:72%; margin-left:-4px"><span class="gross">10!</span></div>
-      <h2 class="titel" data-text="spiele.zehnerfreunde.titel">Zehnerfreunde-Party</h2>
-      <p data-text="spiele.zehnerfreunde.beschreibung">Zusammen sind wir 10!</p>
-      <span class="alter">5–9</span>
-      <span class="karte-sterne" data-spiel="zehnerfreunde" data-max="20"></span>
-    </a>
-    <a class="karte" href="gerade.html">
-      <div class="bild" style="background:conic-gradient(#3f86ee 25%,#8fc1ff 0 50%,#ff9324 0 75%,#97dc63 0) 0 0/70px 70px"><img src="../bilder/figuren/zahl-4.png" alt="" style="height:80%"><img src="../bilder/figuren/zahl-3.png" alt="" style="height:80%"></div>
-      <h2 class="titel" data-text="spiele.gerade.titel">Gerade oder Ungerade?</h2>
-      <p data-text="spiele.gerade.beschreibung">Wer tanzt zu zweit?</p>
-      <span class="alter">5–9</span>
-      <span class="karte-sterne" data-spiel="gerade"></span>
-    </a>
-  </div>
+  <!-- Klassen und Stationen kommen aus js/lernweg.js, gezeichnet von js/auswahl.js -->
+  <nav id="klassen" class="klassen"></nav>
+  <main id="inhalt"></main>
   <script src="../js/kumpels.js"></script>
   <script src="../js/spielhelfer.js"></script>
-  <script>
-    Kumpels.ladeTexte("de").then(function () { Kumpels.baueLeiste({ zurueck: "../index.html" }); });
-    document.querySelectorAll("[data-obst]").forEach(function (el) { el.appendChild(Spiel.obstBild(el.dataset.obst)); });
-    // Gesammelte Sterne je Spiel (beste Wertung jeder Stufe zusammen; max. 15, sonst data-max)
-    document.querySelectorAll(".karte-sterne").forEach(function (box) {
-      const stufen = Spiel.leseSterne()[box.dataset.spiel] || {};
-      const summe = Object.values(stufen).reduce(function (a, b) { return a + b; }, 0);
-      box.innerHTML = Spiel.sterneHTML(1).split("</svg>")[0] + "</svg>" + "<span>" + summe + " / " + (box.dataset.max || 15) + "</span>";
-    });
-  </script>
+  <script src="../js/lernweg.js"></script>
+  <script src="../js/auswahl.js"></script>
 </body>
 </html>
