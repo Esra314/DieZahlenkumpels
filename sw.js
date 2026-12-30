@@ -1,6 +1,6 @@
 /* Die Zahlenkumpels – Service Worker für Offline-Betrieb.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden. */
-const VERSION = "zk-v20";
+const VERSION = "zk-v21";
 const DATEIEN = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const DATEIEN = [
   "./spiele/markt.html",
   "./spiele/laufen.html",
   "./spiele/zug.html",
+  "./spiele/zehnerfreunde.html",
   "./css/basis.css",
   "./css/obstkorb.css",
   "./css/plusminus.css",
@@ -18,7 +19,9 @@ const DATEIEN = [
   "./css/laufen.css",
   "./css/spiel.css",
   "./css/zug.css",
+  "./css/zehnerfreunde.css",
   "./js/zug.js",
+  "./js/zehnerfreunde.js",
   "./js/kumpels.js",
   "./js/obstkorb.js",
   "./js/plusminus.js",
@@ -56,6 +59,15 @@ const DATEIEN = [
   "./bilder/figuren/zahl-7-ohne.png",
   "./bilder/figuren/zahl-8-stern.png",
   "./bilder/figuren/zahl-9-stern.png",
+  "./bilder/figuren/zahl-1-klatsch.png",
+  "./bilder/figuren/zahl-2-klatsch.png",
+  "./bilder/figuren/zahl-3-klatsch.png",
+  "./bilder/figuren/zahl-4-klatsch.png",
+  "./bilder/figuren/zahl-5-klatsch.png",
+  "./bilder/figuren/zahl-6-klatsch.png",
+  "./bilder/figuren/zahl-7-klatsch.png",
+  "./bilder/figuren/zahl-8-klatsch.png",
+  "./bilder/figuren/zahl-9-klatsch.png",
   "./bilder/figuren/ziggy.png",
   "./hintergruende/dorf.jpg",
   "./hintergruende/dorfweg.jpg",
