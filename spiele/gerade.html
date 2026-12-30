@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Gerade oder Ungerade? – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/gerade.css">
+</head>
+<body data-musik="lied-alles-im-paar.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.gerade.titel">Gerade oder Ungerade?</h1>
+    <div class="start-figuren start-tanz">
+      <img src="../bilder/figuren/zahl-2.png" alt=""><img src="../bilder/figuren/zahl-4.png" alt="">
+      <img src="../bilder/figuren/lucas-film.png" alt="">
+      <img src="../bilder/figuren/zahl-3.png" alt=""><img src="../bilder/figuren/zahl-7.png" alt="">
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="punkte">●</span><span data-text="spiele.gerade.leicht">Leicht</span><small>0 – 9</small></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="punkte">●●</span><span data-text="spiele.gerade.mittel">Mittel</span><small>10 – 20</small></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="punkte">●●●</span><span data-text="spiele.gerade.schwer">Schwer</span><small>21 – 99</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <div class="lampions" aria-hidden="true"></div>
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas-film.png" alt="Lucas">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text"></span>
+        <span class="nochmal-hoeren" aria-label="Nochmal hören"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </div>
+    </div>
+
+    <!-- Zwei Tanzflächen: antippen oder die Zahl hineinziehen -->
+    <button id="team-gerade" class="team gerade">
+      <span class="schild"><span class="titel" data-text="spiele.gerade.gerade">Gerade</span><i class="schuhe"></i></span>
+      <span class="taenzer"></span>
+    </button>
+    <button id="team-ungerade" class="team ungerade">
+      <span class="schild"><span class="titel" data-text="spiele.gerade.ungerade">Ungerade</span><i class="schuhe"></i></span>
+      <span class="taenzer"></span>
+    </button>
+
+    <!-- Die Zahl, die gerade ankommt -->
+    <div class="mitte">
+      <div class="podest" aria-hidden="true"></div>
+      <div id="zahl" class="zahl" role="img"></div>
+      <div id="karton" class="karton" aria-hidden="true"><span>?</span></div>
+    </div>
+    <!-- So viele Punkte wie die Zahl: antippen, dann tanzen sie zu zweit -->
+    <button id="punkte" class="punktfeld"></button>
+
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.gerade.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <div class="party"><div id="party-gerade" class="gruppe gerade"></div><img class="party-lucas" src="../bilder/figuren/lucas-film.png" alt="Lucas"><div id="party-ungerade" class="gruppe ungerade"></div></div>
+    <h2 class="titel" data-text="spiele.gerade.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.gerade.nochmal_spielen">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.gerade.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/gerade.js"></script>
+</body>
+</html>
