@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `zehnerfreunde.html` (Zehnerfreunde-Party) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `zehnerfreunde.html` (Zehnerfreunde-Party), `passiert.html` (Was ist passiert?) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -64,6 +64,13 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-gerade-oder-ungerade.mp3` | „Gerade oder ungerade?“ |
 | `lucas-gerade.mp3` | „gerade!“ (cümle sonu: „vier“ + „ist“ + „gerade!“) |
 | `lucas-ungerade.mp3` | „ungerade!“ |
+
+**Was ist passiert? (`spiele/passiert.html`)** – Kumpel sinemasında kısa, sessiz bir film oynar; çocuk filme uyan işlem kartını seçer. Bazı turlarda tersi: işlem verilir, uyan film seçilir. Seviyeler: 1. Klasse (+ ve −, 10'a kadar) · 2. Klasse (·, :, „Wie viele mehr?“, 20'ye kadar + ve −) · 3. Klasse (iki adım: 3 · 4 − 2, para, dakika ve saat). Yanlış kartta o işlemin noktalı resmi görünür, sonra film tekrar oynar; aynı soruda en çok bir yıldız eksilir. Filmde sayı karakterleri oynamaz („Drei gidiyor“ sahnesi „− 3“ sanılmasın diye); Lucas, Bobo, Bruno ve Ziggy oynar. `vorhang.mp3`, `ballon-weg.mp3`, `kasse.mp3`, `tick.mp3` üretildi. 10'a kadar + ve − işlemlerini Lucas kendi kayıtlarıyla okur. İsteğe bağlı kayıtlar (gelince adını `STIMMEN` listesine ekle):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-was-ist-passiert.mp3` | „Was ist passiert? Welche Rechnung passt?“ |
+| `lucas-welcher-film-passt.mp3` | „Welcher Film passt?“ |
 
 **Obst sammeln – Lucas'ın cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lucas söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 

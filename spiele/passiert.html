@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Was ist passiert? – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/passiert.css">
+</head>
+<body data-musik="musik-dorf.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.passiert.titel">Was ist passiert?</h1>
+    <div class="start-kino" aria-hidden="true">
+      <div class="stoff l"></div><div class="stoff r"></div>
+      <img src="../bilder/figuren/bobo.png" alt=""><img src="../bilder/figuren/lucas-film.png" alt=""><b>?</b><img src="../bilder/figuren/bruno.png" alt=""><img src="../bilder/figuren/ziggy.png" alt="">
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="punkte">●</span><span data-text="spiele.passiert.leicht">1. Klasse</span><small>+ &nbsp;−</small></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="punkte">●●</span><span data-text="spiele.passiert.mittel">2. Klasse</span><small>+ &nbsp;− &nbsp;· &nbsp;:</small></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="punkte">●●●</span><span data-text="spiele.passiert.schwer">3. Klasse</span><small>3 · 4 − 2</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm zu">
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas-film.png" alt="Lucas">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <!-- Kumpel-Kino: Film ansehen, dann die passende Rechnung antippen -->
+    <div class="kino">
+      <div id="leinwand" class="leinwand gross"></div>
+      <div class="stoff l"></div><div class="stoff r"></div><div class="blende"></div>
+      <button id="wiederholen" class="knopf rund gelb abspielen"></button>
+    </div>
+    <div id="karten" class="karten"></div>
+
+    <!-- Umgekehrt: Rechnung lesen, dann den passenden Film antippen -->
+    <div id="gesucht" class="gesucht" role="img"></div>
+    <div id="filme" class="filme"></div>
+
+    <div id="loesung" class="loesung" aria-hidden="true"></div>
+    <!-- Filmstreifen: ein Stern je geschaffter Aufgabe -->
+    <div id="streifen" class="filmstreifen" aria-hidden="true"></div>
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.passiert.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <div class="start-kino verbeugt">
+      <div class="stoff l"></div><div class="stoff r"></div>
+      <img src="../bilder/figuren/bobo.png" alt=""><img src="../bilder/figuren/lucas-film.png" alt="Lucas"><img src="../bilder/figuren/bruno.png" alt=""><img src="../bilder/figuren/ziggy.png" alt="">
+    </div>
+    <h2 class="titel" data-text="spiele.passiert.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.passiert.nochmal">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.passiert.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/passiert.js"></script>
+</body>
+</html>
