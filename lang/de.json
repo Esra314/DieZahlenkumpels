@@ -175,6 +175,22 @@
       "ja_richtig": "Ja, richtig! {a} {op} {b} ist {c}!",
       "nochmal_zaehlen": "Hmm, wollen wir nochmal zählen?"
     },
+    "bobo": {
+      "titel": "Bobos Fenster",
+      "beschreibung": "Wie viele? Auf einen Blick!",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "profi": "Profi",
+      "klopf": "Klopf an!",
+      "frage": "Wie viele?",
+      "huch": "Huch!",
+      "nochmal": "Versuch es noch mal!",
+      "ups": "Ups!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal_spielen": "Nochmal",
+      "andere_stufe": "Andere Stufe"
+    },
     "markt": {
       "titel": "Auf dem Markt",
       "beschreibung": "Einkaufen und zusammenzählen",
