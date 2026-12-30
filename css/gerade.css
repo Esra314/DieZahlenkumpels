@@ -1,0 +1,130 @@
+/* Spiel: Gerade oder Ungerade? (gemeinsame Teile in spiel.css) */
+#spiel { --breit: 29vw; --oben: 29vh; --figur: 34vh; background-image: url("../hintergruende/dorfweg.jpg"); overflow: hidden; }
+#spiel .erzaehler { left: 96px; right: 250px; top: 3vh; height: 23vh; }
+
+/* Lampions quer über das Fest */
+.lampions { position: absolute; left: -2vw; right: -2vw; top: 0; height: 3vh; display: flex; justify-content: space-between; border-top: 4px solid var(--dunkel); }
+.lampions i { width: 3vh; height: 3.8vh; border: 3px solid var(--dunkel); border-radius: 50%; animation: schaukeln 2.6s ease-in-out infinite; transform-origin: 50% 0; }
+.lampions i:nth-child(even) { animation-delay: -1.3s; }
+
+/* Tanzflächen */
+.team { position: absolute; top: var(--oben); bottom: 2.5vh; width: var(--breit); padding: 0; font: inherit; color: var(--dunkel); cursor: pointer;
+  display: flex; flex-direction: column; border: 5px solid var(--dunkel); border-radius: 30px; box-shadow: 0 7px 0 var(--dunkel); overflow: hidden; transition: transform .15s; }
+.team:active { transform: translateY(4px); }
+.team:focus-visible { outline: 5px solid #fff; outline-offset: 3px; }
+#team-gerade { left: 1.5vw; } #team-ungerade { right: 1.5vw; }
+.gerade { --f1: #3f86ee; --f2: #8fc1ff; --f3: #bfe0ff; }
+.ungerade { --f1: #ff9324; --f2: #97dc63; --f3: #ffd49a; }
+.schild { flex: none; width: 100%; display: flex; flex-direction: column; align-items: center; gap: .6vh; padding: 1vh 4px 1.2vh; background: #fff; border-bottom: 5px solid var(--dunkel); }
+.schild .titel { font-size: clamp(1.3rem, 3vw, 2.6rem); line-height: 1; }
+/* Schuhe direkt aus den Figuren: Vier (blau, blau) und Eins (orange, grün) */
+.schuhe { display: block; height: 9.5vh; aspect-ratio: 2.5; background: url("../bilder/figuren/zahl-4.png") 48% 100% / 147% auto no-repeat; }
+.ungerade .schuhe { background-image: url("../bilder/figuren/zahl-1.png"); }
+.taenzer, .gruppe { --k: 6.5vh;
+  background: conic-gradient(var(--f1) 25%, var(--f2) 0 50%, var(--f1) 0 75%, var(--f3) 0) 0 0 / calc(var(--k) * 2) calc(var(--k) * 2); }
+.taenzer { flex: 1; min-height: 0; width: 100%; display: grid; grid-template: 1fr 1fr / 1fr 1fr; padding: 1vh .6vw; gap: 1vh .4vw; }
+.tanzt-mit { min-width: 0; min-height: 0; display: flex; align-items: flex-end; justify-content: center; animation: tanzen .9s ease-in-out infinite; transform-origin: 50% 100%; }
+.tanzt-mit:nth-child(even) { animation-delay: -.45s; }
+.tanzt-mit img { max-width: 100%; max-height: 100%; min-width: 0; object-fit: contain; object-position: 50% 100%; }
+.zweistellig img { max-width: 60%; }
+.zweistellig img + img { margin-left: -14%; }
+.team.nah { transform: scale(1.04); box-shadow: 0 0 0 8px var(--sonne), 0 7px 0 var(--dunkel); }
+.team.ruft { animation: teamRuft .5s ease-out var(--warte, 0s); }
+.team.licht { box-shadow: 0 0 0 8px var(--sonne), 0 0 50px 18px #fff6a8; }
+.team.licht .taenzer, .gruppe { animation: disco .5s steps(1) infinite; }
+
+/* Mitte: die ankommende Zahl */
+.mitte { position: absolute; left: calc(var(--breit) + 2.5vw); right: calc(var(--breit) + 2.5vw); top: var(--oben); height: calc(var(--figur) + 7vh); display: flex; justify-content: center; align-items: flex-start; z-index: 15; pointer-events: none; }
+.podest { position: absolute; bottom: 0; left: 50%; width: min(100%, 58vh); height: 13vh; transform: translateX(-50%); border: 5px solid var(--dunkel); border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 0 34%, var(--sonne) 35% 66%, #f58ab0 67%); box-shadow: 0 1.6vh 0 -2px #c2517c, 0 1.6vh 0 3px var(--dunkel); }
+.zahl { position: relative; z-index: 2; height: var(--figur); max-width: 100%; min-width: 64px; display: flex; align-items: flex-end; justify-content: center; pointer-events: auto; cursor: grab; touch-action: none; transition: transform .25s ease-out; }
+.zahl img, .laeufer img { height: 100%; width: auto; max-width: 100%; min-width: 0; object-fit: contain; object-position: 50% 100%; pointer-events: none; }
+.zahl.zweistellig img, .laeufer.zweistellig img { max-width: 58%; }
+.zahl.kommt { animation: hereinHuepfen .6s ease-out; }
+.zahl.zieht { transition: none; cursor: grabbing; filter: drop-shadow(0 12px 6px rgba(0,0,0,.3)); }
+.zahl.nein { animation: wackelnNein .3s 2; }
+.zahl.weg { visibility: hidden; }
+.zahl.zeigt img:last-child { animation: huepfen .5s ease-out 3; }
+.laeufer { position: fixed; z-index: 45; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; transition: left .7s ease-in-out, top .7s ease-in-out, width .7s, height .7s; }
+.laeufer img { animation: rennt .16s ease-in-out infinite alternate; }
+
+/* Schuhkarton versteckt die Schuhe (Stufe Schwer) */
+.karton { position: absolute; z-index: 3; display: none; left: 50%; top: calc(var(--figur) * .69); height: calc(var(--figur) * .35); width: min(100%, calc(var(--figur) * var(--b, 1.5))); transform: translateX(-50%);
+  align-items: center; justify-content: center; border: 5px solid var(--dunkel); border-radius: 12px; background: linear-gradient(#d2457c 0 28%, var(--dunkel) 28% 32%, #f58ab0 32%); pointer-events: none; transition: transform .5s ease-in, opacity .3s .25s; }
+.karton span { font-family: var(--titel); font-size: calc(var(--figur) * .2); line-height: 1; padding-top: 7%; color: #fff; -webkit-text-stroke: 5px var(--dunkel); paint-order: stroke fill; }
+.karton.zu { display: flex; }
+.karton.auf { transform: translateX(-50%) translateY(90%) scale(.6); opacity: 0; }
+
+/* Punkte: erst durcheinander, dann zu zweit */
+/* --p (Punktgröße) setzt js/gerade.js so, dass alles ins Feld passt */
+.punktfeld { --p: 24px; position: absolute; z-index: 12; left: calc(var(--breit) + 3vw); right: calc(var(--breit) + 3vw); bottom: 2.5vh; top: calc(var(--oben) + var(--figur) + 10.5vh); min-height: 64px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: calc(var(--p) * .3) calc(var(--p) * .5); padding: 6px; font: inherit; cursor: pointer;
+  background: rgba(255,255,255,.88); border: 4px solid var(--dunkel); border-radius: 24px; box-shadow: 0 5px 0 var(--dunkel); }
+.block { display: flex; gap: calc(var(--p) * .14); }
+.paar { display: flex; flex-direction: column; justify-content: flex-start; gap: calc(var(--p) * .1); height: calc(var(--p) * 2.5); padding: calc(var(--p) * .12); border: calc(var(--p) * .08) solid transparent; border-radius: var(--p); transition: background .25s, border-color .25s; }
+.punkt { width: var(--p); height: var(--p); border: max(1.5px, calc(var(--p) * .08)) solid var(--dunkel); border-radius: 50%; transform: translate(var(--x), var(--y)); transition: transform .3s cubic-bezier(.3,1.5,.6,1); }
+.zusammen .punkt { transform: none; }
+.paar.zusammen:not(.allein) { background: #fff3a6; border-color: var(--dunkel); }
+.paar.allein.zusammen .punkt { box-shadow: 0 0 0 calc(var(--p) * .16) #fff, 0 0 0 calc(var(--p) * .3) #f07b00; }
+.paar.tanzt { animation: huepfen .45s ease-out; }
+.paar.allein.tanzt { animation: wackelnNein .3s 4; }
+
+/* Ziggy schaut auf der falschen Tanzfläche vorbei */
+#spiel .ziggy { height: 26vh; bottom: 5vh; left: calc(1.5vw + var(--breit) / 2); right: auto; transform: translate(-50%, 60%) scale(.3); }
+#spiel .ziggy.rechts { left: calc(100vw - 1.5vw - var(--breit) / 2); }
+#spiel .ziggy.da { transform: translate(-50%, 0); }
+
+/* Startbild und Tanzparty am Ende */
+#start.bildschirm h1 { font-size: clamp(1.8rem, 5vw, 3.2rem); }
+.start-tanz { height: 25vh; gap: 1vw; }
+.start-tanz img, .start-tanz img:nth-child(2) { height: 88%; min-width: 0; object-fit: contain; animation: tanzen .9s ease-in-out infinite; animation-delay: 0s; transform-origin: 50% 100%; }
+.start-tanz img:nth-child(even) { animation-delay: -.45s; }
+.party { position: relative; width: min(96vw, 1200px); height: 38vh; display: flex; border: 5px solid var(--dunkel); border-radius: 30px; box-shadow: 0 8px 0 var(--dunkel); overflow: hidden; }
+.gruppe { flex: 1; min-width: 0; display: grid; grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); padding: 1.5vh 1vw; gap: 1vh; }
+#party-gerade { padding-right: 8vw; } #party-ungerade { padding-left: 8vw; }
+.party-lucas { position: absolute; z-index: 2; left: 50%; bottom: 1vh; height: 72%; margin-left: -8vw; width: 16vw; object-fit: contain; object-position: 50% 100%; animation: tanzen .9s ease-in-out infinite; transform-origin: 50% 100%; }
+
+@keyframes schaukeln { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes tanzen { 0%,100% { transform: rotate(-6deg); } 25% { transform: translateY(-5%); } 50% { transform: rotate(6deg); } 75% { transform: translateY(-5%); } }
+@keyframes disco { 0% { background-position: 0 0; } 50% { background-position: var(--k) 0; } }
+@keyframes teamRuft { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes hereinHuepfen { 0% { transform: translateY(-60vh); } 60% { transform: translateY(0) scaleY(1); } 75% { transform: scaleY(.88); } 100% { transform: none; } }
+@keyframes rennt { from { transform: rotate(-5deg); } to { transform: translateY(-6%) rotate(5deg); } }
+.zahl { transform-origin: 50% 100%; }
+
+@media (orientation: portrait) {
+  #spiel { --breit: 46.5vw; --oben: 30vh; --figur: 21vh; }
+  #spiel .erzaehler { left: 2vw; right: 2vw; top: 12vh; height: 16vh; }
+  .mitte { left: 4vw; right: 4vw; }
+  .team { top: 70vh; }
+  .schuhe { height: 5.5vh; }
+  .taenzer, .gruppe { --k: 4vh; }
+  .punktfeld { left: 3vw; right: 3vw; top: calc(var(--oben) + var(--figur) + 9.5vh); bottom: 31.5vh; }
+  #spiel .auftrag-text { font-size: clamp(1.15rem, 4.6vw, 1.9rem); }
+  .start-tanz { width: 100%; height: 21vh; justify-content: center; }
+  .start-tanz img, .start-tanz img:nth-child(2) { flex: 0 1 19vw; width: 19vw; height: 100%; object-position: 50% 100%; }
+  #spiel .ziggy { height: 15vh; bottom: 3vh; }
+  .party { height: 30vh; }
+  #start .stufen { gap: 10px; width: 100%; max-width: 620px; flex-wrap: nowrap; }
+  #start .knopf.stufe { flex: 1 1 0; min-width: 0; padding: .5em .2em; font-size: clamp(1.2rem, 5.4vw, 1.9rem); border-radius: 22px; }
+  #start .stufe-sterne svg { width: clamp(13px, 3.8vw, 22px); height: clamp(13px, 3.8vw, 22px); }
+}
+/* Handy quer */
+@media (orientation: landscape) and (max-height: 520px) {
+  #spiel { --oben: 31vh; --figur: 32vh; }
+  #spiel .sprechblase { padding: 4px 14px; } #spiel .auftrag-text { font-size: 1.2rem; }
+  #spiel .nochmal-hoeren { width: 44px; height: 44px; }
+  .schild { flex-direction: row; justify-content: center; }
+  .ziggy .blase { font-size: 1.1rem; padding: 2px 10px; }
+  #start { padding: 8px 16px; gap: 10px; } #start .start-logo { display: none; }
+  #start .knopf.stufe { font-size: 1.2rem; min-width: 128px; padding: .25em .6em; }
+  #start .stufe-sterne svg { width: 16px; height: 16px; }
+  #ende { padding: 86px 16px 8px; gap: 5px; } #ende .party { height: 32vh; } #ende h2 { font-size: 1.5rem; } #ende .ende-sterne svg { width: 34px; height: 34px; } #ende .knopf { --knopf: 64px; }
+}
+/* Kleine Handys hochkant */
+@media (orientation: portrait) {
+  .party { flex: none; }
+  .ende-sterne svg { width: min(64px, 14vw); height: min(64px, 14vw); }
+  #ende h2 { font-size: clamp(1.7rem, 7vw, 4.5rem); }
+}
+@media (orientation: portrait) and (max-height: 700px) { #spiel { --oben: 31vh; --figur: 16vh; } .team { top: 71vh; } }
