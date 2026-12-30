@@ -545,7 +545,7 @@
     });
     stelleHimmel(FOLGE_ZEIT[q.folge[0]]);
     markierePlatz(q); blase(T("was_zuerst")); K.spiele("huepf.mp3");
-    await a.pause(500);
+    await a.pause(500 + 120 * q.karten.length);   // erst wenn alle Karten liegen
     state.gesperrt = false;
     frage(a);
   }
