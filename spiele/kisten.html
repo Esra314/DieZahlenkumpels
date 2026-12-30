@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Zehner-Kisten – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/kisten.css">
+</head>
+<body data-musik="musik-titelsong.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.kisten.titel">Zehner-Kisten</h1>
+    <div class="start-figuren">
+      <img src="../bilder/figuren/ziggy.png" alt="">
+      <span class="start-kiste" data-kiste="apfel"></span>
+      <img src="../bilder/figuren/lucas-film.png" alt="">
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="punkte">●</span><span data-text="spiele.kisten.leicht">Leicht</span><small>1. Klasse · bis 20</small></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="punkte">●●</span><span data-text="spiele.kisten.mittel">Mittel</span><small>2. Klasse · bis 100</small></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="punkte">●●●</span><span data-text="spiele.kisten.schwer">Schwer</span><small>3. Klasse · bis 1000</small></button>
+      <button class="knopf stufe" data-stufe="profi"><span class="punkte">●●●●</span><span data-text="spiele.kisten.profi">Profi</span><small>3. Klasse · 27 + 15</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas-film.png" alt="Lucas">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text" aria-live="polite"></span>
+        <span class="nochmal-hoeren" aria-label="Nochmal hören"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </div>
+    </div>
+
+    <div id="runden" class="runden" aria-hidden="true"></div>
+
+    <!-- Stellentafel: Lastwagen (Hunderter), Kisten (Zehner), einzelne Früchte (Einer) -->
+    <div id="tafel" class="tafel">
+      <div class="spalten">
+        <div class="spalte h"><span class="schild" data-text="spiele.kisten.stelle_h">Hunderter</span><div id="haufen-h" class="haufen"></div></div>
+        <div class="spalte z"><span class="schild" data-text="spiele.kisten.stelle_z">Zehner</span><div id="haufen-z" class="haufen"></div></div>
+        <div class="spalte e"><span class="schild" data-text="spiele.kisten.stelle_e">Einer</span><div id="haufen-e" class="haufen"></div></div>
+      </div>
+      <div class="werkbank">
+        <div id="rahmen" class="rahmen"></div>
+        <div id="lkw" class="lkw"><div id="lkw-bild" class="lkw-bild" data-lkw="leer"></div><div id="lkw-faecher" class="faecher"></div><div id="lkw-stand" class="stand"></div></div>
+        <div id="kiste" class="kiste"><div id="kiste-faecher" class="faecher"></div><div id="kiste-stand" class="stand"></div></div>
+        <div id="tasten" class="tasten"></div>
+        <button id="fertig" class="knopf rund gruen fertig" aria-label="Fertig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Nach einer falschen Zahl: was sie bedeuten würde und was wirklich da ist -->
+    <div id="vergleich" class="vergleich"><div class="vergleich-karte">
+      <div id="vergleich-inhalt" class="vergleich-inhalt"></div>
+      <button class="knopf gelb" data-text="spiele.kisten.nochmal_versuchen">Versuch es noch mal!</button>
+    </div></div>
+
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.kisten.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <div id="ende-fahrt" class="ende-fahrt" aria-hidden="true"><div class="ende-wagen">
+      <img class="gast eins" src="../bilder/figuren/zahl-1.png" alt=""><img class="gast null" src="../bilder/figuren/zahl-0.png" alt=""><img class="fahrer" src="../bilder/figuren/lucas-film.png" alt="">
+      <div data-lkw="voll"></div></div></div>
+    <h2 class="titel" data-text="spiele.kisten.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.kisten.nochmal">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.kisten.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/kisten.js"></script>
+</body>
+</html>
