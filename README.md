@@ -9,7 +9,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını saklar.
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `zehnerfreunde.html` (Zehnerfreunde-Party) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `gaerten.html` (Einmaleins-Gärten), `zehnerfreunde.html` (Zehnerfreunde-Party) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -193,3 +193,27 @@ Bu oyunda tarayıcı sesi hiç kullanılmaz, sadece Lucas'ın kendi kayıtları 
 | `lucas-zahl-0.mp3` | „Null!“ (`lucas-richtig-0.mp3` içinden kesildi) |
 | `zug-tuten.mp3`, `zug-fahrt.mp3` | kodla üretilen tren düdüğü ve tren sesi |
 | `video/zug-geschafft.mp4` | oyun sonu: intro videosundan kısa sessiz sahne |
+
+## Einmaleins-Gärten (`spiele/gaerten.html`)
+
+Her sayının evinin bahçesi var. Çocuk sıra sıra eker, yağmur yağar, filizler meyve olur, sonra sonucu karakterlerle yazar. Her turda en fazla üç tohum paketi (1, 2, 5, 10 sıra) kullanılır. Böylece zor çarpım kolaylardan kurulur: 6 × 4 = 5 × 4 + 1 × 4. Bir sıra fazla ekilirse Ziggy yer: 9 × 4 = 10 × 4 − 1 × 4.
+
+| Seviye (`data-stufe`) | İçerik |
+|---|---|
+| `doppelt` | 1. Klasse, ikiye katlama: aynı uzunluktaki sırayı bul, 4 + 4 |
+| `mal` | 2. Klasse, çarpım tablosu |
+| `teilen` | 2. Klasse, meyveleri sepetlere eşit paylaştırma |
+| `rest` | 3. Klasse, kalanlı bölme, kalanı Ziggy yer |
+| `gross` | 3. Klasse, 10'lar ve 100'lerle çarpma (her küçük bahçede gerçekten 10 ya da 100 bitki var) |
+
+Tarayıcı sesi kullanılmaz. Kaydı olmayan cümle sadece balonda yazar. Yeni kaydı `sounds/stimmen/` içine koy, adını `js/kumpels.js` içindeki `STIMMEN` listesine ekle:
+
+| Dosya | Cümle | Durum |
+|---|---|---|
+| `lucas-mal.mp3` | „mal“ („Wie viel ist sechs mal vier?“ için) | eksik, en önemlisi |
+| `lucas-pflanze-reihen.mp3` | „Pflanze die Reihen!“ | eksik, isteğe bağlı |
+| `lucas-pflanze-gleiche-reihe.mp3` | „Pflanze die gleiche Reihe noch einmal!“ | eksik, isteğe bağlı |
+| `lucas-verteile-gerecht.mp3` | „Verteile gerecht!“ | eksik, isteğe bağlı |
+| `lucas-wie-viele-in-jedem-korb.mp3` | „Wie viele sind in jedem Korb?“ | eksik, isteğe bağlı |
+
+`samen.mp3`, `regen.mp3`, `wachsen.mp3` ve `ziggy-kichern.mp3` kodla üretildi, süreleri animasyonlara göre ayarlı.
