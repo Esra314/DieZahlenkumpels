@@ -7,8 +7,8 @@
   "use strict";
   const K = window.Kumpels, S = window.Spiel;
 
-  // Reihenfolge der Karten: zuerst Zahlen kennenlernen und zählen, dann rechnen, am Ende die besonderen Themen.
-  const REIHENFOLGE = ["obstkorb", "laufen", "bobo", "zug", "landen", "plusminus", "markt", "zehnerfreunde", "waage",
+  // Reihenfolge der Karten wie die Themen in der Schule (Vorschule bis 3. Klasse): Zahlen kennenlernen und zählen, rechnen, besondere Themen.
+  const REIHENFOLGE = ["obstkorb", "laufen", "bobo", "zug", "landen", "waage", "plusminus", "markt", "zehnerfreunde",
     "kisten", "ueberzehn", "passiert", "bauplan", "turmuhr", "gerade", "gaerten"];
 
   // Alle Stufen: spiel, stufe, umfang, thema. Die Klassen ordnen nur diese Liste, die Seite zeigt sie nicht an.
