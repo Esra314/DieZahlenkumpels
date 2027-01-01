@@ -497,7 +497,7 @@
       if (!$("start").classList.contains("aktiv")) { e.preventDefault(); stoppe(); S.zeige("start"); }
     });
     K.vorladen(["huepf.mp3", "plumps.mp3", "primzahl-funkeln.mp3", "jingle-geschafft.mp3", "klatschen.mp3"]
-      .concat(bereich(1, 10).map(function (n) { return "stimmen/lucas-zahl-" + n + ".mp3"; }), bereich(1, 10).map(function (n) { return "zaehl-ding-" + n + ".mp3"; })));
+      .concat(bereich(1, 20).map(function (n) { return "stimmen/lucas-zahl-" + n + ".mp3"; }), bereich(1, 10).map(function (n) { return "zaehl-ding-" + n + ".mp3"; })));
     S.zeigeStufenSterne("laufen");
     document.querySelectorAll(".stufe").forEach(function (b) { b.addEventListener("click", function () { starte(b.dataset.stufe); }); });
     $("spiel").addEventListener("pointerdown", function (e) { if (!e.target.closest(".sprechblase")) springe(); });

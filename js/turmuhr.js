@@ -448,9 +448,9 @@
       if (q.art === "lesen") $("spiel").dataset.art = "gelesen";
     }
     K.spiele("klatschen.mp3");
-    // Bei vollen Stunden „Super! Genau sieben!“, sonst abwechselnd ein Lob ohne Zahl
+    // Bei vollen Stunden „Super! Genau sieben!“ (zehn bis zwölf: nur die Zahl), sonst abwechselnd ein Lob ohne Zahl
     const n = stunde12(q.soll), lob = state.runde % 2 ? ["juhu"] : ["ja-richtig"];
-    await a.sag(state.stufe === "voll" && n < 10 ? ["richtig-" + n] : state.stufe === "voll" && n === 10 ? ["zahl-10"] : lob, 900);
+    await a.sag(state.stufe === "voll" && n < 10 ? ["richtig-" + n] : state.stufe === "voll" && kannSagen(["zahl-" + n]) ? ["zahl-" + n] : lob, 900);
     $("erzaehler").classList.remove("huepft");
     if (state.stufe !== "dauer") await schlage(a, q.soll);
     // Jetzt lebt die Szene
