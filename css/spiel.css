@@ -113,8 +113,3 @@ body { overflow: hidden; touch-action: none; }
 .ende-sterne svg.stern-leer { animation: none; opacity: .8; }
 .karte-sterne { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-family: var(--titel); font-size: 1.4rem; }
 .karte-sterne svg { width: 30px; height: 30px; }
-
-/* Lernweg: die gewünschte Stufe leuchtet; „Weiter“ am Ende */
-.knopf.stufe.dran { animation: stufeDran 1.4s ease-in-out infinite; }
-@keyframes stufeDran { 0%, 100% { box-shadow: 0 6px 0 var(--dunkel), 0 0 0 5px #ffd21f; } 50% { box-shadow: 0 6px 0 var(--dunkel), 0 0 0 12px #ffd21f, 0 0 34px 18px rgba(255, 210, 31, .8); } }
-#weiter svg { width: 1.4em; height: 1.4em; }
