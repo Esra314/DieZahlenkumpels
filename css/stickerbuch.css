@@ -54,6 +54,8 @@ body { --buch: #4EC3DB; }
 
 @media (orientation: portrait) {
   #buch { padding-top: 92px; }
+  .lose img { max-width: 21vw; }
+  .ablage .lose:only-child img { max-width: 60vw; }
   .buecher { grid-template-columns: repeat(3, minmax(0, 150px)); gap: 18px; }
   .mitte { flex-wrap: wrap; align-content: stretch; justify-content: space-between; gap: 12px; }
   .blatt { order: -1; flex: 0 0 100%; height: calc(100% - 88px); grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 14px 12px; }
