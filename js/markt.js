@@ -255,7 +255,7 @@
     }
     if (jetzt === state.summe) frage();
   }
-  function sageZahl(n) { return n <= 10 ? sprich(Wort(n) + "!", ["zahl-" + n]) : Promise.resolve(); }
+  function sageZahl(n) { return sprich(Wort(n) + "!", ["zahl-" + n]); }
   function zuViel(p) {
     p.kiste.classList.remove("nein"); void p.kiste.offsetWidth; p.kiste.classList.add("nein");
     if (Date.now() < zuVielBis) return;
@@ -315,8 +315,8 @@
     S.konfetti(); S.sterne();
     K.spiele("klatschen.mp3"); K.spiele("jingle-geschafft.mp3");
     const text = $("auftrag-text").textContent;
-    // 1–9: „Juhu! Super! Genau …!“, 10: „Juhu! Zehn!“, ab 11 nur „Juhu! Ja, richtig!“ (Zahl steht da)
-    const jubel = sprich(text, c <= 9 ? ["juhu", "richtig-" + c] : c === 10 ? ["juhu", "zahl-10"] : ["juhu", "ja-richtig"]);
+    // 1–9: „Juhu! Super! Genau …!“, ab 10: „Juhu! Zwölf!“, ohne Aufnahme „Juhu! Ja, richtig!“
+    const jubel = sprich(text, c <= 9 ? ["juhu", "richtig-" + c] : K.hatStimme(stimmen(["zahl-" + c])) ? ["juhu", "zahl-" + c] : ["juhu", "ja-richtig"]);
     await Promise.all([warte(3000), Promise.race([jubel, warte(6000)])]);
     if (lauf !== state.lauf) return;
     $("erzaehler").classList.remove("huepft");
