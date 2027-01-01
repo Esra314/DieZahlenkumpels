@@ -1,0 +1,88 @@
+/* Musik-Seite: Liederkarten und Tanzbühne */
+body { min-height: 100vh; height: auto; display: flex; flex-direction: column; align-items: center; gap: 30px; padding: 20px 14px 48px; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("../hintergruende/dorf.jpg") center bottom / cover no-repeat; }
+body.tanzt { overflow: hidden; }
+body.tanzt .leiste a { visibility: hidden; }
+[hidden] { display: none !important; }
+.titel { margin: 0; color: #fff; -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; text-shadow: 0 5px 0 var(--dunkel); }
+h1.titel { margin-top: 4px; line-height: 72px; font-size: clamp(2.2rem, 7vw, 3.6rem); }
+
+.lieder { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 30px; width: 100%; max-width: 1040px; padding: 0 16px; }
+.lied { position: relative; padding: 0; background: #fff; border: 4px solid var(--dunkel); border-radius: 30px; box-shadow: 0 8px 0 var(--dunkel); overflow: hidden; cursor: pointer;
+  color: var(--dunkel); font-family: var(--titel); font-size: 1.6rem; line-height: 1.15; display: flex; flex-direction: column; transition: transform .1s, box-shadow .1s; }
+.lied:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--dunkel); }
+.lied .bild { position: relative; width: 100%; aspect-ratio: 16 / 10; background: center 70% / cover no-repeat; border-bottom: 4px solid var(--dunkel); display: flex; align-items: flex-end; justify-content: center; gap: 2%; padding: 0 10px 8px; }
+.lied .bild img { height: 62%; min-width: 0; object-fit: contain; object-position: bottom; }
+.lied.abend .bild::before, .tanz.abend .kulisse::after { content: ""; position: absolute; inset: 0; background: rgba(38, 30, 96, .5); }
+.lied.abend .bild img { position: relative; }
+.lied .play { position: absolute; top: 10px; right: 10px; width: 64px; height: 64px; border-radius: 50%; background: var(--gruen); border: 4px solid var(--dunkel); display: flex; align-items: center; justify-content: center; }
+.lied .play svg { width: 62%; height: 62%; margin-left: 6%; }
+.lied .name { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 12px 14px; min-height: 68px; }
+
+/* Bühne */
+.tanz { position: fixed; inset: 0; z-index: 40; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 96px 16px max(14px, env(safe-area-inset-bottom)); background: var(--himmel); }
+.kulisse { position: absolute; inset: 0; background: center bottom / cover no-repeat; }
+.tanz > *:not(.kulisse) { position: relative; z-index: 1; }
+.tanz > h2.titel { z-index: 2; }
+.tanz h2 { font-size: clamp(1.8rem, 6vw, 3.2rem); line-height: 1.1; text-align: center; }
+.tanz > .noten { position: absolute; inset: 0; pointer-events: none; }
+.note { position: absolute; bottom: 42%; font-family: var(--titel); font-size: clamp(2.6rem, 7vmin, 4.4rem); -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; animation: note 2.6s ease-out forwards; }
+@keyframes note { 0% { transform: translate(0, 0) scale(.3); opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(var(--drift), -46vh) scale(1) rotate(var(--dreh)); opacity: 0; } }
+.taenzer { flex: 1; min-height: 0; width: 100%; max-width: 1100px; display: flex; align-items: flex-end; align-content: flex-end; justify-content: center; gap: 1.5vw; padding-bottom: 14px; }
+.figur { border: 0; background: none; padding: 0; cursor: pointer; flex: 0 1 250px; min-width: 0; height: min(100%, 44vh); display: flex; align-items: flex-end; justify-content: center; }
+.figur img { max-width: 100%; max-height: 100%; transform-origin: 50% 100%; will-change: transform; pointer-events: none; }
+.figur.springt { animation: springen .7s ease-out; }
+@keyframes springen { 0%,100% { transform: none; } 45% { transform: translateY(-34%) rotate(10deg); } 70% { transform: translateY(-20%) rotate(-8deg); } }
+
+.pult { width: min(100%, 720px); background: #fff; border: 4px solid var(--dunkel); border-radius: 30px; box-shadow: 0 6px 0 var(--dunkel); padding: 40px 24px 16px; flex: none; }
+.strecke { position: relative; height: 18px; border: 4px solid var(--dunkel); border-radius: 99px; background: var(--boden); margin: 0 18px 14px; }
+.strecke i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 99px; background: var(--gruen); }
+.strecke b { position: absolute; left: 0; bottom: 8px; height: 62px; aspect-ratio: 263 / 420; transform: translateX(-50%); background: url("../bilder/figuren/lucas-laeuft.webp") 0 0 / 600% 300%; }
+.tasten { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
+.knopf.gross { --knopf: 96px; }
+
+.knopf.zu { position: fixed; left: 12px; top: 12px; z-index: 80; }
+
+/* Clip mit Elternfrage */
+.clip { position: fixed; inset: 0; z-index: 70; background: rgba(20, 30, 50, .82); display: flex; align-items: center; justify-content: center; padding: 96px 16px 16px; overflow: auto; }
+.clip-karte { background: #fff; border: 4px solid var(--dunkel); border-radius: 30px; padding: 24px; width: min(100%, 460px); text-align: center; font-size: 1.15rem; margin: auto; }
+.clip-karte p { margin: 14px 0; }
+.clip-karte input { width: 150px; height: 68px; font: 700 2rem var(--text); text-align: center; border: 4px solid var(--dunkel); border-radius: 20px; }
+.clip-karte .falsch { min-height: 1.5em; font-weight: 600; }
+.clip-karte a { display: inline-block; padding: 12px; color: #1d4fc4; }
+.clip-film { width: min(100%, calc((100vh - 112px) * 16 / 9)); aspect-ratio: 16 / 9; background: #000; }
+.clip-film iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+@media (max-width: 640px) {
+  h1.titel { margin-top: 74px; line-height: 1.1; }
+  .tasten { flex-wrap: nowrap; gap: 12px; } .knopf.gross { --knopf: 84px; } .pult { padding-left: 12px; padding-right: 12px; }
+  .tasten .knopf { flex: none; } .tasten .gelb { padding: .3em .7em; font-size: 1.3rem; }
+  .lieder { grid-template-columns: 1fr 1fr; gap: 24px 16px; padding: 0 4px; }
+  .lied { font-size: 1.2rem; border-radius: 24px; }
+  .lied .bild { aspect-ratio: 1; }
+  .lied .bild img { height: 52%; }
+  .lied .name { padding: 10px 8px 12px; }
+}
+/* Hochformat: höchstens drei Figuren je Reihe */
+@media (max-aspect-ratio: 1/1) {
+  .taenzer { flex-wrap: wrap; row-gap: 3vh; }
+  .figur { flex: 0 0 30%; height: min(24vh, 46%); }
+  .taenzer.paare .figur { flex-basis: 42%; }
+}
+/* Handy quer */
+@media (max-height: 480px) {
+  .tanz { padding-top: 14px; }
+  .tanz h2 { line-height: 72px; max-width: calc(100% - 340px); font-size: 1.7rem; white-space: nowrap; }
+  .figur { height: 100%; }
+  .taenzer { padding-bottom: 8px; }
+  .pult { display: flex; align-items: center; gap: 12px; padding: 8px 16px; }
+  .strecke { flex: 1; margin: 30px 18px 0; } .strecke b { height: 48px; }
+  .tasten { flex-wrap: nowrap; gap: 12px; } .tanz .knopf.gross { --knopf: 72px; }
+}
+/* Schmale Handys: auch mit Clip-Knopf passt alles in eine Reihe */
+@media (max-width: 400px) {
+  .tanz { padding-left: 8px; padding-right: 8px; }
+  .pult { padding-left: 6px; padding-right: 6px; }
+  .tasten { gap: 6px; } .tasten .knopf { --knopf: 64px; } .tasten .knopf.gross { --knopf: 74px; }
+  .tasten .gelb { padding: 0 6px; }
+}

@@ -31,7 +31,10 @@
   const SPEICHER = "zk-einstellungen-2";
   let einst = { effekte: true, musik: true, effektLaut: 1, musikLaut: 0.3 };   // Titelsong läuft standardmäßig (startet nach der ersten Berührung)
   try { Object.assign(einst, JSON.parse(localStorage.getItem(SPEICHER) || "{}")); } catch (e) {}
-  function speichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(einst)); } catch (e) {} }
+  function speichern() {
+    try { localStorage.setItem(SPEICHER, JSON.stringify(einst)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("zk-ton"));   // die Musik-Seite passt ihr Lied an
+  }
 
   const cache = {};
   const fehlt = {};
@@ -251,7 +254,9 @@
     document.addEventListener("pointerdown", function (e) {
       if (!panel.hidden && !panel.contains(e.target) && !reglerKnopf.contains(e.target)) panel.hidden = true;
     });
-    rechts.append(reglerKnopf, musikKnopf, tonKnopf);
+    // Auf der Musik-Seite gibt es keine Hintergrundmusik, also auch keinen Knopf dafür
+    if (optionen && optionen.ohneMusikKnopf) rechts.append(reglerKnopf, tonKnopf);
+    else rechts.append(reglerKnopf, musikKnopf, tonKnopf);
     leiste.appendChild(panel);
     leiste.append(links, rechts);
     document.body.appendChild(leiste);
@@ -270,6 +275,7 @@
     BASIS: BASIS, ZAHLFARBEN: ZAHLFARBEN,
     ladeTexte: ladeTexte, t: t,
     spiele: spiele, spieleNacheinander: spieleNacheinander, sprich: sprich, hatStimme: hatStimme, vorlesen: vorlesen, vorladen: vorladen,
-    baueLeiste: baueLeiste, musikSperre: musikSperre
+    baueLeiste: baueLeiste, musikSperre: musikSperre,
+    ton: function () { return Object.assign({}, einst); }
   };
 })();

@@ -739,6 +739,35 @@
     "intro_tippen": "Tippen zum Starten",
     "ueberspringen": "Überspringen",
     "intro_ansehen": "Intro ansehen",
-    "spielen": "Spielen"
+    "spielen": "Spielen",
+    "musik": "Musik"
+  },
+  "musik": {
+    "titel": "Musik",
+    "abspielen": "{lied} abspielen",
+    "spielen": "Musik abspielen",
+    "pause": "Pause",
+    "zurueck_lied": "Voriges Lied",
+    "naechstes_lied": "Nächstes Lied",
+    "schliessen": "Zurück zu den Liedern",
+    "clip": "Clip",
+    "clip_hinweis": "Der Clip liegt bei YouTube. Beim Abspielen werden Daten, zum Beispiel die IP-Adresse, an YouTube (Google) übertragen.",
+    "clip_datenschutz": "Datenschutzerklärung von Google",
+    "clip_abspielen": "Clip abspielen",
+    "lieder": {
+      "titelsong": "Die Zahlenkumpels",
+      "paar": "Alles im Paar",
+      "eins": "Hallo, ich bin die Eins",
+      "dorf": "Fröhliches Dorf",
+      "abenteuer": "Abenteuer",
+      "schurken": "Die Schurken schleichen",
+      "ruhig": "Nachdenken und Zählen"
+    }
+  },
+  "eltern": {
+    "titel": "Für Eltern",
+    "frage": "Bitte rechnen Sie:",
+    "weiter": "Weiter",
+    "falsch": "Das stimmt noch nicht. Hier ist eine neue Aufgabe."
   }
 }
