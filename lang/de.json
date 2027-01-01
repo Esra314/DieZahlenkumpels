@@ -154,6 +154,7 @@
       "andere_spiele": "Andere Spiele",
       "thema": {
         "zaehlen": "Zählen",
+        "blick": "Auf einen Blick",
         "reihe": "Zahlenreihe",
         "plusminus": "Plus und Minus",
         "zehn": "Zehnerfreunde",
@@ -164,7 +165,9 @@
         "zahlen1000": "Zahlen bis 1000",
         "schriftlich": "Plus untereinander",
         "hundert": "Zusammen 100",
-        "schritte": "In Schritten zählen"
+        "schritte": "In Schritten zählen",
+        "ueberzehn": "Über die Zehn",
+        "ueberhundert": "Über die Hundert"
       }
     },
     "plusminus": {
@@ -189,6 +192,22 @@
       "frage_minus": "Hier sind {a} {obst}. Wenn ich {b} esse, wie viele bleiben übrig?",
       "ja_richtig": "Ja, richtig! {a} {op} {b} ist {c}!",
       "nochmal_zaehlen": "Hmm, wollen wir nochmal zählen?"
+    },
+    "bobo": {
+      "titel": "Bobos Fenster",
+      "beschreibung": "Wie viele? Auf einen Blick!",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "profi": "Profi",
+      "klopf": "Klopf an!",
+      "frage": "Wie viele?",
+      "huch": "Huch!",
+      "nochmal": "Versuch es noch mal!",
+      "ups": "Ups!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal_spielen": "Nochmal",
+      "andere_stufe": "Andere Stufe"
     },
     "markt": {
       "titel": "Auf dem Markt",
@@ -291,6 +310,28 @@
       "fertig": "Fertig",
       "ups": "Ups!",
       "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal": "Nochmal",
+      "andere_stufe": "Andere Stufe"
+    },
+    "ueberzehn": {
+      "titel": "Über die Zehn",
+      "beschreibung": "Erst zum Ufer, dann weiter",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "profi": "Profi",
+      "frage": "Wo landet Lucas?",
+      "teile": "Teile die Kette! Zuerst genau bis zum Ufer!",
+      "kette": "Kette teilen",
+      "los": "Los!",
+      "ufer": "{zahl}! Lucas ist am Ufer!",
+      "zu_kurz_1": "Noch 1 Schritt bis zum Ufer!",
+      "zu_kurz": "Noch {n} Schritte bis zum Ufer!",
+      "zu_weit_1": "Das ist 1 Schritt zu weit!",
+      "zu_weit": "Das sind {n} Schritte zu weit!",
+      "nochmal_versuchen": "Versuch es noch mal!",
+      "ups": "Ups!",
+      "geschafft": "Schritt für Schritt!",
       "nochmal": "Nochmal",
       "andere_stufe": "Andere Stufe"
     },
