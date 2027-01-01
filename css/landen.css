@@ -146,7 +146,7 @@
   #spiel .ziggy { height: 24vh; }
   #start { gap: 1.4vh; } #start .start-logo { display: none; } .start-flug { flex: none; height: 28vh; width: 25vh; }
   .stufen { gap: 12px; } .knopf.stufe { width: min(44vw, 260px); font-size: 1.6rem; }
-  #ende .ende-lucas { height: 18vh; }
+  #ende .ende-lucas { height: 13vh; } #ende .strahl { margin-top: calc(min(9vh, 13vw) + 2px); margin-bottom: calc(min(9vh, 13vw) + 52px); } #ende .ende-knoepfe { gap: 12px; } #ende .knopf { font-size: min(1.6rem, 5.4vw); min-height: 64px; }
 }
 /* Handy quer: wenig Höhe */
 @media (max-height: 520px) {
