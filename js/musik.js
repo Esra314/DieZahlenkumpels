@@ -155,7 +155,11 @@
     $("naechstes-lied").addEventListener("click", function () { oeffne(nr + 1); });
     $("spiel-pause").addEventListener("click", function () { if (lied.paused) spiel(); else lied.pause(); });
     $("clip-knopf").addEventListener("click", clipAuf);
-    $("zu").addEventListener("click", function () { if (!$("clip").hidden) clipZu(); else history.back(); });
+    $("zu").addEventListener("click", function () { 
+      if (!$("clip").hidden) return clipZu();
+      schliesse();
+      if (history.state && history.state.tanz) history.back();   // der Eintrag für die Zurück-Taste wird wieder entfernt
+    });
     window.addEventListener("popstate", schliesse);
   });
 })();
