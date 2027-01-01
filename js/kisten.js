@@ -493,7 +493,7 @@
         f.classList.remove("zeigt"); $("haufen-" + f.dataset.stelle).classList.remove("zeigt");
       }
     })();
-    const jubel = sprich($("auftrag-text").textContent, ["juhu", "ja-richtig"]);
+    const jubel = sprich($("auftrag-text").textContent, state.zahl <= 20 ? ["juhu", "zahl-" + state.zahl] : ["juhu", "ja-richtig"]);   // bis 20 sagt Lucas die Zahl
     await Promise.all([warte(4600), Promise.race([jubel, warte(7000)])]);
     if (lauf !== state.lauf) return;
     $("erzaehler").classList.remove("huepft");

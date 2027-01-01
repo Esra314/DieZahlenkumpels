@@ -151,15 +151,7 @@
     },
     "auswahl": {
       "titel": "Spiele",
-      "dran": "Los geht’s!",
-      "weiter": "Weiter",
-      "bald": "Hier kommen bald neue Spiele!",
-      "klassen": {
-        "vorschule": "Vorschule",
-        "klasse1": "1. Klasse",
-        "klasse2": "2. Klasse",
-        "klasse3": "3. Klasse"
-      },
+      "andere_spiele": "Andere Spiele",
       "thema": {
         "zaehlen": "Zählen",
         "reihe": "Zahlenreihe",
@@ -273,8 +265,8 @@
       "stelle_e": "Einer",
       "ups_ziggy": "Ups! Ziggy hat alles verschüttet!",
       "pack": "Pack immer zehn in eine Kiste!",
-      "pack_lkw": "10 Früchte in eine Kiste, 10 Kisten in den Lastwagen!",
-      "pack_plus": "Wie viel ist {a} + {b}? Pack immer zehn zusammen!",
+      "pack_lkw": "Pack immer zehn in eine Kiste! Zehn Kisten kommen in den Lastwagen.",
+      "pack_plus": "Wie viel ist {a} + {b}? Pack immer zehn in eine Kiste!",
       "schreib": "Welche Zahl ist das? Schreib sie mit den Kumpels!",
       "schreib_plus": "Schreib das Ergebnis! Fang bei den Einern an.",
       "noch_zehn": "Da sind noch zehn! Pack sie in eine Kiste.",

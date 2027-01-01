@@ -219,7 +219,7 @@
   .ende-sterne svg { width: 48px; height: 48px; }
   .ende-knoepfe { gap: 12px; }
   .ende-knoepfe .knopf { min-height: 64px; font-size: 1.25rem; }
-  .ende-knoepfe #weiter { width: 100%; }
+  .ende-knoepfe .knopf { padding: .2em .8em; }
   .auftrag-text { font-size: 1.1rem; }
   .sprechblase { padding: 6px 12px; gap: 8px; margin-top: 0; }
   .spalte { border-width: 3px; border-radius: 16px; }
