@@ -11,7 +11,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan y
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `zehnerfreunde.html` (Zehnerfreunde-Party) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -59,6 +59,12 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-finde-zwei-zehnerfreunde.mp3` | „Finde zwei Zehnerfreunde!“ |
 | `lucas-drei-freunde-machen-zehn.mp3` | „Drei Freunde machen zusammen zehn!“ |
 | `lucas-finde-den-hunderterfreund.mp3` | „Finde den Hunderterfreund!“ |
+
+**Bobos Fenster (`spiele/bobo.html`)** – Çocuk pencereye vurur, korkak Bobo bir an kepenkleri açar, sonra saklanır. Meyveler zar deseninde, 5'li ya da 10'lu dizilidir; çocuk tek tek saymadan kaç tane olduğunu bulur. Seviyeler: 1–6, 5–10, 11–20, 20–99. Tekrar vurmak serbesttir, yıldız götürmez. Yanlışta 5'li ve 10'lu gruplar çerçeveyle gösterilir. Her doğru cevapta Bobo bir kalp kazanır ve biraz daha cesur olur. `bobo-mutig.png` = aynı Bobo resmi, sadece ağzı gülüyor. `klopf.mp3`, `laden-auf.mp3`, `laden-zu.mp3`, `bobo-huch.mp3`, `bobo-froh.mp3` üretildi. Lucas sadece kendi kayıtlarıyla konuşur. İsteğe bağlı eksik kayıt (gelince adını `STIMMEN` listesine ekle):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-wie-viele.mp3` | „Wie viele?“ |
 
 **Gerade oder Ungerade? (`spiele/gerade.html`)** – Sayılar dans pistine gelir, çocuk her birini doğru takıma gönderir (dokunarak ya da sürükleyerek). Alttaki noktalar sayı kadardır; dokununca ikişer eş olurlar, biri yalnız kalırsa sayı tektir. Kolay 0–9, orta 10–20 (son rakamın ayakkabısı belirler), zor 21–99 (ayakkabılar kutuda saklı). Sadece Lucas'ın kendi kayıtları çalar. Kayıtların hepsi var; 11–20 için `wort-N` yerine `zahl-N` kullanılır, 21–99 henüz yok:
 

@@ -1,0 +1,122 @@
+/* Spiel: Bobos Fenster (gemeinsame Teile in spiel.css) */
+.knopf.stufe[data-stufe="profi"] { background: #d9d2ff; }
+.start-figuren img:nth-child(2) { height: 62%; animation-name: zittern; animation-duration: .18s; }
+
+#spiel { background-image: url(../hintergruende/dorfweg.jpg); overflow: hidden; --karten: 23vh; }
+#spiel .erzaehler { left: 96px; right: 250px; top: 1vh; height: 20vh; }
+
+/* ---------- Haus ---------- */
+.haus { position: absolute; left: 50%; top: 23vh; bottom: calc(var(--karten) + 3.5vh); width: min(86vw, 125vh); transform: translateX(-50%);
+  padding: 5vh 0 1vh; display: flex; flex-direction: column; align-items: center; gap: max(.8vh, 14px);
+  background: repeating-linear-gradient(#d9c2f5 0 4.4vh, #b999e2 4.4vh calc(4.4vh + 3px)); border: 5px solid var(--dunkel); border-radius: 8px; }
+.dach { position: absolute; left: -3vw; right: -3vw; top: -2vh; height: 5.6vh; border: 5px solid var(--dunkel); border-radius: 14px 14px 20px 20px; z-index: 2; box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+  background: radial-gradient(circle at 50% 0, #e8704f 0 1.9vh, #b8452c 1.9vh 2.2vh, transparent 2.2vh) 0 2.4vh / 4.4vh 3vh repeat-x, linear-gradient(#d65a3b, #d65a3b); }
+
+.fenster { position: relative; flex: 1; min-height: 0; width: 72%; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; perspective: 1600px; display: block; }
+.fenster:focus-visible { outline: 5px solid var(--sonne); outline-offset: 8px; }
+.zimmer { position: absolute; inset: 0; display: flex; overflow: hidden; border: 6px solid var(--dunkel); border-radius: 12px; box-shadow: 0 0 0 7px #fff, 0 0 0 11px var(--dunkel);
+  background: radial-gradient(circle at 60% 40%, #fff9dc, #ffe9a8 75%); }
+
+/* Fensterläden: zu = decken das Fenster ganz ab, offen = klappen nach außen */
+.laden { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 4; border: 6px solid var(--dunkel); transition: transform .32s ease-in-out; backface-visibility: visible;
+  background: radial-gradient(circle at 50% 50%, #ffd6e6 0 4vh, var(--dunkel) 4vh calc(4vh + 5px), transparent calc(4vh + 5px)), repeating-linear-gradient(#8d62c9 0 2.6vh, #7448b3 2.6vh calc(2.6vh + 3px)); }
+.laden.links { left: 0; transform-origin: 0 50%; border-radius: 12px 0 0 12px; }
+.laden.rechts { right: 0; transform-origin: 100% 50%; border-radius: 0 12px 12px 0; }
+.offen .laden.links { transform: rotateY(-152deg); }
+.offen .laden.rechts { transform: rotateY(152deg); }
+.klopft .laden { animation: klopfen .2s ease-in-out 3; }
+.hand { position: absolute; left: 50%; top: 50%; width: clamp(56px, 11vh, 96px); margin: -2vh 0 0 1vh; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.hand svg { width: 100%; display: block; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .3)); }
+.wartet .hand { opacity: 1; animation: anklopfen 1.5s ease-in-out infinite; }
+
+/* ---------- Bobo ---------- */
+.bobo-platz { position: relative; flex: 0 0 28%; }
+.bobo { position: absolute; left: 0; bottom: -4%; width: 108%; transform: translateY(115%); transition: transform .28s cubic-bezier(.3, 1.4, .6, 1); }
+.bobo-da .bobo { transform: translateY(var(--tief, 0%)); animation: zittern .16s linear infinite; }
+.froh .bobo { animation: wippen .5s ease-in-out infinite alternate; }
+.huch { position: absolute; left: 50%; bottom: 50%; transform: translateX(-50%) scale(0); background: #fff; border: 4px solid var(--dunkel); border-radius: 18px; padding: 2px 14px; font-family: var(--titel); font-size: clamp(1.1rem, 3.6vh, 2rem); transition: transform .15s; z-index: 3; }
+.huch-da .huch { transform: translateX(-50%) scale(1); }
+
+/* ---------- Regal mit Obst ---------- */
+.regal { flex: 1; min-width: 0; margin: 1.2vh 1vw 1.2vh 0; display: flex; align-items: center; justify-content: center; }
+.brett { position: relative; display: block; flex: none; --c: 30px; }
+.brett::before { content: ""; position: absolute; inset: calc(var(--c) * -.16); border: 4px solid var(--dunkel); border-radius: calc(var(--c) * .3); background: #c98d55; box-shadow: 0 5px 0 rgba(0, 0, 0, .25); }
+.brett.leicht::before { background: #fff; border-radius: 18%; inset: calc(var(--c) * -.08); }
+.fach { position: absolute; width: var(--c); height: var(--c); left: calc(var(--x) * var(--c)); top: calc(var(--y) * var(--c)); }
+.brett:not(.leicht) .fach::before { content: ""; position: absolute; inset: 5%; border-radius: 26%; background: #f8e3c4; }
+.fach .obst-bild { position: absolute; inset: 9%; width: auto; height: auto; }
+.brett.leicht .fach { transform: scale(1.02); }
+.fach.glueht .obst-bild { animation: glueht .5s ease-out; }
+.huelle { position: absolute; left: calc(var(--x, 0) * var(--c) - 3px); top: calc(var(--y, 0) * var(--c) - 1px); width: calc(var(--w, 0) * var(--c) + 6px); height: calc(var(--c) + 2px); border: 4px solid #1c4fd8; border-radius: calc(var(--c) * .3); opacity: 0; pointer-events: none; z-index: 2; }
+.huelle.da { opacity: 1; animation: popEinfach .3s ease-out; }
+.leicht .huelle { display: none; }
+.huelle b { display: none; position: absolute; left: 50%; bottom: calc(100% - 8px); transform: translateX(-50%); min-width: 1.7em; padding: 0 .35em; border: 3px solid var(--dunkel); border-radius: 999px; background: var(--sonne); font-family: var(--titel); font-weight: 400; font-size: clamp(15px, calc(var(--c) * .42), 30px); line-height: 1.35; text-align: center; }
+.huelle.zahl b { display: block; }
+.huelle ~ .huelle b { bottom: auto; top: calc(100% - 8px); }
+.profi .huelle { border-width: 3px; }
+.profi .huelle b { left: calc(100% + 3px); top: 50%; bottom: auto; transform: translateY(-50%); font-size: clamp(9px, calc(var(--c) * .62), 22px); border-width: 2px; line-height: 1.15; }
+
+.mut { flex: none; display: flex; gap: 8px; height: 4.4vh; }
+.mut i { height: 100%; aspect-ratio: 24 / 22; }
+.mut svg { height: 100%; display: block; fill: #fff; }
+.mut i.an svg { fill: #ff4f7b; animation: popEinfach .5s ease-out; }
+
+/* ---------- Antwortkarten ---------- */
+.karten { position: absolute; left: 2vw; right: 2vw; bottom: 1.6vh; height: var(--karten); display: flex; justify-content: center; gap: 1.4vw; z-index: 20; }
+.karte { flex: 1 1 0; max-width: 25vh; min-width: 64px; padding: 1vh 4px; border: 5px solid var(--dunkel); border-radius: 26px; background: #fffdf4; box-shadow: 0 6px 0 var(--dunkel); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .1s, opacity .25s, filter .25s, background .2s; }
+.karten[data-anzahl="4"] .karte { max-width: 36vh; }
+.karten:not(.an) .karte:not(.richtig):not(.nein) { filter: grayscale(.35) brightness(.93); cursor: default; }
+.karten.an .karte:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--dunkel); }
+.karte.falsch, .karten:not(.an) .karte.falsch:not(.nein) { opacity: .4; filter: grayscale(1); pointer-events: none; }
+.karte.nein { animation: wackelnNein .3s 3; }
+.karte.richtig { background: #d9f5c8; box-shadow: 0 0 0 7px var(--sonne), 0 6px 0 7px var(--dunkel); animation: huepfen .5s ease-out 3; }
+.karte .figur { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; min-width: 0; }
+.karte .figur img { flex: 0 1 auto; min-width: 0; max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+.karte .figur.zweistellig img { max-width: 52%; }
+.karte .figur.zweistellig img + img { margin-left: -3%; }
+
+/* ---------- Ende ---------- */
+.tanz { display: flex; align-items: flex-end; justify-content: center; gap: 1.5vw; height: 30vh; max-width: 96vw; }
+.tanz .figur { height: 78%; display: flex; min-width: 0; animation: wippen .5s ease-in-out infinite alternate; }
+.tanz .figur img { height: 100%; min-width: 0; object-fit: contain; }
+.tanz-bobo { height: 88%; min-width: 0; object-fit: contain; animation: wippen .5s ease-in-out -.25s infinite alternate; }
+
+@keyframes zittern { 0%, 100% { margin-left: -1px; } 50% { margin-left: 2px; } }
+@keyframes wippen { from { rotate: -3deg; translate: 0 0; } to { rotate: 3deg; translate: 0 -5%; } }
+@keyframes klopfen { 50% { translate: 0 3px; filter: brightness(1.15); } }
+@keyframes anklopfen { 0%, 40%, 100% { transform: scale(1); } 15%, 55% { transform: scale(.82) translateY(-6px); } }
+@keyframes glueht { 40% { transform: scale(1.22); filter: brightness(1.25); } }
+
+@media (orientation: portrait) {
+  #spiel { --karten: 25vh; }
+  #spiel .erzaehler { left: 3vw; right: 3vw; top: 96px; height: 14vh; }
+  .haus { top: calc(96px + 17vh); width: 88vw; padding-top: 5vh; }
+  .dach { left: -2vw; right: -2vw; }
+  .fenster { width: 92%; }
+  .zimmer { flex-direction: column-reverse; }
+  .bobo-platz { flex: 0 0 32%; align-self: center; aspect-ratio: 633 / 420; }
+  .profi-an .bobo-platz { flex-basis: 23%; }
+  .bobo { width: 100%; }
+  .huch { left: 96%; bottom: 45%; }
+  .regal { margin: 1vh 2vw; }
+  .karten { flex-wrap: wrap; gap: 1vh 2.5vw; }
+  .karte, .karten[data-anzahl="4"] .karte { flex: 0 0 calc(50% - 2vw); max-width: none; height: calc(50% - .5vh); padding: .6vh 4px; }
+  .karten[data-anzahl="6"] .karte { flex-basis: calc(33.3% - 2vw); }
+  .tanz { height: 22vh; }
+}
+/* Startbildschirm: vier Stufen passen auch auf kleine Bildschirme */
+@media (max-width: 760px) and (orientation: portrait) {
+  .start-figuren { height: 17vh; }
+  .stufen { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .knopf.stufe { min-width: 0; width: 42vw; padding: .4em .3em .5em; font-size: 1.6rem; }
+  .tanz { height: 16vh; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #start, #ende { padding: 8px 90px; gap: 1.5vh; }
+  .start-logo { display: none; }
+  .start-figuren { height: 30vh; }
+  .stufen { flex-wrap: nowrap; gap: 12px; }
+  .knopf.stufe { min-width: 0; width: 150px; font-size: 1.5rem; }
+  .ende-sterne svg { width: 44px; height: 44px; }
+  #spiel .erzaehler { height: 21vh; }
+}

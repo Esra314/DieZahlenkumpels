@@ -154,6 +154,7 @@
       "andere_spiele": "Andere Spiele",
       "thema": {
         "zaehlen": "Zählen",
+        "blick": "Auf einen Blick",
         "reihe": "Zahlenreihe",
         "plusminus": "Plus und Minus",
         "zehn": "Zehnerfreunde",
@@ -187,6 +188,22 @@
       "frage_minus": "Hier sind {a} {obst}. Wenn ich {b} esse, wie viele bleiben übrig?",
       "ja_richtig": "Ja, richtig! {a} {op} {b} ist {c}!",
       "nochmal_zaehlen": "Hmm, wollen wir nochmal zählen?"
+    },
+    "bobo": {
+      "titel": "Bobos Fenster",
+      "beschreibung": "Wie viele? Auf einen Blick!",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "profi": "Profi",
+      "klopf": "Klopf an!",
+      "frage": "Wie viele?",
+      "huch": "Huch!",
+      "nochmal": "Versuch es noch mal!",
+      "ups": "Ups!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal_spielen": "Nochmal",
+      "andere_stufe": "Andere Stufe"
     },
     "markt": {
       "titel": "Auf dem Markt",
