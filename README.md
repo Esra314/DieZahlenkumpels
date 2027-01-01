@@ -2,9 +2,9 @@
 
 Almanca çocuk dizisi „Die Zahlenkumpels“ için web sitesi ve matematik oyunları.
 Saf HTML, CSS ve JavaScript. Derleme adımı yok, GitHub Pages'te doğrudan çalışır.
-Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını, kazanılan yıldızları ve son seçilen sınıfı bu cihazda saklar.
+Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan yıldızları bu cihazda saklar.
 
-**Oyunların sırası (`js/lernweg.js`)** – Oyunlar sayfası Vorschule, 1., 2. ve 3. Klasse diye ayrılır, kolaydan zora. Her durak bir oyunun bir seviyesidir. Bütün duraklar açıktır, yıldızı olmayan ilk durak parlar. Yeni oyun eklemek için `WEG` listesine ve `BILDER` listesine yaz; metni `lang/de.json` içinde olunca kendiliğinden görünür.
+**Oyunların sırası (`js/lernweg.js`)** – Oyunlar sayfasında her oyun tek karttır, kolaydan zora sıralıdır (`REIHENFOLGE`). Hepsi açıktır, çocuk kendisi seçer; zorluk seviyesi oyunun içinde seçilir. Yeni oyun eklemek için adını `REIHENFOLGE` listesine, seviyelerini `WEG` listesine, resmini `BILDER` listesine yaz; metni `lang/de.json` içinde olunca kendiliğinden görünür.
 
 ## Klasörler
 
@@ -47,10 +47,11 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 
 | Dosya | Cümle |
 |---|---|
-| `lucas-primzahl.mp3` | „Primzahl!“ |
-| `lucas-zahl-11.mp3` … `lucas-zahl-50.mp3` | „Elf!“ … „Fünfzig!“ |
+| `lucas-primzahl.mp3` | „Primzahl!“ (var) |
+| `lucas-zahl-11.mp3` … `lucas-zahl-20.mp3` | „Elf!“ … „Zwanzig!“ (var) |
+| `lucas-zahl-21.mp3` … `lucas-zahl-50.mp3` | „Einundzwanzig!“ … „Fünfzig!“ (eksik) |
 
-**Zehnerfreunde-Party (`spiele/zehnerfreunde.html`)** – Sahnede bekleyen sayıya, 10'a tamamlayan arkadaşı getirilir (dokunarak ya da sürükleyerek). 10'luk tablo (Zehnerfeld) kaç tane eksik olduğunu gösterir. Seviyeler: 7 + ? = 10, ? + ? = 10, üç sayı = 10, iki sayı = 100. `patsch.mp3` (çak sesi) üretildi. `bilder/figuren/zahl-1-klatsch.png` … `zahl-9-klatsch.png`: aynı resimler, sol el çak için yukarıda (kendi eli aynalandı). Lucas sadece kendi kayıtlarıyla konuşur. Eksik kayıtlar (gelince adını `STIMMEN` listesine ekle):
+**Zehnerfreunde-Party (`spiele/zehnerfreunde.html`)** – Sahnede bekleyen sayıya, 10'a tamamlayan arkadaşı getirilir (dokunarak ya da sürükleyerek). 10'luk tablo (Zehnerfeld) kaç tane eksik olduğunu gösterir. Seviyeler: 7 + ? = 10, ? + ? = 10, üç sayı = 10, iki sayı = 100. `patsch.mp3` (çak sesi) üretildi. `bilder/figuren/zahl-1-klatsch.png` … `zahl-9-klatsch.png`: aynı resimler, sol el çak için yukarıda (kendi eli aynalandı). Lucas sadece kendi kayıtlarıyla konuşur. Kayıtların hepsi var:
 
 | Dosya | Cümle |
 |---|---|
@@ -59,13 +60,9 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-drei-freunde-machen-zehn.mp3` | „Drei Freunde machen zusammen zehn!“ |
 | `lucas-finde-den-hunderterfreund.mp3` | „Finde den Hunderterfreund!“ |
 
-**Über die Zehn (`spiele/ueberzehn.html`)** – Lucas dereyi taşlardan geçer, kıyı tam onlukta (10, 40, 300). Çocuk ikinci sayının zincirini ikiye böler: ilk parça tam kıyıya kadar, kalan sonra (8 + 5: önce 2, sonra 3). Sonra Lucas'ın nereye varacağını seçer. Seviyeler: 8 + 5, 13 − 5 (1. sınıf), 38 + 5 / 43 − 5 (2. sınıf), 296 + 7 / 303 − 7 (3. sınıf). `platsch.mp3` (su) ve `klick.mp3` (zinciri bölme) üretildi. Lucas sadece kendi kayıtlarıyla konuşur. Eksik kayıt (gelince adını `STIMMEN` listesine ekle):
+**Über die Zehn (`spiele/ueberzehn.html`)** – Lucas dereyi taşlardan geçer, kıyı tam onlukta (10, 40, 300). Çocuk ikinci sayının zincirini ikiye böler: ilk parça tam kıyıya kadar, kalan sonra (8 + 5: önce 2, sonra 3). Sonra Lucas'ın nereye varacağını seçer. Seviyeler: 8 + 5, 13 − 5 (1. sınıf), 38 + 5 / 43 − 5 (2. sınıf), 296 + 7 / 303 − 7 (3. sınıf). `platsch.mp3` (su) ve `klick.mp3` (zinciri bölme) üretildi. Lucas sadece kendi kayıtlarıyla konuşur. Kayıtların hepsi var; 20'den büyük sonuçlar kayıt gelince kendiliğinden söylenir.
 
-| Dosya | Cümle |
-|---|---|
-| `lucas-teile-die-kette.mp3` | „Teile die Kette! Zuerst genau bis zum Ufer!“ |
-
-**Gerade oder Ungerade? (`spiele/gerade.html`)** – Sayılar dans pistine gelir, çocuk her birini doğru takıma gönderir (dokunarak ya da sürükleyerek). Alttaki noktalar sayı kadardır; dokununca ikişer eş olurlar, biri yalnız kalırsa sayı tektir. Kolay 0–9, orta 10–20 (son rakamın ayakkabısı belirler), zor 21–99 (ayakkabılar kutuda saklı). Sadece Lucas'ın kendi kayıtları çalar. Eksik kayıtlar (dosyayı koyup adını `STIMMEN` listesine ekleyince kendiliğinden kullanılır):
+**Gerade oder Ungerade? (`spiele/gerade.html`)** – Sayılar dans pistine gelir, çocuk her birini doğru takıma gönderir (dokunarak ya da sürükleyerek). Alttaki noktalar sayı kadardır; dokununca ikişer eş olurlar, biri yalnız kalırsa sayı tektir. Kolay 0–9, orta 10–20 (son rakamın ayakkabısı belirler), zor 21–99 (ayakkabılar kutuda saklı). Sadece Lucas'ın kendi kayıtları çalar. Kayıtların hepsi var; 11–20 için `wort-N` yerine `zahl-N` kullanılır, 21–99 henüz yok:
 
 | Dosya | Cümle |
 |---|---|
@@ -176,22 +173,22 @@ Dosyaları değiştirdikten sonra `sw.js` içindeki `VERSION` değerini bir art�
 
 ## Lucas'ın sesleri ve videoları (Aralık 2026)
 
-Lucas'ın sesi eak'in Veo videolarından kesildi: `sounds/stimmen/lucas-*.mp3`. Konuşurken oynayan sessiz kısa filmler: `video/lucas/lucas-*.mp4` (parmakları yanlış sayı gösteren cümlelerde film yok, sadece ses). Hazır olan sesler `js/kumpels.js` içindeki `STIMMEN` listesinde, filmler `LUCAS_FILME` listesinde. Bir cümlenin parçalarından biri eksikse cümlenin tamamını tarayıcı sesi okur. Eksik olanlar: Video 15–20 (Plus und Minus soru parçaları).
+Lucas'ın sesi eak'in Veo videolarından kesildi: `sounds/stimmen/lucas-*.mp3`. Konuşurken oynayan sessiz kısa filmler: `video/lucas/lucas-*.mp4` (parmakları yanlış sayı gösteren cümlelerde film yok, sadece ses). Hazır olan sesler `js/kumpels.js` içindeki `STIMMEN` listesinde, filmler `LUCAS_FILME` listesinde. Bir cümlenin parçalarından biri eksikse cümlenin tamamını tarayıcı sesi okur. Eksik olanlar: Video 18, 20 ve 30 (Plus und Minus soru parçaları, saat ve „mal“).
 
 **Auf dem Markt – Lucas'ın cümleleri.** Bu oyunda tarayıcı sesi hiç kullanılmaz: kaydı olmayan cümle yalnızca konuşma balonunda yazar. Liste hazır parçalardan birleşir: „drei“ + „Äpfel“ … „eine Birne“. Yeni kayıt gelince dosyayı `sounds/stimmen/` içine koy ve adını `js/kumpels.js` içindeki `STIMMEN` listesine ekle.
 
 | Dosya | Cümle | Durum |
 |---|---|---|
 | `lucas-obst-birne-einer.mp3` | „eine Birne“ (`lucas-obst-1.mp3` içinden kesildi) | var |
-| `lucas-wie-viele-zusammen.mp3` | „Wie viele Früchte sind das zusammen?“ | eksik |
-| `lucas-genug.mp3` | „Genug!“ | eksik |
+| `lucas-wie-viele-zusammen.mp3` | „Wie viele Früchte sind das zusammen?“ | var |
+| `lucas-genug.mp3` | „Genug!“ | var |
 
 ## Zahlenzug
 
 Her vagonda bir sayı var, biri eksik. Çocuk eksik sayıya dokunur ya da onu boş vagona sürükler.
 Kolay: 1–5, dört vagon. Orta: 0–10, beş vagon. Zor: geriye doğru ve ikişer ikişer (0–10).
 Sayma adımları: 2'şer (20'ye kadar), 3'er, 4'er, 5'er (30'a kadar), dört vagon.
-10'dan büyük sayıların Lucas kaydı henüz yok: bu trenlerde sayı yazıyla gösterilir ve sadece „ding“ çalar.
+20'den büyük sayıların Lucas kaydı henüz yok: bu trenlerde sayı yazıyla gösterilir ve sadece „ding“ çalar.
 
 Bu oyunda tarayıcı sesi hiç kullanılmaz, sadece Lucas'ın kendi kayıtları konuşur. Soruyu treni sayarak sorar ve boş vagonda durur.
 

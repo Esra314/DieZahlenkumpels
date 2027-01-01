@@ -52,6 +52,11 @@
     const d = [].concat(namen).map(function (n) { return "stimmen/lucas-" + n + ".mp3"; });
     return K.hatStimme(d) ? K.sprich(".", d) : Promise.resolve();
   }
+  // Lob mit dem Ergebnis („Ja, richtig! Dreizehn!“), solange Lucas die Zahl schon aufgenommen hat
+  function lob(n) {
+    const wort = st.runde % 2 ? "juhu" : "ja-richtig";
+    return K.hatStimme("stimmen/lucas-zahl-" + n + ".mp3") ? [wort, "zahl-" + n] : wort;
+  }
   function oder(p, ms) { return Promise.race([p, warte(ms)]); }
   function zeichen(op) { return op > 0 ? "+" : "−"; }
   function farbe(n) { return K.ZAHLFARBEN[Number(String(n)[0])]; }
@@ -266,7 +271,7 @@
     blase(txt("ufer", { zahl: x.ziel }));
     await warte(900);
     if (lauf !== st.lauf) return;
-    await Promise.all([warte(1500), x.ziel === 10 ? oder(sprich("zahl-10"), 3000) : null]);
+    await Promise.all([warte(1500), oder(sprich("zahl-" + x.ziel), 3000)]);
     if (lauf !== st.lauf) return;
     $("schild").classList.remove("jubelt");
     st.zeile = schrittZeile(x.ziel, x.rest, null);
@@ -312,7 +317,7 @@
     $("lucas-koerper").animate([{ transform: "none" }, { transform: "translateY(-18%)" }, { transform: "none" }], { duration: 480, iterations: 4, easing: "ease-in-out" });
     await warte(1100);
     if (lauf !== st.lauf) return;
-    await Promise.all([warte(2400), oder(sprich(st.runde % 2 ? "juhu" : "ja-richtig"), 4000)]);
+    await Promise.all([warte(2400), oder(sprich(lob(x.summe)), 4500)]);
     if (lauf !== st.lauf) return;
     st.runde++;
     if (st.runde >= RUNDEN) ende(); else neueRunde();
@@ -365,7 +370,7 @@
       if (e.key === "ArrowRight") teile(st.teil + 1); else if (e.key === "ArrowLeft") teile(st.teil - 1); else if (e.key === "Enter") los();
     });
     $("los").addEventListener("click", los);
-    $("sprechblase").addEventListener("click", function () { if (st.phase === "teilen" || st.phase === "antwort") sprich("wo-landet-lucas"); });
+    $("sprechblase").addEventListener("click", function () { if (st.phase === "teilen") sprich("teile-die-kette"); else if (st.phase === "antwort") sprich("wo-landet-lucas"); });
     $("nochmal").addEventListener("click", function () { starte(st.stufe); });
     $("andere-stufe").addEventListener("click", verlassen);
   });
