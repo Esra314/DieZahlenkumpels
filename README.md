@@ -11,7 +11,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan y
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `turmuhr.html` (Lucas’ Turmuhr) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage), `gaerten.html` (Einmaleins-Gärten), `turmuhr.html` (Lucas’ Turmuhr) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -75,6 +75,13 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-gerade-oder-ungerade.mp3` | „Gerade oder ungerade?“ |
 | `lucas-gerade.mp3` | „gerade!“ (cümle sonu: „vier“ + „ist“ + „gerade!“) |
 | `lucas-ungerade.mp3` | „ungerade!“ |
+
+**Brunos Waage (`spiele/waage.html`)** – Bruno teraziyi yükler, „Ach, passt schon!“ der ama terazi eğridir. Çocuk sayı karakterlerini ya da ağırlıkları koyarak dengeler (dokunarak ya da sürükleyerek). Eşittir işareti burada denge demektir: yanlış seçimde tabelada gerçek işaret durur (7 > 3 + 2). Seviyeler: Leicht (hangi taraf ağır, sonra eşitle) · Mittel (7 = 3 + ?, 2 + 6 = 5 + ?) · Schwer (4 · 3 = 6 + ?, 2 · 6 = 3 · ?, 100'e kadar) · Profi (gram ve kilogram). Aynı soruda en çok bir yıldız eksilir. Terazi sesleri `waage-klonk.mp3`, `waage-knarz.mp3`, `waage-ping.mp3` üretildi. Lucas'ın bu oyundaki kayıtları:
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-mach-die-waage-gerade.mp3` | „Mach die Waage gerade!“ |
+| `lucas-welche-seite-ist-schwerer.mp3` | „Welche Seite ist schwerer?“ |
 
 **Obst sammeln – Lucas'ın cümleleri** (`sounds/stimmen/` içine). Bütün soruları ve cevapları Lucas söyler, sayılar konuşmaz. Cümle ekrandaki metinle birebir aynı olmalı:
 
@@ -222,3 +229,45 @@ Tarayıcı sesi kullanılmaz. Eksik Lucas kayıtları (gelince adı `js/kumpels.
 | `lucas-halb.mp3`, `lucas-viertel-nach.mp3`, `lucas-viertel-vor.mp3` | „halb“, „Viertel nach“, „Viertel vor“ (+ „acht“) |
 | `lucas-wort-11.mp3`, `lucas-wort-12.mp3` | „elf“, „zwölf“ (sakin, „halb zwölf“ için; tam saatte `lucas-zahl-11/12` kullanılır) |
 | `lucas-wann-fertig.mp3`, `lucas-wie-viele-minuten.mp3`, `lucas-wann-angefangen.mp3` | „Wann ist er fertig?“, „Wie viele Minuten sind das?“, „Wann hat er angefangen?“ |
+## Zehner-Kisten (`spiele/kisten.html`)
+
+Ziggy meyveleri döker. Çocuk her 10 meyveyi bir kasaya, 10 kasayı bir kamyona koyar (dokunarak ya da parmağını üstlerinden geçirerek), kalanı tek kalır. Sonra sayıyı karakterlerle yazar. Yanlış yazarsa ceza yok: yazdığı sayının kaç kasa, kaç tane demek olduğu, gerçek miktarın yanında gösterilir (43 ≠ 34).
+
+| Seviye | İçerik |
+|---|---|
+| Leicht | 1. Klasse, 11–20, hepsi tek tek |
+| Mittel | 2. Klasse, 100'e kadar, bazı kasalar hazır, bir tur birlikleri 0 olan sayı |
+| Schwer | 3. Klasse, 1000'e kadar, kamyonla, bir tur onlukları 0, bir tur birlikleri 0 |
+| Profi | 3. Klasse, alt alta toplama ve elde: kasa dolunca „1“ sola geçer |
+
+Bu oyunda tarayıcı sesi kullanılmaz. Kaydı olmayan cümle sadece konuşma balonunda yazar. Yeni kayıt gelince dosyayı `sounds/stimmen/` içine koy ve adını `js/kumpels.js` içindeki `STIMMEN` listesine ekle:
+
+| Dosya | Cümle | Durum |
+|---|---|---|
+| `lucas-pack-zehn-ein.mp3` | „Pack immer zehn in eine Kiste!“ | var |
+| `lucas-welche-zahl.mp3` | „Welche Zahl ist das?“ | eksik, isteğe bağlı |
+
+`kiste-zu.mp3`, `lkw-faehrt.mp3` ve `obst-purzelt.mp3` kodla üretildi, süreleri animasyonlara göre ayarlı. `zahl-0-stern.png`, 101 ya da 307 gibi asal sayılardaki yıldızlı Null.
+
+## Einmaleins-Gärten (`spiele/gaerten.html`)
+
+Her sayının evinin bahçesi var. Çocuk sıra sıra eker, yağmur yağar, filizler meyve olur, sonra sonucu karakterlerle yazar. Her turda en fazla üç tohum paketi (1, 2, 5, 10 sıra) kullanılır. Böylece zor çarpım kolaylardan kurulur: 6 · 4 = 5 · 4 + 1 · 4. Bir sıra fazla ekilirse Ziggy yer: 9 · 4 = 10 · 4 − 1 · 4.
+
+| Seviye (`data-stufe`) | İçerik |
+|---|---|
+| `doppelt` | ikiye katlama: aynı uzunluktaki sırayı bul, 4 + 4 |
+| `mal` | çarpım tablosu |
+| `teilen` | meyveleri sepetlere eşit paylaştırma |
+| `rest` | kalanlı bölme, kalanı Ziggy yer |
+| `gross` | 10'lar ve 100'lerle çarpma (her küçük bahçede gerçekten 10 ya da 100 bitki var) |
+
+Tarayıcı sesi kullanılmaz. Kaydı olmayan cümle sadece balonda yazar. Yeni kaydı `sounds/stimmen/` içine koy, adını `js/kumpels.js` içindeki `STIMMEN` listesine ekle:
+
+| Dosya | Cümle | Durum |
+|---|---|---|
+| `lucas-mal.mp3` | „mal“ („Wie viel ist sechs mal vier?“ için) | eksik, en önemlisi |
+| `lucas-pflanze-reihen.mp3` | „Pflanze die Reihen!“ | eksik, isteğe bağlı |
+| `lucas-pflanze-gleiche-reihe.mp3` | „Pflanze die gleiche Reihe noch einmal!“ | eksik, isteğe bağlı |
+| `lucas-verteile-gerecht.mp3` | „Verteile gerecht!“ | eksik, isteğe bağlı |
+
+`samen.mp3`, `regen.mp3`, `wachsen.mp3` ve `ziggy-kichern.mp3` kodla üretildi, süreleri animasyonlara göre ayarlı.
