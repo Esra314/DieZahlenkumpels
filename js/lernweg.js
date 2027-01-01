@@ -24,6 +24,7 @@
       ["zug", "leicht", "1 – 5", "reihe"],
       ["zug", "mittel", "0 – 10", "reihe"],
       ["turmuhr", "tag", "morgens – abends", "tag"],
+      ["bauplan", "leicht", "● ▲ ■", "formen"],
       ["landen", "leicht", "0 – 10", "strahl"]
     ],
     klasse1: [
@@ -46,6 +47,7 @@
       ["gerade", "mittel", "10 – 20", "gerade"],
       ["markt", "schwer", "+ bis 20", "plus20"],
       ["turmuhr", "voll", "7 Uhr", "uhr"],
+      ["bauplan", "mittel", "drehen, zählen", "formen"],
       ["ueberzehn", "leicht", "8 + 5", "ueberzehn"],
       ["passiert", "leicht", "+ und −", "geschichten"],
       ["ueberzehn", "mittel", "13 − 5", "ueberzehn"],
@@ -65,11 +67,8 @@
       ["zug", "schritt3", "3, 6, 9 …", "schritte"],
       ["zug", "schritt4", "4, 8, 12 …", "schritte"],
       ["turmuhr", "halb", "halb 8", "uhr"],
-      ["turmuhr", "minuten", "16:25", "uhr"]
-    ],
-    klasse3: [
-      ["turmuhr", "dauer", "15:40 → 16:15", "dauer"],
-      ["ueberzehn", "profi", "296 + 7", "ueberhundert"],
+      ["turmuhr", "minuten", "16:25", "uhr"],
+      ["bauplan", "schwer", "wie im Spiegel", "spiegeln"],
       ["landen", "lineal", "0 – 15 cm", "laenge"],
       ["passiert", "mittel", "mal und geteilt", "geschichten"],
       ["waage", "schwer", "4 · 3 = 6 + ?", "gleich"],
@@ -77,11 +76,13 @@
       ["gaerten", "teilen", "24 : 4", "teilen"]
     ],
     klasse3: [
+      ["bauplan", "profi", "Bauplan, Netze", "wuerfel"],
       ["landen", "profi", "0 – 1000", "strahl"],
       ["kisten", "schwer", "bis 1000", "zahlen1000"],
       ["kisten", "profi", "128 + 45", "schriftlich"],
       ["waage", "profi", "g und kg", "gewicht"],
       ["passiert", "schwer", "3 · 4 − 2", "geschichten"],
+      ["turmuhr", "dauer", "15:40 → 16:15", "dauer"],
       ["ueberzehn", "profi", "296 + 7", "ueberhundert"],
       ["gaerten", "rest", "23 : 4", "rest"],
       ["gaerten", "gross", "3 · 40", "malgross"]
@@ -104,6 +105,7 @@
     gerade: ["f:zahl-4", "f:zahl-3"], "gerade-mittel": ["f:zahl-1", "f:zahl-2-ohne"], "gerade-schwer": ["f:zahl-8", "f:zahl-7-ohne"],
     turmuhr: ["f:zahl-7", "Uhr"], "turmuhr-halb": ["halb", "f:zahl-8"],
     "turmuhr-minuten": ["f:zahl-5", "min"], "turmuhr-dauer": ["f:lucas-film", "? min"],
+    bauplan: ["f:ziggy", "▲"], "bauplan-mittel": ["f:ziggy", "?", "▲"], "bauplan-schwer": ["◢", "f:ziggy", "◣"], "bauplan-profi": ["f:ziggy", "?"],
     landen: ["f:lucas", "f:zahl-7"], "landen-mittel": ["f:lucas", "f:zahl-1-stern", "f:zahl-3"], "landen-schwer": ["f:lucas", "f:zahl-4-stern", "f:zahl-7"],
     "landen-lineal": ["f:lucas", "f:zahl-5", "cm"], "landen-profi": ["f:lucas", "f:zahl-3-ohne", "f:zahl-4", "f:zahl-2-ohne"],
     kisten: ["f:ziggy", "f:zahl-1", "f:zahl-0"], "kisten-mittel": ["f:ziggy", "f:zahl-3-ohne", "f:zahl-4"],

@@ -11,7 +11,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan y
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage), `gaerten.html` (Einmaleins-Gärten), `passiert.html` (Was ist passiert?), `turmuhr.html` (Lucas’ Turmuhr) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage), `gaerten.html` (Einmaleins-Gärten), `passiert.html` (Was ist passiert?), `bauplan.html` (Ziggys Bauplan), `turmuhr.html` (Lucas’ Turmuhr) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -75,6 +75,22 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-gerade-oder-ungerade.mp3` | „Gerade oder ungerade?“ |
 | `lucas-gerade.mp3` | „gerade!“ (cümle sonu: „vier“ + „ist“ + „gerade!“) |
 | `lucas-ungerade.mp3` | „ungerade!“ |
+
+**Ziggys Bauplan (`spiele/bauplan.html`)** – Ziggy bir sayının evine çarpar, „Ups!“, ev dağılır; çocuk evi yeniden kurar. Seviyeler: Leicht: daire, üçgen ve kareyi gölgesine koymak · Mittel: parçaları çevirmek, sonra şekilleri saymak, en sonda çizgisiz gölgeyi doldurmak · Schwer: aynadaki ve sudaki diğer yarıyı kurmak · Profi: Bauplan'a göre küplerle bina, uyan plan, önden görünüş, küp açınımı. Geometri kuralları `js/bauplan-mathe.js` içinde. Aynı turda en çok bir yıldız eksilir; doğru şekil yanlış dönmüşse hata sayılmaz. `bau-krach.mp3` (yıkılma), `bau-klick.mp3` (parça yerine oturunca), `bau-dreh.mp3` (çevirme), `bau-falten.mp3` (katlama) üretildi. Sadece Lucas'ın kendi kayıtları çalar. İsteğe bağlı kayıtlar (gelince adını `STIMMEN` listesine ekle):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-bau-das-haus-wieder-auf.mp3` | „Bau das Haus wieder auf!“ |
+| `lucas-bau-das-spiegelbild.mp3` | „Bau die andere Hälfte wie im Spiegel!“ |
+| `lucas-bau-das-spiegelbild-im-wasser.mp3` | „Bau das Spiegelbild im Wasser!“ |
+| `lucas-bau-nach-dem-bauplan.mp3` | „Bau nach dem Bauplan!“ |
+| `lucas-wie-viele-dreieck.mp3` | „Wie viele Dreiecke hast du verbaut?“ |
+| `lucas-wie-viele-quadrat.mp3` | „Wie viele Quadrate hast du verbaut?“ |
+| `lucas-wie-viele-viereck.mp3` | „Wie viele Vierecke hast du verbaut?“ |
+| `lucas-wie-viele-wuerfel.mp3` | „Wie viele Würfel sind das zusammen?“ |
+| `lucas-welcher-bauplan-passt.mp3` | „Welcher Bauplan passt zum Haus?“ |
+| `lucas-was-siehst-du-von-vorne.mp3` | „Was siehst du von vorne?“ |
+| `lucas-welches-netz-wird-ein-wuerfel.mp3` | „Welches Netz wird ein Würfel?“ |
 
 **Was ist passiert? (`spiele/passiert.html`)** – Kumpel sinemasında kısa, sessiz bir film oynar; çocuk filme uyan işlem kartını seçer. Bazı turlarda tersi: işlem verilir, uyan film seçilir. Seviyeler: Leicht (+ ve −, 10'a kadar) · Mittel (·, :, „Wie viele mehr?“, 20'ye kadar + ve −) · Schwer (iki adım: 3 · 4 − 2, para, dakika ve saat). Yanlış kartta o işlemin noktalı resmi görünür, sonra film tekrar oynar; aynı soruda en çok bir yıldız eksilir. Filmde sayı karakterleri oynamaz („Drei gidiyor“ sahnesi „− 3“ sanılmasın diye); Lucas, Bobo, Bruno ve Ziggy oynar. `vorhang.mp3`, `ballon-weg.mp3`, `kasse.mp3`, `tick.mp3` üretildi. 10'a kadar + ve − işlemlerini Lucas kendi kayıtlarıyla okur. „Welcher Film passt?“ kaydı hazır. İsteğe bağlı kayıt (gelince adını `STIMMEN` listesine ekle):
 
@@ -218,23 +234,6 @@ Bu oyunda tarayıcı sesi hiç kullanılmaz, sadece Lucas'ın kendi kayıtları 
 | `zug-tuten.mp3`, `zug-fahrt.mp3` | kodla üretilen tren düdüğü ve tren sesi |
 | `video/zug-geschafft.mp4` | oyun sonu: intro videosundan kısa sessiz sahne |
 
-## Lucas’ Turmuhr
-
-Köy meydanındaki kule saati durmuş. Çocuk Lucas'ın bir gününü yaşar ve her sahnede saati ayarlar; sonra saat yürür, çan doğru sayıda çalar.
-Vorschule: günün sırası. 1. Klasse: tam saatler. 2. Klasse: halb / Viertel ve 24 saatlik dakikalar. 3. Klasse: süre (bitiş, kaç dakika, başlangıç).
-Sahneler `js/turmuhr-szenen.js` içinde çizilir, Lucas her zaman hazır resimdir. `turm-*.mp3` ve `szene-*.mp3` kodla üretildi. `hintergruende/dorf-ohne-himmel.webp`, `dorf.jpg` resminin gökyüzü çıkarılmış hâlidir.
-
-Tarayıcı sesi kullanılmaz. Eksik Lucas kayıtları (gelince adı `js/kumpels.js` içindeki `STIMMEN` listesine eklenir, oyun kendiliğinden kullanır):
-
-| Dosya | Cümle |
-|---|---|
-| `lucas-stell-die-uhr.mp3` | „Stell die Uhr!“ |
-| `lucas-wie-spaet.mp3` | „Wie spät ist es?“ |
-| `lucas-was-zuerst.mp3` | „Was macht Lucas zuerst?“ |
-| `lucas-uhr.mp3` | „Uhr“ („sieben“ + „Uhr“) |
-| `lucas-halb.mp3`, `lucas-viertel-nach.mp3`, `lucas-viertel-vor.mp3` | „halb“, „Viertel nach“, „Viertel vor“ (+ „acht“) |
-| `lucas-wort-11.mp3`, `lucas-wort-12.mp3` | „elf“, „zwölf“ (sakin, „halb zwölf“ için; tam saatte `lucas-zahl-11/12` kullanılır) |
-| `lucas-wann-fertig.mp3`, `lucas-wie-viele-minuten.mp3`, `lucas-wann-angefangen.mp3` | „Wann ist er fertig?“, „Wie viele Minuten sind das?“, „Wann hat er angefangen?“ |
 ## Wo landet Lucas?
 
 Sayı doğrusunda tahmin oyunu (`spiele/landen.html`, `js/landen.js`, `css/landen.css`). Lucas paraşütle süzülür, çocuk onu aranan sayının yerine kaydırıp „Landen!“ düğmesine basar. Sonra çizgiler doğru yeri gösterir.
@@ -293,3 +292,21 @@ Tarayıcı sesi kullanılmaz. Kaydı olmayan cümle sadece balonda yazar. Yeni k
 | `lucas-verteile-gerecht.mp3` | „Verteile gerecht!“ | eksik, isteğe bağlı |
 
 `samen.mp3`, `regen.mp3`, `wachsen.mp3` ve `ziggy-kichern.mp3` kodla üretildi, süreleri animasyonlara göre ayarlı.
+
+## Lucas’ Turmuhr
+
+Köy meydanındaki kule saati durmuş. Çocuk Lucas'ın bir gününü yaşar ve her sahnede saati ayarlar; sonra saat yürür, çan doğru sayıda çalar.
+Vorschule: günün sırası. 1. Klasse: tam saatler. 2. Klasse: halb / Viertel ve 24 saatlik dakikalar. 3. Klasse: süre (bitiş, kaç dakika, başlangıç).
+Sahneler `js/turmuhr-szenen.js` içinde çizilir, Lucas her zaman hazır resimdir. `turm-*.mp3` ve `szene-*.mp3` kodla üretildi. `hintergruende/dorf-ohne-himmel.webp`, `dorf.jpg` resminin gökyüzü çıkarılmış hâlidir.
+
+Tarayıcı sesi kullanılmaz. Eksik Lucas kayıtları (gelince adı `js/kumpels.js` içindeki `STIMMEN` listesine eklenir, oyun kendiliğinden kullanır):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-stell-die-uhr.mp3` | „Stell die Uhr!“ |
+| `lucas-wie-spaet.mp3` | „Wie spät ist es?“ |
+| `lucas-was-zuerst.mp3` | „Was macht Lucas zuerst?“ |
+| `lucas-uhr.mp3` | „Uhr“ („sieben“ + „Uhr“) |
+| `lucas-halb.mp3`, `lucas-viertel-nach.mp3`, `lucas-viertel-vor.mp3` | „halb“, „Viertel nach“, „Viertel vor“ (+ „acht“) |
+| `lucas-wort-11.mp3`, `lucas-wort-12.mp3` | „elf“, „zwölf“ (sakin, „halb zwölf“ için; tam saatte `lucas-zahl-11/12` kullanılır) |
+| `lucas-wann-fertig.mp3`, `lucas-wie-viele-minuten.mp3`, `lucas-wann-angefangen.mp3` | „Wann ist er fertig?“, „Wie viele Minuten sind das?“, „Wann hat er angefangen?“ |
