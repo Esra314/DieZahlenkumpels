@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Malen – Die Zahlenkumpels</title>
+  <meta name="description" content="Ausmalbilder mit Lucas, den Zahlenkumpels und allen Zahlen von 1 bis 100: am Bildschirm ausmalen oder ausdrucken.">
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/malen.css">
+</head>
+<body data-musik="musik-ruhig.mp3">
+  <!-- Auswahl: Figuren und Zahlen 1–100 (js/malen.js) -->
+  <main id="auswahl">
+    <h1 class="titel" data-text="malen.titel">Malen</h1>
+    <h2 class="titel" data-text="malen.figuren">Figuren</h2>
+    <div id="figuren" class="blaetter"></div>
+    <h2 class="titel" data-text="malen.zahlen">Zahlen 1 bis 100</h2>
+    <div id="zehner" class="zehner"></div>
+    <div id="zahlen" class="blaetter"></div>
+  </main>
+
+  <!-- Malblatt: #lucas, #zahl-3, #z-42 -->
+  <section id="malblatt" hidden>
+    <div id="flaeche" class="flaeche">
+      <div id="papier" class="papier"><canvas id="farbe"></canvas><canvas id="linien"></canvas></div>
+      <img id="vorbild" class="vorbild" alt="" hidden>
+    </div>
+    <div id="werkzeuge" class="werkzeuge"></div>
+    <div id="farben" class="farben"></div>
+  </section>
+
+  <div id="fertig" class="fertig" hidden>
+    <div class="rahmen">
+      <img id="fertig-bild" alt="">
+      <div class="knoepfe" id="fertig-knoepfe"></div>
+    </div>
+  </div>
+  <div id="sterne" class="sterne" aria-hidden="true"></div>
+  <img id="druck" alt="">
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/malbilder.js"></script>
+  <script src="../js/malen.js"></script>
+</body>
+</html>
