@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Wo landet Lucas? – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/landen.css">
+</head>
+<body data-musik="musik-titelsong.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.landen.titel">Wo landet Lucas?</h1>
+    <div class="start-flug">
+      <svg class="schirm" viewBox="0 0 300 250" aria-hidden="true">
+          <path class="leinen" d="M14 108 L134 238 M78 118 L142 238 M222 118 L158 238 M286 108 L166 238"/>
+          <g class="stoff"><path fill="#ff7ea8" d="M10 110C14 40 70 8 150 6C104 24 82 62 78 114Q42 86 10 110Z"/><path fill="#5cb8f2" d="M78 114C82 62 108 24 150 6C130 40 122 76 121 112Q98 92 78 114Z"/><path fill="#fffdf4" d="M121 112C122 76 130 40 150 6C170 40 178 76 179 112Q150 90 121 112Z"/><path fill="#5cb8f2" d="M222 114C218 62 192 24 150 6C170 40 178 76 179 112Q202 92 222 114Z"/><path fill="#7ddc6c" d="M290 110C286 40 230 8 150 6C196 24 218 62 222 114Q258 86 290 110Z"/></g>
+        </svg>
+      <img src="../bilder/figuren/lucas.png" alt="Lucas">
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="punkte">●</span><span data-text="spiele.landen.leicht">Leicht</span><small>0 – 10</small></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="punkte">●●</span><span data-text="spiele.landen.mittel">Mittel</span><small>0 – 20</small></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="punkte">●●●</span><span data-text="spiele.landen.schwer">Schwer</span><small>0 – 100</small></button>
+      <button class="knopf stufe" data-stufe="lineal"><span class="punkte">●●●</span><span data-text="spiele.landen.lineal">Lineal</span><small>0 – 15 cm</small></button>
+      <button class="knopf stufe" data-stufe="profi"><span class="punkte">●●●●</span><span data-text="spiele.landen.profi">Profi</span><small>0 – 1000</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <div class="kopf">
+      <button id="sprechblase" class="sprechblase">
+        <span class="auftrag"><span id="auftrag-text" class="auftrag-text"></span><small id="auftrag-wort"></small></span>
+        <span class="auftrag-zahlbild"><span id="auftrag-figuren" class="figuren" role="img"></span><b id="auftrag-einheit"></b></span>
+        <span class="nochmal-hoeren" aria-label="Nochmal hören"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </button>
+    </div>
+
+    <!-- Der Zahlenstrahl (Striche, Zahlen, Band) entsteht in landen.js -->
+    <div id="strahl" class="strahl"></div>
+    <div id="marker" class="marker" aria-hidden="true"></div>
+
+    <!-- Lucas am Fallschirm -->
+    <div id="lucas" class="lucas">
+      <div class="schwingt">
+        <svg class="schirm" viewBox="0 0 300 250" aria-hidden="true">
+          <path class="leinen" d="M14 108 L134 238 M78 118 L142 238 M222 118 L158 238 M286 108 L166 238"/>
+          <g class="stoff"><path fill="#ff7ea8" d="M10 110C14 40 70 8 150 6C104 24 82 62 78 114Q42 86 10 110Z"/><path fill="#5cb8f2" d="M78 114C82 62 108 24 150 6C130 40 122 76 121 112Q98 92 78 114Z"/><path fill="#fffdf4" d="M121 112C122 76 130 40 150 6C170 40 178 76 179 112Q150 90 121 112Z"/><path fill="#5cb8f2" d="M222 114C218 62 192 24 150 6C170 40 178 76 179 112Q202 92 222 114Z"/><path fill="#7ddc6c" d="M290 110C286 40 230 8 150 6C196 24 218 62 222 114Q258 86 290 110Z"/></g>
+        </svg>
+        <span id="schirm-zahl" class="schirm-zahl" aria-hidden="true"></span>
+        <img src="../bilder/figuren/lucas.png" alt="Lucas">
+        <svg id="hand" class="hand" viewBox="0 0 160 40" aria-hidden="true"><path d="M4 20 26 4v9h22v14H26v9zM156 20 134 4v9h-22v14h22v9z"/></svg>
+      </div>
+    </div>
+    <svg id="pfeil" class="pfeil" viewBox="0 0 80 60" aria-hidden="true"><path d="M4 20h38V4l34 26-34 26V40H4z"/></svg>
+
+    <button id="landen" class="knopf gruen landen weg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3h6v9h5l-8 9-8-9h5z"/></svg><span data-text="spiele.landen.landen">Landen!</span></button>
+    <div id="fortschritt" class="fortschritt" aria-hidden="true"></div>
+
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.landen.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <img class="ende-lucas" src="../bilder/figuren/lucas.png" alt="Lucas">
+    <div id="ende-strahl" class="strahl"></div>
+    <h2 class="titel" data-text="spiele.landen.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.landen.nochmal_spielen">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.landen.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/landen.js"></script>
+</body>
+</html>

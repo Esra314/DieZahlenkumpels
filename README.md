@@ -212,6 +212,22 @@ Bu oyunda tarayıcı sesi hiç kullanılmaz, sadece Lucas'ın kendi kayıtları 
 | `zug-tuten.mp3`, `zug-fahrt.mp3` | kodla üretilen tren düdüğü ve tren sesi |
 | `video/zug-geschafft.mp4` | oyun sonu: intro videosundan kısa sessiz sahne |
 
+## Wo landet Lucas?
+
+Sayı doğrusunda tahmin oyunu (`spiele/landen.html`, `js/landen.js`, `css/landen.css`). Lucas paraşütle süzülür, çocuk onu aranan sayının yerine kaydırıp „Landen!“ düğmesine basar. Sonra çizgiler doğru yeri gösterir.
+
+| Seviye | Aralık | Doğru sayılan uzaklık |
+|---|---|---|
+| Leicht (Vorschule) | 0–10, çizgiden çizgiye | tam yeri |
+| Mittel (1. sınıf) | 0–20 | en fazla 1 |
+| Schwer (2. sınıf) | 0–100 | en fazla 5 |
+| Lineal (2. sınıf) | 0–15 cm, bant bazen 0'dan başlamaz | tam yeri |
+| Profi (3. sınıf) | 0–1000: önce kabaca (50), sonra büyüteçle o yüzlükte (5) | |
+
+Yanlışta indiği yerin gerçek sayısı görünür, her denemede yeni çizgi ve sayılar gelir, üç yanlıştan sonra doğru yer parlar. İlk denemede çok yakınsa altın paraşüt.
+Tarayıcı sesi kullanılmaz. 20'ye kadar sayıları Lucas söyler; daha büyükleri `lucas-zahl-21.mp3` gibi kayıtlar gelince (`STIMMEN` listesine eklenince) kendiliğinden söylenir.
+`schirm-auf`, `segeln`, `landung`, `strich`, `lupe`, `volltreffer` sesleri kodla üretildi.
+
 ## Zehner-Kisten (`spiele/kisten.html`)
 
 Ziggy meyveleri döker. Çocuk her 10 meyveyi bir kasaya, 10 kasayı bir kamyona koyar (dokunarak ya da parmağını üstlerinden geçirerek), kalanı tek kalır. Sonra sayıyı karakterlerle yazar. Yanlış yazarsa ceza yok: yazdığı sayının kaç kasa, kaç tane demek olduğu, gerçek miktarın yanında gösterilir (43 ≠ 34).
