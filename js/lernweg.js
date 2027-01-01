@@ -19,6 +19,7 @@
       ["obstkorb", "mittel", "1 – 5", "zaehlen"],
       ["obstkorb", "schwer", "0 – 9", "zaehlen"],
       ["laufen", "leicht", "1 – 10", "zaehlen"],
+      ["waage", "leicht", "1 – 10", "vergleichen"],
       ["bobo", "leicht", "1 – 6", "blick"],
       ["zug", "leicht", "1 – 5", "reihe"],
       ["zug", "mittel", "0 – 10", "reihe"],
@@ -26,6 +27,7 @@
     ],
     klasse1: [
       ["zug", "schwer", "vor und zurück", "reihe"],
+      ["waage", "mittel", "7 = 3 + ?", "zerlegen"],
       ["bobo", "mittel", "5 – 10", "blick"],
       ["plusminus", "leicht", "+ bis 5", "plusminus"],
       ["markt", "leicht", "+ bis 5", "plusminus"],
@@ -37,6 +39,7 @@
       ["zehnerfreunde", "schwer", "5 + ? + ? = 10", "zehn"],
       ["gerade", "leicht", "0 – 9", "gerade"],
       ["laufen", "mittel", "1 – 20", "zahlen20"],
+      ["kisten", "leicht", "11 – 20", "zahlen20"],
       ["bobo", "schwer", "11 – 20", "blick"],
       ["gerade", "mittel", "10 – 20", "gerade"],
       ["markt", "schwer", "+ bis 20", "plus20"],
@@ -47,6 +50,7 @@
     klasse2: [
       ["laufen", "schwer", "1 – 30", "zahlen100"],
       ["laufen", "profi", "1 – 50", "zahlen100"],
+      ["kisten", "mittel", "bis 100", "zahlen100"],
       ["bobo", "profi", "20 – 99", "blick"],
       ["gerade", "schwer", "21 – 99", "gerade"],
       ["zehnerfreunde", "profi", "30 + ? = 100", "hundert"],
@@ -55,10 +59,14 @@
       ["zug", "schritt5", "5, 10, 15 …", "schritte"],
       ["zug", "schritt3", "3, 6, 9 …", "schritte"],
       ["zug", "schritt4", "4, 8, 12 …", "schritte"],
-      ["bauplan", "schwer", "wie im Spiegel", "spiegeln"]
+      ["bauplan", "schwer", "wie im Spiegel", "spiegeln"],
+      ["waage", "schwer", "4 · 3 = 6 + ?", "gleich"]
     ],
     klasse3: [
       ["bauplan", "profi", "Bauplan, Netze", "wuerfel"],
+      ["kisten", "schwer", "bis 1000", "zahlen1000"],
+      ["kisten", "profi", "128 + 45", "schriftlich"],
+      ["waage", "profi", "g und kg", "gewicht"],
       ["ueberzehn", "profi", "296 + 7", "ueberhundert"]
     ]
   };
@@ -78,6 +86,9 @@
     "zehnerfreunde-schwer": ["f:zahl-5", "f:zahl-3", "f:zahl-2"], "zehnerfreunde-profi": ["f:zahl-3-ohne", "f:zahl-0", "+", "?"],
     gerade: ["f:zahl-4", "f:zahl-3"], "gerade-mittel": ["f:zahl-1", "f:zahl-2-ohne"], "gerade-schwer": ["f:zahl-8", "f:zahl-7-ohne"],
     bauplan: ["f:ziggy", "▲"], "bauplan-mittel": ["f:ziggy", "?", "▲"], "bauplan-schwer": ["◢", "f:ziggy", "◣"], "bauplan-profi": ["f:ziggy", "?"],
+    kisten: ["f:ziggy", "f:zahl-1", "f:zahl-0"], "kisten-mittel": ["f:ziggy", "f:zahl-3-ohne", "f:zahl-4"],
+    "kisten-schwer": ["f:zahl-2-ohne", "f:zahl-5-ohne", "f:zahl-3-ohne"], "kisten-profi": ["f:zahl-2-ohne", "f:zahl-8", "+", "?"],
+    waage: ["f:bruno", "o:apfel", "?"], "waage-mittel": ["f:bruno", "f:zahl-7", "="], "waage-schwer": ["f:bruno", "=", "f:zahl-6"], "waage-profi": ["f:bruno", "kg"],
     ueberzehn: ["f:lucas", "f:zahl-1", "f:zahl-0"], "ueberzehn-schwer": ["f:lucas", "f:zahl-4", "f:zahl-0"], "ueberzehn-profi": ["f:zahl-3-ohne", "f:zahl-0", "f:zahl-0"],
     bobo: ["f:bobo", "f:zahl-6"], "bobo-mittel": ["f:bobo", "f:zahl-8"],
     "bobo-schwer": ["f:bobo", "f:zahl-1", "f:zahl-5-ohne"], "bobo-profi": ["f:bobo", "f:zahl-4", "f:zahl-6"]
