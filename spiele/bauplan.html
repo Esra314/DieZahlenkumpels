@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Ziggys Bauplan – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/bauplan.css">
+</head>
+<body data-musik="musik-dorf.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.bauplan.titel">Ziggys Bauplan</h1>
+    <div class="start-bau"><svg id="start-haus" aria-hidden="true"></svg><img src="../bilder/figuren/ziggy.png" alt="Ziggy"></div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="stufe-bild"></span><span data-text="spiele.bauplan.leicht">Leicht</span></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="stufe-bild"></span><span data-text="spiele.bauplan.mittel">Mittel</span></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="stufe-bild"></span><span data-text="spiele.bauplan.schwer">Schwer</span></button>
+      <button class="knopf stufe" data-stufe="profi"><span class="stufe-bild"></span><span data-text="spiele.bauplan.profi">Profi</span></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas-film.png" alt="Lucas">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text"></span>
+        <span class="nochmal-hoeren" aria-label="Nochmal hören"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </div>
+    </div>
+
+    <div id="buehne" class="buehne">
+      <div id="plan" class="plan" hidden></div>
+      <svg id="bau" class="bau" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+      <div id="falten" class="falten" hidden></div>
+      <div id="wort" class="wort titel" aria-live="polite"></div>
+    </div>
+
+    <!-- Baukasten: Teile, Werkzeuge, Zahlen oder Bilder zum Auswählen -->
+    <div id="kasten" class="kasten"></div>
+    <div id="fortschritt" class="fortschritt" aria-hidden="true"></div>
+
+    <div id="frech" class="frech" aria-hidden="true"><div class="blase" data-text="spiele.bauplan.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.bauplan.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <div id="strasse" class="strasse"></div>
+    <h2 class="titel" data-text="spiele.bauplan.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.bauplan.nochmal">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.bauplan.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/bauplan-mathe.js"></script>
+  <script src="../js/bauplan.js"></script>
+</body>
+</html>

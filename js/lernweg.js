@@ -23,6 +23,7 @@
       ["bobo", "leicht", "1 – 6", "blick"],
       ["zug", "leicht", "1 – 5", "reihe"],
       ["zug", "mittel", "0 – 10", "reihe"],
+      ["bauplan", "leicht", "● ▲ ■", "formen"],
       ["landen", "leicht", "0 – 10", "strahl"]
     ],
     klasse1: [
@@ -44,6 +45,7 @@
       ["bobo", "schwer", "11 – 20", "blick"],
       ["gerade", "mittel", "10 – 20", "gerade"],
       ["markt", "schwer", "+ bis 20", "plus20"],
+      ["bauplan", "mittel", "drehen, zählen", "formen"],
       ["ueberzehn", "leicht", "8 + 5", "ueberzehn"],
       ["passiert", "leicht", "+ und −", "geschichten"],
       ["ueberzehn", "mittel", "13 − 5", "ueberzehn"],
@@ -62,6 +64,7 @@
       ["zug", "schritt5", "5, 10, 15 …", "schritte"],
       ["zug", "schritt3", "3, 6, 9 …", "schritte"],
       ["zug", "schritt4", "4, 8, 12 …", "schritte"],
+      ["bauplan", "schwer", "wie im Spiegel", "spiegeln"],
       ["landen", "lineal", "0 – 15 cm", "laenge"],
       ["passiert", "mittel", "mal und geteilt", "geschichten"],
       ["waage", "schwer", "4 · 3 = 6 + ?", "gleich"],
@@ -69,6 +72,7 @@
       ["gaerten", "teilen", "24 : 4", "teilen"]
     ],
     klasse3: [
+      ["bauplan", "profi", "Bauplan, Netze", "wuerfel"],
       ["landen", "profi", "0 – 1000", "strahl"],
       ["kisten", "schwer", "bis 1000", "zahlen1000"],
       ["kisten", "profi", "128 + 45", "schriftlich"],
@@ -94,6 +98,7 @@
     zehnerfreunde: ["f:zahl-7", "+", "?"], "zehnerfreunde-mittel": ["f:zahl-6", "+", "f:zahl-4"],
     "zehnerfreunde-schwer": ["f:zahl-5", "f:zahl-3", "f:zahl-2"], "zehnerfreunde-profi": ["f:zahl-3-ohne", "f:zahl-0", "+", "?"],
     gerade: ["f:zahl-4", "f:zahl-3"], "gerade-mittel": ["f:zahl-1", "f:zahl-2-ohne"], "gerade-schwer": ["f:zahl-8", "f:zahl-7-ohne"],
+    bauplan: ["f:ziggy", "▲"], "bauplan-mittel": ["f:ziggy", "?", "▲"], "bauplan-schwer": ["◢", "f:ziggy", "◣"], "bauplan-profi": ["f:ziggy", "?"],
     landen: ["f:lucas", "f:zahl-7"], "landen-mittel": ["f:lucas", "f:zahl-1-stern", "f:zahl-3"], "landen-schwer": ["f:lucas", "f:zahl-4-stern", "f:zahl-7"],
     "landen-lineal": ["f:lucas", "f:zahl-5", "cm"], "landen-profi": ["f:lucas", "f:zahl-3-ohne", "f:zahl-4", "f:zahl-2-ohne"],
     kisten: ["f:ziggy", "f:zahl-1", "f:zahl-0"], "kisten-mittel": ["f:ziggy", "f:zahl-3-ohne", "f:zahl-4"],
