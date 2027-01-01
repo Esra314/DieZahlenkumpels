@@ -114,7 +114,6 @@
 .start-uhr { height: 100%; aspect-ratio: 1; filter: drop-shadow(0 6px 0 rgba(0,0,0,.25)); } .start-uhr svg { width: 100%; height: 100%; animation: none; }
 #start .stufen { gap: 14px; flex-wrap: nowrap; }
 #start .knopf.stufe { min-width: 0; flex: 1 1 0; padding: .45em .7em .5em; font-size: clamp(1.1rem, 2vw, 1.6rem); white-space: nowrap; }
-.klasse { font-family: var(--text); font-size: .78em; font-weight: 700; }
 #start .stufe-sterne svg { width: clamp(15px, 2vw, 22px); height: clamp(15px, 2vw, 22px); }
 .stufe[data-stufe="tag"] { background: #cfeefd; } .stufe[data-stufe="voll"] { background: #d9f5c8; } .stufe[data-stufe="halb"] { background: var(--sonne); } .stufe[data-stufe="minuten"] { background: #ffe0a8; } .stufe[data-stufe="dauer"] { background: #ffd2c2; }
 .ende-szene { height: 42vh; aspect-ratio: 4 / 3; border: 6px solid var(--dunkel); border-radius: 28px; overflow: hidden; box-shadow: 0 8px 0 var(--dunkel); }
