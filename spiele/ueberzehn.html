@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Über die Zehn – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/ueberzehn.css">
+</head>
+<body data-musik="musik-titelsong.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <img class="start-logo" src="../bilder/logo.png" alt="Die Zahlenkumpels">
+    <h1 class="titel" data-text="spiele.ueberzehn.titel">Über die Zehn</h1>
+    <div class="start-figuren">
+      <img src="../bilder/figuren/lucas-film.png" alt="">
+      <img src="../bilder/figuren/zahl-1.png" alt="">
+      <img src="../bilder/figuren/zahl-0.png" alt="">
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="leicht"><span class="punkte">●</span><span>8 + 5</span><small data-text="spiele.ueberzehn.leicht">Leicht</small></button>
+      <button class="knopf stufe" data-stufe="mittel"><span class="punkte">●●</span><span>13 − 5</span><small data-text="spiele.ueberzehn.mittel">Mittel</small></button>
+      <button class="knopf stufe" data-stufe="schwer"><span class="punkte">●●●</span><span>38 + 5</span><small data-text="spiele.ueberzehn.schwer">Schwer</small></button>
+      <button class="knopf stufe" data-stufe="profi"><span class="punkte">●●●●</span><span>296 + 7</span><small data-text="spiele.ueberzehn.profi">Profi</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <!-- Bach, Steine, Ufer und Lucas -->
+    <div id="welt" class="welt" aria-hidden="true">
+      <svg id="bach" class="bach" viewBox="0 0 900 500" preserveAspectRatio="none">
+        <path class="ufer" d="M596 2 C640 -6 672 4 660 20 C650 36 700 42 760 52 C850 68 892 84 896 130 C900 240 880 390 898 500 L2 500 C20 390 0 240 4 130 C8 84 90 70 210 58 C340 46 560 40 580 24 C590 16 580 6 596 2 Z"/>
+        <path class="wasser" d="M602 8 C630 2 652 8 642 20 C630 40 690 52 750 62 C832 76 868 92 872 134 C876 240 856 390 874 500 L26 500 C44 390 24 240 28 134 C32 92 100 80 214 68 C350 54 580 50 596 28 C602 18 592 12 602 8 Z"/>
+        <g class="wellen"><path d="M190 200 q20 -12 40 0 t40 0"/><path d="M620 210 q20 -12 40 0 t40 0"/><path d="M120 420 q20 -12 40 0 t40 0"/><path d="M430 460 q20 -12 40 0 t40 0"/><path d="M690 410 q20 -12 40 0 t40 0"/></g>
+      </svg>
+      <div id="steine"></div>
+      <div id="masse"></div>
+      <div id="schild" class="schild"><div id="schild-zahl" class="schild-zahl"></div></div>
+      <div id="ergebnis" class="ergebnis"></div>
+      <div id="lucas" class="lucas"><div class="lucas-schatten"></div><div id="lucas-koerper" class="lucas-koerper"><img src="../bilder/figuren/lucas-film.png" alt=""><i></i></div></div>
+    </div>
+
+    <div class="kopf">
+      <button id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text" aria-live="polite"></span>
+        <span class="nochmal-hoeren"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </button>
+    </div>
+    <div class="tafel"><div id="rechnung" class="rechnung"></div><div id="weg" class="rechnung weg"></div></div>
+    <!-- Für jede geschaffte Aufgabe blüht eine Seerose auf -->
+    <div id="seerosen" class="seerosen" aria-hidden="true"></div>
+
+    <div class="pult">
+      <!-- Die Kette: so viele Perlen wie die zweite Zahl. Antippen teilt sie. -->
+      <div id="ketten-pult" class="ketten-pult">
+        <div id="kette" class="kette" role="slider" tabindex="0"></div>
+        <button id="los" class="knopf gruen rund los" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M4 13l5 5L20 6"/></svg></button>
+      </div>
+      <div id="antworten" class="antworten"></div>
+    </div>
+
+    <div id="zeiger" class="zeiger" aria-hidden="true"><svg viewBox="0 0 60 70"><path d="M22 66 C14 54 6 46 5 38 C5 32 12 32 16 38 L18 41 V10 C18 3 28 3 28 10 V30 C28 25 37 25 37 31 C38 27 46 28 46 33 C48 30 55 31 55 37 C55 50 52 58 47 66 Z" fill="#fff" stroke="#222" stroke-width="4" stroke-linejoin="round"/></svg></div>
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.ueberzehn.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <video id="jubel" class="jubel" src="../video/laufen-jubel.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+    <h2 class="titel" data-text="spiele.ueberzehn.geschafft">Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.ueberzehn.nochmal">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.ueberzehn.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/ueberzehn.js"></script>
+</body>
+</html>
