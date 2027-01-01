@@ -5,7 +5,7 @@
 .knopf.stufe[data-stufe="doppelt"] { background: #d9f5c8; }
 .knopf.stufe[data-stufe="mal"], .knopf.stufe[data-stufe="teilen"] { background: var(--sonne); }
 .knopf.stufe[data-stufe="rest"], .knopf.stufe[data-stufe="gross"] { background: #ffd2c2; }
-.knopf.stufe small { opacity: 1; font-weight: 600; }
+.knopf.stufe small { opacity: 1; font-weight: 700; font-size: 1.15rem; }
 .start-beet, .ende-beet { background: #8a5526; border: 5px solid var(--dunkel); border-radius: 22px; box-shadow: 0 7px 0 rgba(0,0,0,.28); padding: 1.2vh; align-self: flex-end; }
 .start-beet div, .ende-beet div { display: flex; }
 .start-beet .obst-bild { width: 7.4vh; height: 7.4vh; margin: .4vh; }

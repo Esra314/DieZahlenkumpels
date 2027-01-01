@@ -1,9 +1,9 @@
 /* Spiel: Einmaleins-Gärten
    Malnehmen: Im Garten der Vier stehen immer 4 Pflanzen in einer Reihe. Das Kind pflanzt k Reihen
-   mit höchstens drei Samentüten (1, 2, 5 oder 10 Reihen). So entsteht 6 × 4 aus 5 × 4 + 1 × 4
-   und 9 × 4 aus 10 × 4 − 1 × 4 (die überzählige Reihe frisst Ziggy).
+   mit höchstens drei Samentüten (1, 2, 5 oder 10 Reihen). So entsteht 6 · 4 aus 5 · 4 + 1 · 4
+   und 9 · 4 aus 10 · 4 − 1 · 4 (die überzählige Reihe frisst Ziggy).
    Teilen: Die Ernte wird gerecht auf Körbe verteilt, was übrig bleibt, frisst Ziggy (Rest).
-   Mathe-Regel: Im Beet stehen immer genau so viele Pflanzen wie gepflanzte Reihen × Reihenlänge;
+   Mathe-Regel: Im Beet stehen immer genau so viele Pflanzen wie gepflanzte Reihen · Reihenlänge;
    Ernte + Körbe sind immer genau a. Ein kleines Beet zeigt 10, ein großes Beet 100 einzelne Pflanzen.
    Stimmen-Regel: Lucas spricht nur mit seinen eigenen Aufnahmen. Fehlt ein Teil eines Satzes,
    steht der Satz in der Sprechblase und Lucas bleibt still. Falsche Zahlen werden nie gesprochen. */
@@ -87,7 +87,7 @@
   /* ---------- Bilder ---------- */
   const KEIM = '<svg class="keim" viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="50" rx="22" ry="7" fill="#7a4a22"/><path d="M30 50 V28" stroke="#222" stroke-width="7" stroke-linecap="round"/><path d="M30 50 V28" stroke="#4fa83a" stroke-width="3.5" stroke-linecap="round"/><path d="M30 30 C12 32 8 18 10 12 C24 10 31 18 30 30Z M30 30 C48 32 52 18 50 12 C36 10 29 18 30 30Z" fill="#7bd35a" stroke="#222" stroke-width="3" stroke-linejoin="round"/></svg>';
   const BLATT = '<svg class="blatt" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 57 C8 60 1 44 4 34 C16 34 26 42 30 57Z M30 57 C52 60 59 44 56 34 C44 34 34 42 30 57Z" fill="#4fae3c" stroke="#222" stroke-width="3" stroke-linejoin="round"/></svg>';
-  // Kleines Beet mit 10 (2 × 5) oder großes Beet mit 100 (10 × 10) einzelnen Pflanzen
+  // Kleines Beet mit 10 (2 · 5) oder großes Beet mit 100 (10 · 10) einzelnen Pflanzen
   function minibeet(wert) {
     const sp = wert === 10 ? 5 : 10, r = wert === 10 ? 2 : 10, d = wert === 10 ? 20 : 10, w = sp * d + 14, h = r * d + 14;
     let s = '<svg class="mini" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><rect x="2" y="2" width="' + (w - 4) + '" height="' + (h - 4) + '" rx="7" fill="#8a5526" stroke="#222" stroke-width="4"/><g class="punkte" stroke="#222" stroke-width="' + (wert === 10 ? 2 : 1) + '">';
@@ -155,7 +155,7 @@
     const auf = $("aufgabe"); auf.innerHTML = "";
     if (teilt()) auf.append(figuren(a.a), zeichen(":"), figuren(a.b), zeichen("="));
     else if (state.stufe === "doppelt") auf.append(figuren(a.n), zeichen("+"), figuren(a.n), zeichen("="));
-    else auf.append(figuren(a.k), zeichen("×"), figuren(a.n * a.wert), zeichen("="));
+    else auf.append(figuren(a.k), zeichen("·"), figuren(a.n * a.wert), zeichen("="));
     baueErgebnis();
     if (teilt()) baueTeilen(); else baueBeet();
     baueTueten(); masse();
@@ -183,7 +183,7 @@
     }
     PAKETE.forEach(function (p) {
       if (teilt()) { const i = neu("i", "bild korbbild"); i.appendChild(miniKorb(p)); platz(i, p, T("je", { n: p }), verteile); }
-      else platz(neu("i", "bild", punkteBild(p, a.n)), p, p + " × " + a.n * a.wert, saee);
+      else platz(neu("i", "bild", punkteBild(p, a.n)), p, p + " · " + a.n * a.wert, saee);
     });
     const v = neu("div", "vorrat"); for (let i = 0; i < MAX_TUETEN; i++) v.appendChild(neu("i"));
     box.appendChild(v); zeigeVorrat();
@@ -217,7 +217,7 @@
     K.spiele("zaehl-ding-" + Math.min(y + 1, 9) + ".mp3"); wiederhole($("gaertner"), "huepf");
     await warte(state.a.k > 5 ? 190 : 260);
   }
-  function malTeil(n) { return Math.abs(n) + " × " + state.a.n * state.a.wert; }
+  function malTeil(n) { return Math.abs(n) + " · " + state.a.n * state.a.wert; }
   // Zeigt auf dem Schild, aus welchen leichten Aufgaben das Beet gebaut ist (mit Farben wie im Beet)
   function zeigeTeile(ausgerechnet) {
     const box = $("teile"), a = state.a; box.innerHTML = "";
@@ -239,7 +239,7 @@
     await warte(300); if (lauf !== state.lauf) return;
     for (let i = 0; i < p; i++) { await pflanzeReihe(da + i, ton); if (lauf !== state.lauf) return; }
     state.teile.push(p); zeigeTeile();
-    if (state.reihen === a.k + 1) {           // eine Reihe zu viel: Ziggy frisst sie, das ist erlaubt und schlau (9 × 4 = 10 × 4 − 1 × 4)
+    if (state.reihen === a.k + 1) {           // eine Reihe zu viel: Ziggy frisst sie, das ist erlaubt und schlau (9 · 4 = 10 · 4 − 1 · 4)
       await warte(500); if (lauf !== state.lauf) return;
       blase(T("eine_zu_viel"));
       const r = $("beet").lastElementChild;
@@ -475,7 +475,7 @@
     if (teilt()) satz = a.r ? T("richtig_rest", { a: a.a, b: a.b, q: a.q, r: a.r, m: a.b * a.q }) : T("richtig_teilen", { a: a.a, b: a.b, q: a.q });
     else if (state.stufe === "doppelt") {
       satz = T("richtig_doppelt", { n: a.n, m: 2 * a.n });
-      if (2 * a.n <= 10) worte = ["juhu", "wort-" + a.n, "plus", "wort-" + a.n, "ist", "wort-" + 2 * a.n];
+      worte = ["juhu", "wort-" + a.n, "plus", "wort-" + a.n, "ist", (a.n > 5 ? "zahl-" : "wort-") + 2 * a.n];
     } else satz = T("richtig_mal", { k: a.k, n: a.n * a.wert, m: a.k * a.n * a.wert });
     blase(satz);
     const jubel = sprich(satz, worte);

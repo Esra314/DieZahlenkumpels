@@ -1,6 +1,6 @@
 /* Die Zahlenkumpels – Service Worker für Offline-Betrieb.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden. */
-const VERSION = "zk-v41";
+const VERSION = "zk-v45";
 const DATEIEN = [
   "./",
   "./index.html",
@@ -14,7 +14,16 @@ const DATEIEN = [
   "./spiele/gerade.html",
   "./spiele/gaerten.html",
   "./spiele/zehnerfreunde.html",
+  "./spiele/waage.html",
+  "./css/waage.css",
+  "./js/waage.js",
+  "./spiele/ueberzehn.html",
   "./css/basis.css",
+  "./css/ueberzehn.css",
+  "./js/ueberzehn.js",
+  "./spiele/bobo.html",
+  "./css/bobo.css",
+  "./js/bobo.js",
   "./css/obstkorb.css",
   "./css/plusminus.css",
   "./css/markt.css",
@@ -44,6 +53,7 @@ const DATEIEN = [
   "./bilder/logo.png",
   "./bilder/lucas-icon.png",
   "./bilder/figuren/bobo.png",
+  "./bilder/figuren/bobo-mutig.png",
   "./bilder/figuren/bruno.png",
   "./bilder/figuren/lucas.png",
   "./bilder/figuren/lucas-film.png",
