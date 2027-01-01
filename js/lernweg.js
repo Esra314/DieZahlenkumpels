@@ -19,11 +19,13 @@
       ["obstkorb", "mittel", "1 – 5", "zaehlen"],
       ["obstkorb", "schwer", "0 – 9", "zaehlen"],
       ["laufen", "leicht", "1 – 10", "zaehlen"],
+      ["bobo", "leicht", "1 – 6", "blick"],
       ["zug", "leicht", "1 – 5", "reihe"],
       ["zug", "mittel", "0 – 10", "reihe"]
     ],
     klasse1: [
       ["zug", "schwer", "vor und zurück", "reihe"],
+      ["bobo", "mittel", "5 – 10", "blick"],
       ["plusminus", "leicht", "+ bis 5", "plusminus"],
       ["markt", "leicht", "+ bis 5", "plusminus"],
       ["plusminus", "mittel", "+ − bis 10", "plusminus"],
@@ -34,6 +36,7 @@
       ["zehnerfreunde", "schwer", "5 + ? + ? = 10", "zehn"],
       ["gerade", "leicht", "0 – 9", "gerade"],
       ["laufen", "mittel", "1 – 20", "zahlen20"],
+      ["bobo", "schwer", "11 – 20", "blick"],
       ["gerade", "mittel", "10 – 20", "gerade"],
       ["markt", "schwer", "+ bis 20", "plus20"],
       ["ueberzehn", "leicht", "8 + 5", "ueberzehn"],
@@ -42,6 +45,7 @@
     klasse2: [
       ["laufen", "schwer", "1 – 30", "zahlen100"],
       ["laufen", "profi", "1 – 50", "zahlen100"],
+      ["bobo", "profi", "20 – 99", "blick"],
       ["gerade", "schwer", "21 – 99", "gerade"],
       ["zehnerfreunde", "profi", "30 + ? = 100", "hundert"],
       ["ueberzehn", "schwer", "38 + 5", "ueberzehn"],
@@ -69,7 +73,9 @@
     zehnerfreunde: ["f:zahl-7", "+", "?"], "zehnerfreunde-mittel": ["f:zahl-6", "+", "f:zahl-4"],
     "zehnerfreunde-schwer": ["f:zahl-5", "f:zahl-3", "f:zahl-2"], "zehnerfreunde-profi": ["f:zahl-3-ohne", "f:zahl-0", "+", "?"],
     gerade: ["f:zahl-4", "f:zahl-3"], "gerade-mittel": ["f:zahl-1", "f:zahl-2-ohne"], "gerade-schwer": ["f:zahl-8", "f:zahl-7-ohne"],
-    ueberzehn: ["f:lucas", "f:zahl-1", "f:zahl-0"], "ueberzehn-schwer": ["f:lucas", "f:zahl-4", "f:zahl-0"], "ueberzehn-profi": ["f:zahl-3-ohne", "f:zahl-0", "f:zahl-0"]
+    ueberzehn: ["f:lucas", "f:zahl-1", "f:zahl-0"], "ueberzehn-schwer": ["f:lucas", "f:zahl-4", "f:zahl-0"], "ueberzehn-profi": ["f:zahl-3-ohne", "f:zahl-0", "f:zahl-0"],
+    bobo: ["f:bobo", "f:zahl-6"], "bobo-mittel": ["f:bobo", "f:zahl-8"],
+    "bobo-schwer": ["f:bobo", "f:zahl-1", "f:zahl-5-ohne"], "bobo-profi": ["f:bobo", "f:zahl-4", "f:zahl-6"]
   };
 
   function gibtEs(spiel) { return typeof K.t("spiele." + spiel + ".titel") === "string" && K.t("spiele." + spiel + ".titel") !== "spiele." + spiel + ".titel"; }
