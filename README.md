@@ -2,9 +2,9 @@
 
 Almanca çocuk dizisi „Die Zahlenkumpels“ için web sitesi ve matematik oyunları.
 Saf HTML, CSS ve JavaScript. Derleme adımı yok, GitHub Pages'te doğrudan çalışır.
-Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını, kazanılan yıldızları ve son seçilen sınıfı bu cihazda saklar.
+Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan yıldızları bu cihazda saklar.
 
-**Oyunların sırası (`js/lernweg.js`)** – Oyunlar sayfası Vorschule, 1., 2. ve 3. Klasse diye ayrılır, kolaydan zora. Her durak bir oyunun bir seviyesidir. Bütün duraklar açıktır, yıldızı olmayan ilk durak parlar. Yeni oyun eklemek için `WEG` listesine ve `BILDER` listesine yaz; metni `lang/de.json` içinde olunca kendiliğinden görünür.
+**Oyunların sırası (`js/lernweg.js`)** – Oyunlar sayfasında her oyun tek karttır, kolaydan zora sıralıdır (`REIHENFOLGE`). Hepsi açıktır, çocuk kendisi seçer; zorluk seviyesi oyunun içinde seçilir. Yeni oyun eklemek için adını `REIHENFOLGE` listesine, seviyelerini `WEG` listesine, resmini `BILDER` listesine yaz; metni `lang/de.json` içinde olunca kendiliğinden görünür.
 
 ## Klasörler
 
