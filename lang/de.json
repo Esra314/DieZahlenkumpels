@@ -163,7 +163,9 @@
         "plus20": "Plus bis 20",
         "zahlen100": "Große Zahlen",
         "hundert": "Zusammen 100",
-        "schritte": "In Schritten zählen"
+        "schritte": "In Schritten zählen",
+        "ueberzehn": "Über die Zehn",
+        "ueberhundert": "Über die Hundert"
       }
     },
     "plusminus": {
@@ -265,6 +267,28 @@
       "hundert": "Hundert!",
       "ups": "Ups!",
       "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal": "Nochmal",
+      "andere_stufe": "Andere Stufe"
+    },
+    "ueberzehn": {
+      "titel": "Über die Zehn",
+      "beschreibung": "Erst zum Ufer, dann weiter",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "profi": "Profi",
+      "frage": "Wo landet Lucas?",
+      "teile": "Teile die Kette! Zuerst genau bis zum Ufer!",
+      "kette": "Kette teilen",
+      "los": "Los!",
+      "ufer": "{zahl}! Lucas ist am Ufer!",
+      "zu_kurz_1": "Noch 1 Schritt bis zum Ufer!",
+      "zu_kurz": "Noch {n} Schritte bis zum Ufer!",
+      "zu_weit_1": "Das ist 1 Schritt zu weit!",
+      "zu_weit": "Das sind {n} Schritte zu weit!",
+      "nochmal_versuchen": "Versuch es noch mal!",
+      "ups": "Ups!",
+      "geschafft": "Schritt für Schritt!",
       "nochmal": "Nochmal",
       "andere_stufe": "Andere Stufe"
     },
