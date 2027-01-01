@@ -151,15 +151,7 @@
     },
     "auswahl": {
       "titel": "Spiele",
-      "dran": "Los geht’s!",
-      "weiter": "Weiter",
-      "bald": "Hier kommen bald neue Spiele!",
-      "klassen": {
-        "vorschule": "Vorschule",
-        "klasse1": "1. Klasse",
-        "klasse2": "2. Klasse",
-        "klasse3": "3. Klasse"
-      },
+      "andere_spiele": "Andere Spiele",
       "thema": {
         "zaehlen": "Zählen",
         "reihe": "Zahlenreihe",
@@ -244,11 +236,11 @@
     "waage": {
       "titel": "Brunos Waage",
       "beschreibung": "Mach die Waage gerade!",
-      "leicht": "Vorschule",
+      "leicht": "Leicht",
       "leicht_info": "mehr oder weniger?",
-      "mittel": "1. Klasse",
-      "schwer": "2. Klasse",
-      "profi": "3. Klasse",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "profi": "Profi",
       "profi_info": "Gramm und Kilogramm",
       "frage_schwerer": "Welche Seite ist schwerer?",
       "frage": "Mach die Waage gerade!",
