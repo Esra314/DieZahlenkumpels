@@ -19,6 +19,7 @@
       ["obstkorb", "mittel", "1 – 5", "zaehlen"],
       ["obstkorb", "schwer", "0 – 9", "zaehlen"],
       ["laufen", "leicht", "1 – 10", "zaehlen"],
+      ["waage", "leicht", "1 – 10", "vergleichen"],
       ["bobo", "leicht", "1 – 6", "blick"],
       ["zug", "leicht", "1 – 5", "reihe"],
       ["zug", "mittel", "0 – 10", "reihe"],
@@ -26,6 +27,7 @@
     ],
     klasse1: [
       ["zug", "schwer", "vor und zurück", "reihe"],
+      ["waage", "mittel", "7 = 3 + ?", "zerlegen"],
       ["bobo", "mittel", "5 – 10", "blick"],
       ["plusminus", "leicht", "+ bis 5", "plusminus"],
       ["markt", "leicht", "+ bis 5", "plusminus"],
@@ -56,10 +58,12 @@
       ["zug", "schritt5", "5, 10, 15 …", "schritte"],
       ["zug", "schritt3", "3, 6, 9 …", "schritte"],
       ["zug", "schritt4", "4, 8, 12 …", "schritte"],
-      ["landen", "lineal", "0 – 15 cm", "laenge"]
+      ["landen", "lineal", "0 – 15 cm", "laenge"],
+      ["waage", "schwer", "4 · 3 = 6 + ?", "gleich"]
     ],
     klasse3: [
       ["landen", "profi", "0 – 1000", "strahl"],
+      ["waage", "profi", "g und kg", "gewicht"],
       ["ueberzehn", "profi", "296 + 7", "ueberhundert"]
     ]
   };
@@ -80,6 +84,7 @@
     gerade: ["f:zahl-4", "f:zahl-3"], "gerade-mittel": ["f:zahl-1", "f:zahl-2-ohne"], "gerade-schwer": ["f:zahl-8", "f:zahl-7-ohne"],
     landen: ["f:lucas", "f:zahl-7"], "landen-mittel": ["f:lucas", "f:zahl-1-stern", "f:zahl-3"], "landen-schwer": ["f:lucas", "f:zahl-4-stern", "f:zahl-7"],
     "landen-lineal": ["f:lucas", "f:zahl-5", "cm"], "landen-profi": ["f:lucas", "f:zahl-3-ohne", "f:zahl-4", "f:zahl-2-ohne"],
+    waage: ["f:bruno", "o:apfel", "?"], "waage-mittel": ["f:bruno", "f:zahl-7", "="], "waage-schwer": ["f:bruno", "=", "f:zahl-6"], "waage-profi": ["f:bruno", "kg"],
     ueberzehn: ["f:lucas", "f:zahl-1", "f:zahl-0"], "ueberzehn-schwer": ["f:lucas", "f:zahl-4", "f:zahl-0"], "ueberzehn-profi": ["f:zahl-3-ohne", "f:zahl-0", "f:zahl-0"],
     bobo: ["f:bobo", "f:zahl-6"], "bobo-mittel": ["f:bobo", "f:zahl-8"],
     "bobo-schwer": ["f:bobo", "f:zahl-1", "f:zahl-5-ohne"], "bobo-profi": ["f:bobo", "f:zahl-4", "f:zahl-6"]
