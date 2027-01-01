@@ -11,7 +11,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan y
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage), `gaerten.html` (Einmaleins-Gärten), `bauplan.html` (Ziggys Bauplan) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage), `gaerten.html` (Einmaleins-Gärten), `passiert.html` (Was ist passiert?), `bauplan.html` (Ziggys Bauplan) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -91,6 +91,12 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-welcher-bauplan-passt.mp3` | „Welcher Bauplan passt zum Haus?“ |
 | `lucas-was-siehst-du-von-vorne.mp3` | „Was siehst du von vorne?“ |
 | `lucas-welches-netz-wird-ein-wuerfel.mp3` | „Welches Netz wird ein Würfel?“ |
+
+**Was ist passiert? (`spiele/passiert.html`)** – Kumpel sinemasında kısa, sessiz bir film oynar; çocuk filme uyan işlem kartını seçer. Bazı turlarda tersi: işlem verilir, uyan film seçilir. Seviyeler: Leicht (+ ve −, 10'a kadar) · Mittel (·, :, „Wie viele mehr?“, 20'ye kadar + ve −) · Schwer (iki adım: 3 · 4 − 2, para, dakika ve saat). Yanlış kartta o işlemin noktalı resmi görünür, sonra film tekrar oynar; aynı soruda en çok bir yıldız eksilir. Filmde sayı karakterleri oynamaz („Drei gidiyor“ sahnesi „− 3“ sanılmasın diye); Lucas, Bobo, Bruno ve Ziggy oynar. `vorhang.mp3`, `ballon-weg.mp3`, `kasse.mp3`, `tick.mp3` üretildi. 10'a kadar + ve − işlemlerini Lucas kendi kayıtlarıyla okur. „Welcher Film passt?“ kaydı hazır. İsteğe bağlı kayıt (gelince adını `STIMMEN` listesine ekle):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-was-ist-passiert.mp3` | „Was ist passiert? Welche Rechnung passt?“ |
 
 **Brunos Waage (`spiele/waage.html`)** – Bruno teraziyi yükler, „Ach, passt schon!“ der ama terazi eğridir. Çocuk sayı karakterlerini ya da ağırlıkları koyarak dengeler (dokunarak ya da sürükleyerek). Eşittir işareti burada denge demektir: yanlış seçimde tabelada gerçek işaret durur (7 > 3 + 2). Seviyeler: Leicht (hangi taraf ağır, sonra eşitle) · Mittel (7 = 3 + ?, 2 + 6 = 5 + ?) · Schwer (4 · 3 = 6 + ?, 2 · 6 = 3 · ?, 100'e kadar) · Profi (gram ve kilogram). Aynı soruda en çok bir yıldız eksilir. Terazi sesleri `waage-klonk.mp3`, `waage-knarz.mp3`, `waage-ping.mp3` üretildi. Lucas'ın bu oyundaki kayıtları:
 

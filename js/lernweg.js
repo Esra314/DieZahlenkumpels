@@ -47,6 +47,7 @@
       ["markt", "schwer", "+ bis 20", "plus20"],
       ["bauplan", "mittel", "drehen, zählen", "formen"],
       ["ueberzehn", "leicht", "8 + 5", "ueberzehn"],
+      ["passiert", "leicht", "+ und −", "geschichten"],
       ["ueberzehn", "mittel", "13 − 5", "ueberzehn"],
       ["gaerten", "doppelt", "4 + 4", "verdoppeln"]
     ],
@@ -65,6 +66,7 @@
       ["zug", "schritt4", "4, 8, 12 …", "schritte"],
       ["bauplan", "schwer", "wie im Spiegel", "spiegeln"],
       ["landen", "lineal", "0 – 15 cm", "laenge"],
+      ["passiert", "mittel", "mal und geteilt", "geschichten"],
       ["waage", "schwer", "4 · 3 = 6 + ?", "gleich"],
       ["gaerten", "mal", "6 · 4", "einmaleins"],
       ["gaerten", "teilen", "24 : 4", "teilen"]
@@ -75,6 +77,7 @@
       ["kisten", "schwer", "bis 1000", "zahlen1000"],
       ["kisten", "profi", "128 + 45", "schriftlich"],
       ["waage", "profi", "g und kg", "gewicht"],
+      ["passiert", "schwer", "3 · 4 − 2", "geschichten"],
       ["ueberzehn", "profi", "296 + 7", "ueberhundert"],
       ["gaerten", "rest", "23 : 4", "rest"],
       ["gaerten", "gross", "3 · 40", "malgross"]
@@ -102,6 +105,7 @@
     "kisten-schwer": ["f:zahl-2-ohne", "f:zahl-5-ohne", "f:zahl-3-ohne"], "kisten-profi": ["f:zahl-2-ohne", "f:zahl-8", "+", "?"],
     waage: ["f:bruno", "o:apfel", "?"], "waage-mittel": ["f:bruno", "f:zahl-7", "="], "waage-schwer": ["f:bruno", "=", "f:zahl-6"], "waage-profi": ["f:bruno", "kg"],
     ueberzehn: ["f:lucas", "f:zahl-1", "f:zahl-0"], "ueberzehn-schwer": ["f:lucas", "f:zahl-4", "f:zahl-0"], "ueberzehn-profi": ["f:zahl-3-ohne", "f:zahl-0", "f:zahl-0"],
+    passiert: ["f:bobo", "?", "f:ziggy"], "passiert-mittel": ["f:bruno", "?", "f:lucas"], "passiert-schwer": ["f:lucas", "?", "f:ziggy"],
     bobo: ["f:bobo", "f:zahl-6"], "bobo-mittel": ["f:bobo", "f:zahl-8"],
     "bobo-schwer": ["f:bobo", "f:zahl-1", "f:zahl-5-ohne"], "bobo-profi": ["f:bobo", "f:zahl-4", "f:zahl-6"],
     gaerten: ["f:zahl-6", "·", "f:zahl-4"], "gaerten-doppelt": ["f:zahl-4", "+", "f:zahl-4"], "gaerten-teilen": ["o:erdbeere", ":", "f:zahl-4"],
