@@ -1,0 +1,174 @@
+/* Spiel: Lucas' Turmuhr (gemeinsame Teile in spiel.css) */
+#spiel { --nacht: 0; --abend: 0; --morgen: 0; background: #a9dcf5; overflow: hidden; }
+
+/* ---------- Himmel, Sonne, Mond, Dorf ---------- */
+.himmel, .himmel > i, .funkel, .dorf { position: absolute; inset: 0; }
+.himmel { isolation: isolate; background: linear-gradient(#9fd8f6, #e4f5fb 70%); }
+.himmel > i { transition: opacity 1.6s; }
+.h-morgen { background: linear-gradient(#ffd9b0, #ffeecb 70%); opacity: var(--morgen); }
+.h-abend { background: linear-gradient(#f08a78, #ffd08a 65%); opacity: var(--abend); }
+.h-nacht { z-index: 1; background: linear-gradient(#141c4a, #46509a 75%); opacity: var(--nacht); }
+.funkel { z-index: 1; opacity: var(--nacht); transition: opacity 1.6s;
+  background: radial-gradient(circle, #fff 0 2px, transparent 3px) 20px 30px / 170px 130px, radial-gradient(circle, #ffe98a 0 2.5px, transparent 3.5px) 90px 80px / 230px 190px, radial-gradient(circle, #fff 0 1.5px, transparent 2.5px) 140px 10px / 110px 150px; }
+.gestirn { position: absolute; z-index: 2; width: 15vh; height: 15vh; margin: -7vh 0 0 -7vh; border-radius: 50%; transition: left 1.6s ease-in-out, top 1.6s ease-in-out, opacity 1.2s; }
+.sonne { background: #ffd93c; border: 5px solid #f2a93a; box-shadow: 0 0 0 1.6vh rgba(255,233,130,.5), 0 0 0 3.4vh rgba(255,240,170,.35); left: 4%; top: 50%; }
+.mond { left: 51%; background: radial-gradient(circle at 30% 34%, #f3dc8a 0 9%, transparent 10%), radial-gradient(circle at 62% 62%, #f3dc8a 0 13%, transparent 14%), #fff0b0; border: 5px solid #e8cf78; box-shadow: 0 0 40px 8px rgba(255,240,176,.5); }
+.wolken { position: absolute; inset: 0; z-index: 2; opacity: calc(1 - var(--nacht) * .75); transition: opacity 1.6s; }
+.wolken i { position: absolute; left: -26vh; width: 22vh; height: 6.5vh; border-radius: 6vh; background: #fff; animation: ziehen 70s linear infinite; }
+.wolken i::before { content: ""; position: absolute; left: 22%; bottom: 35%; width: 45%; height: 150%; border-radius: 50%; background: #fff; }
+.wolken i:nth-child(1) { top: 13vh; animation-delay: -12s; } .wolken i:nth-child(2) { top: 26vh; animation-delay: -38s; scale: .7; } .wolken i:nth-child(3) { top: 8vh; animation-delay: -58s; scale: .85; }
+@keyframes ziehen { to { transform: translateX(calc(100vw + 50vh)); } }
+.dorf { background: url("../hintergruende/dorf-ohne-himmel.webp") center bottom / cover no-repeat; transition: filter 1.6s;
+  filter: brightness(calc(1 - var(--nacht) * .52)) saturate(calc(1 - var(--nacht) * .3)) sepia(calc(var(--abend) * .22)); }
+
+/* ---------- Turm ---------- */
+.turm { position: absolute; left: 2vw; width: 44vw; top: 0; bottom: 0; z-index: 5; }
+.turm svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#uhr-flaeche { cursor: pointer; touch-action: none; outline: none; }
+#uhr-flaeche:focus-visible { stroke: #fff; stroke-width: 8; }
+.minutenring, .ring24 { font-family: var(--titel); text-anchor: middle; display: none; }
+.minutenring { font-size: 28px; } .ring24 { font-size: 23px; }
+#spiel[data-stufe="minuten"] .minutenring, #spiel[data-stufe="dauer"] .minutenring { display: block; }
+#spiel[data-stufe="minuten"] .ring24, #spiel[data-stufe="dauer"] .ring24 { display: block; }
+.zeiger { pointer-events: none; }
+.zeiger.fest > path { stroke: #fff; stroke-width: 9; paint-order: stroke; filter: drop-shadow(0 0 5px #222); }
+.geist { opacity: 0; transition: opacity .3s; pointer-events: none; }
+.geist path { fill-opacity: .35; stroke-dasharray: 9 8; stroke-opacity: .7; }
+.uhr.mit-geist .geist { opacity: 1; animation: pulsieren 1.1s ease-in-out infinite; }
+.uhr.lockt .zeiger.kurz path, .uhr.lockt .zeiger.lang path { animation: locken .65s ease-in-out 4; }
+#spiel[data-stufe="voll"] .uhr.lockt .zeiger.lang path { animation: none; }
+.ziffer.ruft { animation: ziffer .55s ease-in-out 4; }
+.zahnrad { animation: dreht 5s linear infinite; animation-play-state: paused; } .zahnrad.li { animation-direction: reverse; animation-duration: 4s; }
+#spiel.laeuft .zahnrad { animation-play-state: running; }
+.glocke { transform-box: fill-box; transform-origin: 50% 0; } .glocke.schwingt { animation: laeuten .5s ease-out; }
+.schlagzahl { position: absolute; z-index: 6; left: 50%; top: 14%; width: 13vh; height: 13vh; margin-left: 12vh; pointer-events: none; }
+.schlagzahl .zahlfigur { width: 100%; height: 100%; animation: popEinfach .3s ease-out; filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #fff); }
+
+/* ---------- Zahlen als Figuren ---------- */
+.zahlfigur { display: inline-flex; align-items: flex-end; justify-content: center; height: 1.7em; flex: none; }
+.zahlfigur img { height: 100%; width: auto; display: block; }
+.zahlfigur.zweistellig img + img { margin-left: -.22em; }
+
+/* ---------- Rechte Seite: Lucas, Szene, Schild, Aktion ---------- */
+#spiel .erzaehler { left: 47vw; right: 2vw; top: 98px; height: 21vh; z-index: 10; }
+#spiel .auftrag-text { font-size: clamp(1.15rem, 2.2vw, 1.75rem); }
+.tafel { position: absolute; z-index: 8; left: 48vw; right: 2.5vw; top: calc(98px + 23vh); bottom: 2.5vh; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; grid-template-areas: "szene szene" "schild aktion"; gap: 1.6vh 1.4vw; align-items: center; justify-items: center; }
+.szene { grid-area: szene; height: 100%; max-width: 100%; aspect-ratio: 4 / 3; border: 6px solid var(--dunkel); border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 5px #fff, 0 9px 0 5px var(--dunkel); background: #fff; }
+.szene-bild { width: 100%; height: 100%; display: block; }
+.szene.kommt { animation: szeneKommt .5s ease-out; }
+.zeitschild { grid-area: schild; min-height: 13vh; display: flex; align-items: center; justify-content: center; gap: .28em; padding: .1em .55em; background: #fff; border: 5px solid var(--dunkel); border-radius: 24px; box-shadow: 0 6px 0 var(--dunkel);
+  font-family: var(--titel); font-size: clamp(1.4rem, min(3.4vw, 6.4vh), 3rem); white-space: nowrap; }
+.zeitschild:empty { display: none; }
+.aktion { grid-area: aktion; }
+#fertig { --knopf: max(72px, 13vh); }
+#spiel[data-art="lesen"] #fertig, #spiel[data-art="gelesen"] #fertig, #spiel[data-art="minuten"] #fertig { display: none; }
+#spiel[data-art="stellen"] .antworten, #spiel[data-art="ende"] .antworten, #spiel[data-art="anfang"] .antworten, #spiel[data-art="gelesen"] .antworten { display: none; }
+#spiel[data-art="lesen"] .tafel, #spiel[data-art="minuten"] .tafel { grid-template: minmax(0, 1fr) auto auto / 1fr; grid-template-areas: "szene" "schild" "aktion"; }
+#spiel[data-art="gelesen"] .aktion { display: none; }
+.antworten { display: flex; gap: 12px; justify-content: center; flex-wrap: nowrap; }
+.antwort { background: #fff; border-radius: 22px; padding: .15em .45em; min-height: max(72px, 12vh); font-size: clamp(1.1rem, min(2.1vw, 4.4vh), 2rem); gap: .22em; white-space: nowrap; }
+#spiel[data-stufe="halb"] .antwort { flex-direction: column; gap: 0; line-height: 1.1; padding: .3em .7em; } #spiel[data-stufe="halb"] .antwort .zahlfigur { height: 1.9em; }
+.antwort small { font-size: .8em; }
+.antwort.richtig { background: #c9f2b4; animation: huepfen .5s ease-out 2; }
+.antwort.falsch { opacity: .45; animation: wackelnNein .3s 2; }
+.digital { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-weight: 700; background: #26324a; color: #9dffb0; border-radius: .25em; padding: .1em .34em; line-height: 1.25; letter-spacing: .02em; }
+.digital .frage { font-family: var(--titel); font-weight: 400; color: #ffe66b; padding: 0 .75em; }
+.spanne { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; } .spanne small { font-size: .62em; } .spanne svg { width: 1.9em; height: .62em; }
+
+/* Szene lebt, sobald die Uhr stimmt */
+.sz-lucas, .sz-ball, .sz-stift, .sz-pinsel, .sz-schaukel, .sz-gaehn { transform-box: fill-box; transform-origin: 50% 100%; }
+.sz-dampf { animation: dampfen 2.2s ease-in-out infinite; } .sz-zzz text { animation: pulsieren 1.8s ease-in-out infinite; } .sz-zzz text:nth-child(2) { animation-delay: .3s; } .sz-zzz text:nth-child(3) { animation-delay: .6s; }
+.lebt .sz-lucas { animation: wippen .55s ease-in-out infinite; }
+.lebt .sz-ball { animation: schuss 1.1s ease-in forwards; }
+.lebt .sz-stift, .lebt .sz-pinsel { animation: schreiben .3s ease-in-out infinite alternate; }
+.lebt .sz-schaukel { transform-origin: 50% 0; animation: laeuten .9s ease-in-out infinite; }
+.lebt .sz-blasen { animation: steigen 1.5s ease-out infinite; }
+.lebt .sz-gaehn { animation: pulsieren .4s infinite; }
+.szene.lebt { box-shadow: 0 0 0 6px var(--sonne), 0 9px 0 6px var(--dunkel); }
+
+/* ---------- Vorschule: Tagesplan ---------- */
+.tagesplan { display: none; position: absolute; z-index: 8; left: 3vw; right: 3vw; top: calc(98px + 21vh); bottom: 3vh; flex-direction: column; justify-content: space-around; gap: 2vh; }
+#spiel[data-stufe="tag"] .tagesplan { display: flex; } #spiel[data-stufe="tag"] .turm, #spiel[data-stufe="tag"] .tafel { display: none; }
+#spiel[data-stufe="tag"] .erzaehler { left: 96px; right: 250px; top: 3vh; height: 24vh; }
+.plaetze, .karten { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); justify-content: center; margin: 0 auto; }
+.plaetze { width: min(100%, calc(var(--n) * 38vh)); gap: 1.6vw; padding: 1.6vh 1.6vw; border: 5px solid var(--dunkel); border-radius: 28px; box-shadow: 0 7px 0 var(--dunkel); background: linear-gradient(90deg, #ffe0b0, #bfe9fb 32%, #bfe9fb 55%, #f8b08a 78%, #4a5296); }
+.karten { width: min(100%, calc(var(--n) * 42vh)); gap: 2vw; }
+.platz { position: relative; } .platz-bild { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; border: 4px dashed var(--dunkel); border-radius: 20px; background: rgba(255,255,255,.6); overflow: hidden; }
+.platz-bild b { font-size: clamp(.9rem, 2vw, 1.6rem); letter-spacing: 3px; opacity: .5; }
+.platz.dran .platz-bild { background: #fffbd8; animation: rufen 1.2s ease-in-out infinite; } .platz.dran b { opacity: 1; }
+.platz.voll .platz-bild { border-style: solid; animation: popEinfach .35s ease-out; }
+.platz.lebt { transform: scale(1.09); z-index: 3; } .platz { transition: transform .25s; } .platz.lebt .platz-bild { box-shadow: 0 0 0 6px var(--sonne); }
+.platz .mini-uhr { position: absolute; right: -8px; bottom: -12px; width: 38%; filter: drop-shadow(0 3px 0 rgba(0,0,0,.3)); animation: popEinfach .4s .15s ease-out backwards; }
+.karte-szene { padding: 0; aspect-ratio: 4 / 3; border: 5px solid var(--dunkel); border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 7px 0 var(--dunkel); cursor: grab; touch-action: none; animation: hereinKarte .45s ease-out var(--warte, 0s) backwards; }
+.karte-szene svg { pointer-events: none; }
+.karte-szene.zieht { cursor: grabbing; z-index: 30; position: relative; box-shadow: 0 16px 14px rgba(0,0,0,.3); animation: none; }
+.karte-szene.gelegt { visibility: hidden; } .karte-szene.nein { animation: wackelnNein .3s 2; }
+.karte-szene.tipp { animation: rufen 1.1s ease-in-out infinite; }
+
+/* ---------- Ziggy, Start, Ende ---------- */
+#spiel .ziggy { height: 32vh; left: auto; right: 1vw; bottom: 2vh; transform: translateX(130%) rotate(15deg); } #spiel .ziggy.da { transform: none; }
+#start.bildschirm { gap: 1.6vh; background: url("../hintergruende/dorf.jpg") center / cover; }
+#ende.bildschirm { background: linear-gradient(#141c4a, #56609f); }
+.start-kopf { display: flex; align-items: flex-end; justify-content: center; gap: 2vw; height: 32vh; }
+.start-lucas { height: 86%; animation: wackeln 2.4s ease-in-out infinite; } .start-ziggy { height: 72%; animation: wackeln 2.8s ease-in-out infinite; }
+.start-uhr { height: 100%; aspect-ratio: 1; filter: drop-shadow(0 6px 0 rgba(0,0,0,.25)); } .start-uhr svg { width: 100%; height: 100%; animation: none; }
+#start .stufen { gap: 14px; flex-wrap: nowrap; }
+#start .knopf.stufe { min-width: 0; flex: 1 1 0; padding: .45em .7em .5em; font-size: clamp(1.1rem, 2vw, 1.6rem); white-space: nowrap; }
+#start .stufe-sterne svg { width: clamp(15px, 2vw, 22px); height: clamp(15px, 2vw, 22px); }
+.stufe[data-stufe="tag"] { background: #cfeefd; } .stufe[data-stufe="voll"] { background: #d9f5c8; } .stufe[data-stufe="halb"] { background: var(--sonne); } .stufe[data-stufe="minuten"] { background: #ffe0a8; } .stufe[data-stufe="dauer"] { background: #ffd2c2; }
+.ende-szene { height: 42vh; aspect-ratio: 4 / 3; border: 6px solid var(--dunkel); border-radius: 28px; overflow: hidden; box-shadow: 0 8px 0 var(--dunkel); }
+
+@keyframes dreht { to { transform: rotate(360deg); } }
+@keyframes laeuten { 0%,100% { transform: rotate(0); } 25% { transform: rotate(16deg); } 65% { transform: rotate(-13deg); } }
+@keyframes pulsieren { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+@keyframes locken { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes ziffer { 0%,100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes szeneKommt { 0% { transform: scale(.7) rotate(-3deg); opacity: 0; } 70% { transform: scale(1.03); } 100% { transform: none; opacity: 1; } }
+@keyframes dampfen { 0%,100% { opacity: .3; transform: translateY(3px); } 50% { opacity: 1; transform: translateY(-3px); } }
+@keyframes wippen { 0%,100% { transform: none; } 50% { transform: translateY(-3%) scaleY(1.02); } }
+@keyframes schuss { 0% { transform: none; } 55% { transform: translate(78px,-92px) rotate(400deg) scale(.7); } 75%,100% { transform: translate(78px,-46px) rotate(520deg) scale(.7); } }
+@keyframes schreiben { from { transform: rotate(-4deg); } to { transform: translate(-5%, 2%) rotate(5deg); } }
+@keyframes steigen { from { transform: none; opacity: 1; } to { transform: translateY(-46px); opacity: 0; } }
+@keyframes rufen { 0%,100% { box-shadow: 0 0 0 0 var(--sonne); } 50% { box-shadow: 0 0 0 9px var(--sonne); } }
+@keyframes hereinKarte { 0% { transform: translateY(60vh) rotate(8deg); } 75% { transform: translateY(-8px); } 100% { transform: none; } }
+
+@media (orientation: portrait) {
+  .dorf { background-size: auto 78%; }
+  .gestirn { width: 10vh; height: 10vh; margin: -5vh 0 0 -5vh; }
+  .gestirn.mond { left: 90%; margin-top: 12vh; }
+  #spiel .erzaehler, #spiel[data-stufe="tag"] .erzaehler { left: 2vw; right: 2vw; top: 92px; height: 14vh; }
+  #spiel .auftrag-text { font-size: clamp(1.05rem, 4.4vw, 1.9rem); }
+  .turm { left: 2vw; width: 96vw; top: calc(96px + 14vh); bottom: 34vh; }
+  .schlagzahl { width: 9vh; height: 9vh; margin-left: 9vh; top: 2%; }
+  .tafel { left: 3vw; right: 3vw; top: auto; bottom: 2vh; height: 31vh; }
+  .zeitschild { min-height: 11vh; font-size: clamp(1.3rem, min(7vw, 4.6vh), 3.2rem); }
+  #fertig { --knopf: max(72px, 11vh); }
+  #spiel[data-stufe="dauer"] .zeitschild { font-size: clamp(1rem, 5vw, 2.4rem); min-height: 9vh; }
+  .antwort { min-height: max(66px, 8.5vh); font-size: clamp(.95rem, 4vw, 2.1rem); }
+  .antworten { gap: 8px; }
+  #spiel[data-stufe="halb"] .antwort { padding: .25em .5em; }
+  #spiel[data-art="minuten"] .tafel { gap: 1.2vh; }
+  #spiel[data-art="minuten"] .zeitschild { min-height: 6vh; }
+  #spiel .ziggy { height: 20vh; }
+  .tagesplan { top: calc(98px + 16vh); }
+  .plaetze { width: 100%; gap: 2vw; } .platz-bild { aspect-ratio: 1; border-width: 3px; border-radius: 14px; }
+  .karten { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4vh 4vw; width: min(100%, 62vh); }
+  .start-kopf { height: min(24vh, 40vw); }
+  #start .stufen { flex-wrap: wrap; max-width: 640px; gap: 12px; }
+  #start .knopf.stufe { flex: 1 1 42%; font-size: clamp(1.1rem, 4.6vw, 1.7rem); padding: .3em .3em .4em; }
+  .ende-szene { height: auto; width: min(86vw, 52vh); }
+}
+/* Handy quer */
+@media (orientation: landscape) and (max-height: 520px) {
+  #spiel .erzaehler { top: 88px; right: 12px; height: 58px; } #spiel .sprechblase { padding: 2px 12px; border-width: 4px; margin-top: 0; } #spiel .auftrag-text { font-size: .98rem; }
+  #spiel .erzaehler::before { display: none; } #spiel .sprechblase::after { top: 14px; } .lucas-buehne { border-width: 3px; border-radius: 14px; flex: none; }
+  #spiel[data-stufe="tag"] .erzaehler { height: 84px; top: 4px; right: 226px; }
+  #spiel .nochmal-hoeren { width: 40px; height: 40px; }
+  .turm { left: 84px; width: calc(46vw - 84px); }
+  .tafel { top: 154px; gap: 8px; } #fertig { --knopf: 68px; } .zeitschild { min-height: 60px; }
+  #spiel[data-art="lesen"] .tafel, #spiel[data-art="minuten"] .tafel { gap: 8px; } .antwort { min-height: 64px; font-size: 1.05rem; } #spiel[data-art="minuten"] .zeitschild { min-height: 0; font-size: 1.1rem; }
+  .tagesplan { top: 100px; bottom: 10px; gap: 8px; } .plaetze { width: min(100%, calc(var(--n) * 21vh)); width: calc(var(--n) * 40vh); padding: 8px 14px; } .karten { width: calc(var(--n) * 42vh); gap: 14px; }
+  #start { padding: 8px 16px; gap: 6px; } #start .start-kopf { height: 26vh; margin-top: 4px; } #start .knopf.stufe { font-size: 1rem; } #start .knopf.stufe small { font-size: .8rem; }
+  #start .stufe-sterne svg { width: 14px; height: 14px; }
+  #ende { padding: 84px 16px 8px; gap: 6px; } .ende-szene { height: 30vh; } #ende .ende-sterne svg { width: 40px; height: 40px; }
+}

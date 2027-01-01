@@ -11,7 +11,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan y
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage), `gaerten.html` (Einmaleins-Gärten), `passiert.html` (Was ist passiert?), `bauplan.html` (Ziggys Bauplan) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage), `gaerten.html` (Einmaleins-Gärten), `passiert.html` (Was ist passiert?), `bauplan.html` (Ziggys Bauplan), `turmuhr.html` (Lucas’ Turmuhr) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -292,3 +292,21 @@ Tarayıcı sesi kullanılmaz. Kaydı olmayan cümle sadece balonda yazar. Yeni k
 | `lucas-verteile-gerecht.mp3` | „Verteile gerecht!“ | eksik, isteğe bağlı |
 
 `samen.mp3`, `regen.mp3`, `wachsen.mp3` ve `ziggy-kichern.mp3` kodla üretildi, süreleri animasyonlara göre ayarlı.
+
+## Lucas’ Turmuhr
+
+Köy meydanındaki kule saati durmuş. Çocuk Lucas'ın bir gününü yaşar ve her sahnede saati ayarlar; sonra saat yürür, çan doğru sayıda çalar.
+Vorschule: günün sırası. 1. Klasse: tam saatler. 2. Klasse: halb / Viertel ve 24 saatlik dakikalar. 3. Klasse: süre (bitiş, kaç dakika, başlangıç).
+Sahneler `js/turmuhr-szenen.js` içinde çizilir, Lucas her zaman hazır resimdir. `turm-*.mp3` ve `szene-*.mp3` kodla üretildi. `hintergruende/dorf-ohne-himmel.webp`, `dorf.jpg` resminin gökyüzü çıkarılmış hâlidir.
+
+Tarayıcı sesi kullanılmaz. Eksik Lucas kayıtları (gelince adı `js/kumpels.js` içindeki `STIMMEN` listesine eklenir, oyun kendiliğinden kullanır):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-stell-die-uhr.mp3` | „Stell die Uhr!“ |
+| `lucas-wie-spaet.mp3` | „Wie spät ist es?“ |
+| `lucas-was-zuerst.mp3` | „Was macht Lucas zuerst?“ |
+| `lucas-uhr.mp3` | „Uhr“ („sieben“ + „Uhr“) |
+| `lucas-halb.mp3`, `lucas-viertel-nach.mp3`, `lucas-viertel-vor.mp3` | „halb“, „Viertel nach“, „Viertel vor“ (+ „acht“) |
+| `lucas-wort-11.mp3`, `lucas-wort-12.mp3` | „elf“, „zwölf“ (sakin, „halb zwölf“ için; tam saatte `lucas-zahl-11/12` kullanılır) |
+| `lucas-wann-fertig.mp3`, `lucas-wie-viele-minuten.mp3`, `lucas-wann-angefangen.mp3` | „Wann ist er fertig?“, „Wie viele Minuten sind das?“, „Wann hat er angefangen?“ |

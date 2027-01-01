@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Lucas’ Turmuhr – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/turmuhr.css">
+</head>
+<body data-musik="musik-dorf.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <div class="start-kopf">
+      <img class="start-lucas" src="../bilder/figuren/lucas-film.png" alt="">
+      <div id="start-uhr" class="start-uhr" aria-hidden="true"></div>
+      <img class="start-ziggy" src="../bilder/figuren/ziggy.png" alt="">
+    </div>
+    <h1 class="titel" data-text="spiele.turmuhr.titel">Lucas’ Turmuhr</h1>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="tag"><span data-text="spiele.turmuhr.tag">Mein Tag</span><small data-text="spiele.turmuhr.tag_umfang">morgens – abends</small></button>
+      <button class="knopf stufe" data-stufe="voll"><span data-text="spiele.turmuhr.voll">Volle Stunden</span><small>7 Uhr</small></button>
+      <button class="knopf stufe" data-stufe="halb"><span data-text="spiele.turmuhr.halb">Halb und Viertel</span><small>halb 8</small></button>
+      <button class="knopf stufe" data-stufe="minuten"><span data-text="spiele.turmuhr.minuten">Minuten</span><small>16:25</small></button>
+      <button class="knopf stufe" data-stufe="dauer"><span data-text="spiele.turmuhr.dauer">Wie lange?</span><small>15:40 → 16:15</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <!-- Himmel und Dorf: die Sonne wandert mit der Uhrzeit -->
+    <div class="himmel" aria-hidden="true">
+      <i class="h-nacht"></i><i class="h-abend"></i><i class="h-morgen"></i>
+      <div class="funkel"></div>
+      <div id="sonne" class="gestirn sonne"></div><div id="mond" class="gestirn mond"></div>
+      <div class="wolken"><i></i><i></i><i></i></div>
+    </div>
+    <div class="dorf" aria-hidden="true"></div>
+
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas-film.png" alt="Lucas">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text"></span>
+        <span class="nochmal-hoeren" aria-label="Nochmal hören"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </div>
+    </div>
+
+    <!-- Turm mit Uhr (js/turmuhr.js zeichnet ihn) -->
+    <div id="turm" class="turm"></div>
+
+    <!-- Szene aus Lucas' Tag, Zeitschild, Knopf oder Antworten -->
+    <div class="tafel">
+      <div id="szene" class="szene"></div>
+      <div id="schild" class="zeitschild"></div>
+      <div class="aktion">
+        <button id="fertig" class="knopf gruen rund" aria-label="Fertig"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M4 13l5 5L20 6"/></svg></button>
+        <div id="antworten" class="antworten"></div>
+      </div>
+    </div>
+
+    <!-- Vorschule: Bilder in die Reihenfolge des Tages bringen -->
+    <div class="tagesplan">
+      <div id="plaetze" class="plaetze"></div>
+      <div id="karten" class="karten"></div>
+    </div>
+
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div class="blase" data-text="spiele.turmuhr.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <div id="ende-szene" class="ende-szene"></div>
+    <h2 class="titel" data-text="spiele.turmuhr.geschafft">Geschafft! Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.turmuhr.nochmal_spielen">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.turmuhr.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/turmuhr-szenen.js"></script>
+  <script src="../js/turmuhr.js"></script>
+</body>
+</html>
