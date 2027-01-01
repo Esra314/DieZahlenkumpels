@@ -11,7 +11,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan y
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -211,3 +211,23 @@ Bu oyunda tarayıcı sesi hiç kullanılmaz, sadece Lucas'ın kendi kayıtları 
 | `lucas-zahl-0.mp3` | „Null!“ (`lucas-richtig-0.mp3` içinden kesildi) |
 | `zug-tuten.mp3`, `zug-fahrt.mp3` | kodla üretilen tren düdüğü ve tren sesi |
 | `video/zug-geschafft.mp4` | oyun sonu: intro videosundan kısa sessiz sahne |
+
+## Zehner-Kisten (`spiele/kisten.html`)
+
+Ziggy meyveleri döker. Çocuk her 10 meyveyi bir kasaya, 10 kasayı bir kamyona koyar (dokunarak ya da parmağını üstlerinden geçirerek), kalanı tek kalır. Sonra sayıyı karakterlerle yazar. Yanlış yazarsa ceza yok: yazdığı sayının kaç kasa, kaç tane demek olduğu, gerçek miktarın yanında gösterilir (43 ≠ 34).
+
+| Seviye | İçerik |
+|---|---|
+| Leicht | 1. Klasse, 11–20, hepsi tek tek |
+| Mittel | 2. Klasse, 100'e kadar, bazı kasalar hazır, bir tur birlikleri 0 olan sayı |
+| Schwer | 3. Klasse, 1000'e kadar, kamyonla, bir tur onlukları 0, bir tur birlikleri 0 |
+| Profi | 3. Klasse, alt alta toplama ve elde: kasa dolunca „1“ sola geçer |
+
+Bu oyunda tarayıcı sesi kullanılmaz. Kaydı olmayan cümle sadece konuşma balonunda yazar. Yeni kayıt gelince dosyayı `sounds/stimmen/` içine koy ve adını `js/kumpels.js` içindeki `STIMMEN` listesine ekle:
+
+| Dosya | Cümle | Durum |
+|---|---|---|
+| `lucas-pack-zehn-ein.mp3` | „Pack immer zehn in eine Kiste!“ | var |
+| `lucas-welche-zahl.mp3` | „Welche Zahl ist das?“ | eksik, isteğe bağlı |
+
+`kiste-zu.mp3`, `lkw-faehrt.mp3` ve `obst-purzelt.mp3` kodla üretildi, süreleri animasyonlara göre ayarlı. `zahl-0-stern.png`, 101 ya da 307 gibi asal sayılardaki yıldızlı Null.
