@@ -11,7 +11,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan y
 | Klasör | İçerik |
 |---|---|
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
-| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage), `gaerten.html` (Einmaleins-Gärten), `turmuhr.html` (Lucas’ Turmuhr) |
+| `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage), `gaerten.html` (Einmaleins-Gärten), `passiert.html` (Was ist passiert?), `turmuhr.html` (Lucas’ Turmuhr) |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -75,6 +75,12 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-gerade-oder-ungerade.mp3` | „Gerade oder ungerade?“ |
 | `lucas-gerade.mp3` | „gerade!“ (cümle sonu: „vier“ + „ist“ + „gerade!“) |
 | `lucas-ungerade.mp3` | „ungerade!“ |
+
+**Was ist passiert? (`spiele/passiert.html`)** – Kumpel sinemasında kısa, sessiz bir film oynar; çocuk filme uyan işlem kartını seçer. Bazı turlarda tersi: işlem verilir, uyan film seçilir. Seviyeler: Leicht (+ ve −, 10'a kadar) · Mittel (·, :, „Wie viele mehr?“, 20'ye kadar + ve −) · Schwer (iki adım: 3 · 4 − 2, para, dakika ve saat). Yanlış kartta o işlemin noktalı resmi görünür, sonra film tekrar oynar; aynı soruda en çok bir yıldız eksilir. Filmde sayı karakterleri oynamaz („Drei gidiyor“ sahnesi „− 3“ sanılmasın diye); Lucas, Bobo, Bruno ve Ziggy oynar. `vorhang.mp3`, `ballon-weg.mp3`, `kasse.mp3`, `tick.mp3` üretildi. 10'a kadar + ve − işlemlerini Lucas kendi kayıtlarıyla okur. „Welcher Film passt?“ kaydı hazır. İsteğe bağlı kayıt (gelince adını `STIMMEN` listesine ekle):
+
+| Dosya | Cümle |
+|---|---|
+| `lucas-was-ist-passiert.mp3` | „Was ist passiert? Welche Rechnung passt?“ |
 
 **Brunos Waage (`spiele/waage.html`)** – Bruno teraziyi yükler, „Ach, passt schon!“ der ama terazi eğridir. Çocuk sayı karakterlerini ya da ağırlıkları koyarak dengeler (dokunarak ya da sürükleyerek). Eşittir işareti burada denge demektir: yanlış seçimde tabelada gerçek işaret durur (7 > 3 + 2). Seviyeler: Leicht (hangi taraf ağır, sonra eşitle) · Mittel (7 = 3 + ?, 2 + 6 = 5 + ?) · Schwer (4 · 3 = 6 + ?, 2 · 6 = 3 · ?, 100'e kadar) · Profi (gram ve kilogram). Aynı soruda en çok bir yıldız eksilir. Terazi sesleri `waage-klonk.mp3`, `waage-knarz.mp3`, `waage-ping.mp3` üretildi. Lucas'ın bu oyundaki kayıtları:
 
@@ -229,6 +235,22 @@ Tarayıcı sesi kullanılmaz. Eksik Lucas kayıtları (gelince adı `js/kumpels.
 | `lucas-halb.mp3`, `lucas-viertel-nach.mp3`, `lucas-viertel-vor.mp3` | „halb“, „Viertel nach“, „Viertel vor“ (+ „acht“) |
 | `lucas-wort-11.mp3`, `lucas-wort-12.mp3` | „elf“, „zwölf“ (sakin, „halb zwölf“ için; tam saatte `lucas-zahl-11/12` kullanılır) |
 | `lucas-wann-fertig.mp3`, `lucas-wie-viele-minuten.mp3`, `lucas-wann-angefangen.mp3` | „Wann ist er fertig?“, „Wie viele Minuten sind das?“, „Wann hat er angefangen?“ |
+## Wo landet Lucas?
+
+Sayı doğrusunda tahmin oyunu (`spiele/landen.html`, `js/landen.js`, `css/landen.css`). Lucas paraşütle süzülür, çocuk onu aranan sayının yerine kaydırıp „Landen!“ düğmesine basar. Sonra çizgiler doğru yeri gösterir.
+
+| Seviye | Aralık | Doğru sayılan uzaklık |
+|---|---|---|
+| Leicht (Vorschule) | 0–10, çizgiden çizgiye | tam yeri |
+| Mittel (1. sınıf) | 0–20 | en fazla 1 |
+| Schwer (2. sınıf) | 0–100 | en fazla 5 |
+| Lineal (2. sınıf) | 0–15 cm, bant bazen 0'dan başlamaz | tam yeri |
+| Profi (3. sınıf) | 0–1000: önce kabaca (50), sonra büyüteçle o yüzlükte (5) | |
+
+Yanlışta indiği yerin gerçek sayısı görünür, her denemede yeni çizgi ve sayılar gelir, üç yanlıştan sonra doğru yer parlar. İlk denemede çok yakınsa altın paraşüt.
+Tarayıcı sesi kullanılmaz. 20'ye kadar sayıları Lucas söyler; daha büyükleri `lucas-zahl-21.mp3` gibi kayıtlar gelince (`STIMMEN` listesine eklenince) kendiliğinden söylenir.
+`schirm-auf`, `segeln`, `landung`, `strich`, `lupe`, `volltreffer` sesleri kodla üretildi.
+
 ## Zehner-Kisten (`spiele/kisten.html`)
 
 Ziggy meyveleri döker. Çocuk her 10 meyveyi bir kasaya, 10 kasayı bir kamyona koyar (dokunarak ya da parmağını üstlerinden geçirerek), kalanı tek kalır. Sonra sayıyı karakterlerle yazar. Yanlış yazarsa ceza yok: yazdığı sayının kaç kasa, kaç tane demek olduğu, gerçek miktarın yanında gösterilir (43 ≠ 34).

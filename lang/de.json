@@ -169,6 +169,9 @@
         "tag": "Mein Tag",
         "uhr": "Uhrzeit",
         "dauer": "Wie lange?",
+        "strahl": "Zahlenstrahl",
+        "laenge": "Längen messen",
+        "geschichten": "Rechengeschichten",
         "vergleichen": "Mehr, weniger, gleich",
         "zerlegen": "Zahlen zerlegen",
         "gleich": "Mal und gleich",
@@ -261,6 +264,29 @@
       "schritt3": "3er",
       "schritt4": "4er",
       "schritt5": "5er"
+    },
+    "passiert": {
+      "titel": "Was ist passiert?",
+      "beschreibung": "Welche Rechnung passt zum Film?",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "schau": "Schau genau hin!",
+      "welche_rechnung": "Was ist passiert? Welche Rechnung passt?",
+      "welcher_film": "Welcher Film passt?",
+      "wie_viele_mehr": "Wie viele mehr hat Bruno?",
+      "wie_viel_geld": "Wie viel Geld bekommt Lucas zurück?",
+      "wie_viele_minuten": "Wie viele Minuten sind das zusammen?",
+      "wie_viele_stunden": "Wie viele Stunden sind das?",
+      "ja_richtig": "Ja, richtig!",
+      "schau_nochmal": "Schau nochmal genau hin!",
+      "passt_schon": "Ach, passt schon!",
+      "nochmal_sehen": "Film nochmal ansehen",
+      "film_nr": "Film {n}",
+      "ups": "Ups!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal": "Nochmal",
+      "andere_stufe": "Andere Stufe"
     },
     "waage": {
       "titel": "Brunos Waage",
@@ -505,6 +531,23 @@
       "hilfe_lesen": "Schau zuerst auf den kurzen roten Zeiger!",
       "hilfe_quer": "Geh erst bis zur vollen Stunde, dann weiter!",
       "hilfe_fuenf": "Zähl in Fünferschritten!",
+    "landen": {
+      "titel": "Wo landet Lucas?",
+      "beschreibung": "Zahlen auf dem Zahlenstrahl finden",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "lineal": "Lineal",
+      "profi": "Profi",
+      "frage": "Wo landet Lucas?",
+      "band": "Am Ende vom Band. Es ist {cm} cm lang.",
+      "landen": "Landen!",
+      "weiter_rechts": "Versuch es noch mal: weiter nach rechts!",
+      "weiter_links": "Versuch es noch mal: weiter nach links!",
+      "richtig": "{lob} Hier ist die {zahl}!",
+      "volltreffer": "{lob} Volltreffer: {zahl}!",
+      "band_richtig": "{lob} Von {von} bis {bis} sind es {cm} cm!",
+      "lupe": "{lob} Jetzt genau: {von} bis {bis}!",
       "ups": "Ups!",
       "geschafft": "Geschafft! Schritt für Schritt!",
       "nochmal_spielen": "Nochmal",
@@ -589,7 +632,9 @@
           "kurz": "Lucas schläft",
           "um": "Um {zeit} schläft Lucas."
         }
-      }
+      },
+      "ja_richtig": "Ja, richtig!",
+      "juhu": "Juhu!"
     }
   },
   "obst": {

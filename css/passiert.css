@@ -1,0 +1,171 @@
+/* Spiel: Was ist passiert? (gemeinsame Teile in spiel.css) */
+/* --kb: Breite der großen Leinwand (5 : 3) */
+#spiel { --kb: min(60vw, calc((100vh - 27vh - 74px) * 5 / 3)); --stoff: #d63a4d; --stoff2: #ad2438; --holz: #a8683a; background-image: url("../hintergruende/dorf.jpg"); overflow: hidden; }
+#spiel::before { content: ""; position: absolute; inset: 0; background: rgba(38, 32, 74, .42); }
+#spiel .erzaehler { left: 96px; right: 250px; top: 2.5vh; height: 21vh; }
+#spiel .auftrag-text { font-size: clamp(1.3rem, 2.9vw, 2.2rem); }
+
+/* Kino */
+.kino { position: absolute; left: 2.5vw; top: 25vh; width: calc(var(--kb) + 28px); }
+.leinwand { display: block; position: relative; width: 100%; aspect-ratio: 5 / 3; padding: 0; overflow: hidden; background: #fff; cursor: pointer; }
+.leinwand.gross { width: calc(var(--kb) + 28px); aspect-ratio: auto; height: calc(var(--kb) * .6 + 28px); border: 14px solid var(--holz); border-radius: 26px; box-shadow: 0 0 0 4px var(--dunkel), 0 10px 0 4px rgba(0,0,0,.35), 0 0 70px rgba(255, 240, 170, .55); }
+.kino > .stoff { position: absolute; z-index: 3; top: 14px; height: calc(var(--kb) * .6); width: calc(var(--kb) / 2 + 2px); transition: transform .55s ease-in-out; transform: scaleX(.055); pointer-events: none; }
+.stoff { background: repeating-linear-gradient(90deg, var(--stoff, #d63a4d) 0 22px, var(--stoff2, #ad2438) 30px 34px, var(--stoff, #d63a4d) 44px); border: 3px solid var(--dunkel); }
+.kino > .stoff.l { left: 14px; transform-origin: 0 50%; border-radius: 12px 0 0 12px; } .kino > .stoff.r { right: 14px; transform-origin: 100% 50%; border-radius: 0 12px 12px 0; }
+.zu .kino > .stoff { transform: none; }
+.blende { position: absolute; z-index: 4; left: 8px; right: 8px; top: 4px; height: 26px; border: 3px solid var(--dunkel); border-radius: 16px 16px 6px 6px; pointer-events: none;
+  background: radial-gradient(circle at 50% 0, var(--stoff) 62%, transparent 64%) 0 0 / 34px 34px, var(--sonne); }
+.abspielen { position: absolute; z-index: 6; }
+.abspielen svg { width: 62%; height: 62%; margin-left: 8%; }
+.kino .abspielen { right: 20px; bottom: -22px; }
+.laeuft ~ .abspielen { opacity: .45; }
+
+/* Alles auf der Bühne: 1000 × 600 Einheiten */
+.buehne { position: absolute; left: 0; top: 0; width: 1000px; height: 600px; transform-origin: 0 0; background: center / cover; overflow: hidden; pointer-events: none; font-family: var(--titel); color: var(--dunkel); text-align: center; }
+.ding { position: absolute; left: 0; top: 0; }
+.ding > * { width: 100%; height: 100%; }
+.ding svg { display: block; width: 100%; height: 100%; }
+.schatten { filter: brightness(0); opacity: .2 !important; }
+.frucht.neu, .ding.neu .ballon { filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 5px #fffbe0) drop-shadow(0 0 7px #ffe100); }
+.zaehlt > * { animation: zaehlt .38s ease-out; }
+.figur { position: relative; }
+.figur img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
+.geht .figur img { animation: watscheln .34s ease-in-out infinite; transform-origin: 50% 100%; }
+.geht .f-lucas img { visibility: hidden; }
+/* Laufbilder aus dem Zeichentrickfilm: 6 × 3 Bilder */
+.lauf { display: none; position: absolute; left: 50%; bottom: 0; height: 108%; aspect-ratio: 263 / 420; transform: translateX(-50%); background: url("../bilder/figuren/lucas-laeuft.webp") 0 0 / 600% 300%; }
+.geht .lauf { display: block; animation: laufX .42s steps(6, jump-none) infinite, laufY 1.26s steps(3, jump-none) infinite; }
+.geht.links .lauf { transform: translateX(-50%) scaleX(-1); }
+.kaut .figur img { animation: kaut .4s ease-in-out; transform-origin: 50% 100%; }
+.zittert .figur { animation: wackelnNein .16s 5; }
+.decke { border: 5px solid var(--dunkel); border-radius: 22px; background: conic-gradient(#fff 25%, #ffd7dc 0 50%, #f8a3ad 0 75%, #ffd7dc 0) 0 0 / 56px 56px; box-shadow: 0 7px 0 rgba(0,0,0,.18); }
+.tisch .decke, .reihe .decke { background: #fffbe9; }
+.reihe .decke { border-radius: 60px; opacity: .93; }
+.bank { position: relative; }
+.bank i { position: absolute; left: 0; right: 0; height: 30px; background: #d99a5b; border: 5px solid var(--dunkel); border-radius: 10px; }
+.bank i:first-child { top: 0; left: 3%; right: 3%; height: 26px; } .bank i:nth-child(2) { top: 66px; }
+.bank b { position: absolute; top: 20px; bottom: 0; width: 24px; background: #a8683a; border: 5px solid var(--dunkel); border-radius: 6px; z-index: -1; }
+.bank b:nth-of-type(1) { left: 7%; } .bank b:nth-of-type(2) { right: 7%; }
+.kiste { border: 5px solid var(--dunkel); border-radius: 14px; background: #f6dcb0; box-shadow: inset 0 0 0 9px #d99a5b, inset 0 0 0 12px var(--dunkel), 0 6px 0 rgba(0,0,0,.25); }
+.teller { border: 5px solid var(--dunkel); border-radius: 50%; background: radial-gradient(closest-side, #fff 76%, #cfe6f5 78%); box-shadow: 0 6px 0 rgba(0,0,0,.2); }
+.schnur { position: absolute; inset: 0; z-index: 3; width: 1000px; height: 600px; }
+.strich { width: 8px !important; margin: auto; border-radius: 9px; background: repeating-linear-gradient(#2b2b2b 0 14px, transparent 14px 24px); }
+.mehr { border: 7px solid #ff9d00; border-radius: 40px; background: #fff3a6; animation: pulsiert 1s ease-in-out infinite; }
+.film-blase { display: flex; align-items: center; justify-content: center; font-size: 25px; line-height: 1.05; background: #fff; border: 5px solid var(--dunkel); border-radius: 30px; padding: 4px 12px; box-shadow: 0 6px 0 rgba(0,0,0,.2); animation: popEinfach .35s ease-out; }
+.film-blase b { font-size: 62px; font-weight: 400; }
+.theke { border: 5px solid var(--dunkel); border-radius: 14px; background: linear-gradient(#e6ad6f 0 34px, var(--dunkel) 34px 39px, transparent 39px), repeating-linear-gradient(90deg, #fff 0 50px, #f8a3ad 50px 100px); }
+.ware { position: relative; }
+.ware svg { height: 110px; }
+.preis { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); padding: 0 12px; font-size: 36px; line-height: 44px; white-space: nowrap; background: var(--sonne); border: 4px solid var(--dunkel); border-radius: 12px; }
+.schein { display: flex; align-items: center; justify-content: center; border: 5px solid var(--dunkel); border-radius: 10px; background: #8fc1ff; box-shadow: inset 0 0 0 6px #d8eaff; }
+.schein b { font-size: 48px; font-weight: 400; }
+.uhr text { font: 22px var(--titel); text-anchor: middle; } .uhr g { transform-origin: 100px 100px; }
+.zeit { display: flex; align-items: center; justify-content: center; background: #fff; border: 5px solid var(--dunkel); border-radius: 16px; }
+.zeit b { font-size: 40px; font-weight: 400; white-space: nowrap; } .zeit.laeuft { background: #c9f2b8; } .zeit.ruht { background: #ffd49a; }
+
+/* Karten mit Rechnungen */
+.karten, .loesung { position: absolute; left: calc(var(--kb) + 2.5vw + 28px + 2vw); right: 2vw; top: 25vh; height: calc(var(--kb) * .6 + 28px); display: flex; flex-direction: column; gap: 2vh; }
+.karte { flex: 1 1 0; min-height: 64px; display: flex; flex-direction: column; justify-content: center; padding: 6px 10px; background: #fff; border: 5px solid var(--dunkel); border-radius: 24px; box-shadow: 0 6px 0 var(--dunkel); cursor: pointer; overflow: hidden; font: inherit; color: inherit; transform: translateX(120%); opacity: 0; transition: transform .4s cubic-bezier(.3,1.4,.6,1) var(--warte), opacity .3s var(--warte); }
+.karten.da .karte { transform: none; opacity: 1; }
+.karte:active { translate: 0 4px; }
+.karte:focus-visible, .leinwand:focus-visible { outline: 6px solid var(--sonne); outline-offset: 3px; }
+.rechnung { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: .4vw; }
+.rechnung .zahl { flex: 0 1 auto; min-width: 0; height: 92%; max-height: 15vh; display: flex; justify-content: center; }
+.rechnung .zahl img { height: 100%; min-width: 0; flex: 0 1 auto; object-fit: contain; max-width: 100%; }
+.rechnung .zahl.zweistellig img { max-width: 56%; } .rechnung .zahl.zweistellig img + img { margin-left: -8%; }
+.zeichen { flex: none; font-family: var(--titel); font-size: clamp(1.8rem, 4.4vw, 3.6rem); line-height: 1; }
+.punkt-zeichen { font-size: clamp(2.6rem, 6.6vw, 5.4rem); line-height: .6; }
+.zahl.dran { animation: huepfen .4s ease-out; } .zeichen.dran { animation: popGross .4s ease-out; }
+.einheit { margin-left: -.8vw; }
+.nein { animation: wackelnNein .3s 2; }
+.karte.falsch { background: #e9e6f0; box-shadow: none; cursor: default; }
+.karte.falsch .rechnung { flex-grow: .8; opacity: .6; }
+.karte.stimmt { background: #c9f2b8; box-shadow: 0 0 0 6px var(--sonne), 0 0 40px 12px #fff6a8; }
+/* Rechenbild: So sähe diese Rechnung aus */
+.rechenbild { flex: 1 1 0; min-height: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; gap: 4px 8px; animation: popEinfach .35s ease-out; }
+.stueck { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; } .stueck.kasten { padding: 2px 4px; border: 2px solid var(--dunkel); border-radius: 7px; background: #fff; }
+.p { --p: clamp(8px, 1.15vw, 15px); position: relative; width: var(--p); height: var(--p); border-radius: 50%; border: 1.5px solid var(--dunkel); background: #3F68E0; }
+.f1 .p { background: #ff9324; } .f2 .p { background: #5cc85c; }
+.p.weg { opacity: .55; background: #fff; } .p.weg::after { content: ""; position: absolute; left: -25%; right: -25%; top: 42%; height: 2.5px; background: #d42f4e; transform: rotate(-45deg); }
+.rechenbild.streifen { flex-wrap: nowrap; gap: 0; } .streifen .stueck { position: relative; align-items: center; min-width: 0; height: 70%; max-height: 40px; padding: 0; border: 2px solid var(--dunkel); border-radius: 6px; background: #a9c0ff; font-weight: 700; } .streifen .f1 { background: #ffc98f; } .streifen .f2 { background: #bdeab0; }
+.wegteil { position: absolute; right: 0; top: 0; bottom: 0; background: repeating-linear-gradient(45deg, rgba(212,47,78,.75) 0 3px, rgba(255,255,255,.6) 3px 8px); }
+
+/* Umgekehrt: Welcher Film passt? */
+.gesucht, .filme { display: none; }
+.umgekehrt .kino, .umgekehrt .karten { display: none; }
+.umgekehrt .gesucht, .umgekehrt .loesung { display: flex; position: absolute; left: 50%; right: auto; width: min(56vw, 620px); transform: translateX(-50%); top: 25vh; height: 22vh; padding: 8px 18px; background: #fff; border: 5px solid var(--dunkel); border-radius: 28px; box-shadow: 0 7px 0 var(--dunkel); }
+.umgekehrt .filme { --fb: min(30vw, calc((53vh - 110px) * 5 / 3)); display: flex; justify-content: center; gap: 2vw; position: absolute; left: 0; right: 0; top: 50.5vh; }
+.filmwahl { position: relative; width: var(--fb); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.leinwand.klein { width: var(--fb); aspect-ratio: auto; height: calc(var(--fb) * .6); border: 0; border-radius: 16px; box-shadow: 0 0 0 5px var(--dunkel), 0 8px 0 5px rgba(0,0,0,.35); transition: box-shadow .2s, transform .2s; }
+.leinwand.klein.laeuft { box-shadow: 0 0 0 5px var(--dunkel), 0 0 0 12px var(--sonne); }
+.filme .abspielen { position: static; flex: none; --knopf: 64px; }
+.filmwahl.falsch .leinwand { filter: grayscale(.75) brightness(.85); cursor: default; }
+.filmwahl .rechnung { position: absolute; left: 4%; width: 92%; bottom: 78px; flex: none; height: 9vh; background: #fff; border: 4px solid var(--dunkel); border-radius: 16px; animation: popEinfach .35s ease-out; }
+.filmwahl.stimmt .leinwand { box-shadow: 0 0 0 5px var(--dunkel), 0 0 0 13px #7be06a, 0 0 50px 20px #fff6a8; transform: scale(1.04); z-index: 5; }
+
+/* Lösung: ganze Rechnung mit Ergebnis */
+.loesung { display: none; background: #fff; border: 5px solid var(--dunkel); border-radius: 28px; box-shadow: 0 0 0 6px var(--sonne), 0 8px 0 6px rgba(0,0,0,.3); padding: 14px; animation: popKarte .4s ease-out; }
+.geloest .loesung { display: flex; } .geloest .karten, .geloest .gesucht { display: none; }
+.umgekehrt .loesung { flex-direction: row; justify-content: center; gap: 0; display: none; } .umgekehrt.geloest .loesung { display: flex; animation: none; }
+.umgekehrt .loesung .rechnung { flex: 0 1 auto; width: auto; } .umgekehrt .loesung .ergebnis { margin-left: .6vw; }
+.loesung .rechnung .zahl { max-height: 24vh; }
+.ergebnis .zahl, .ergebnis .einheit { transition: transform .4s cubic-bezier(.3,1.6,.6,1); }
+.ergebnis.wartet .zahl, .ergebnis.wartet .einheit { transform: scale(0); }
+.ergebnis .zeichen { color: #2f9e2f; }
+
+/* Filmstreifen */
+.filmstreifen { position: absolute; left: 2.5vw; bottom: 1.6vh; display: flex; gap: 4px; padding: 9px 8px; background: repeating-linear-gradient(90deg, #fff 0 7px, transparent 7px 16px) 4px 2px / 100% 4px no-repeat, repeating-linear-gradient(90deg, #fff 0 7px, transparent 7px 16px) 4px calc(100% - 2px) / 100% 4px no-repeat, var(--dunkel); border-radius: 8px; }
+.filmstreifen i { width: 34px; height: 28px; border-radius: 4px; background: #6d6880; display: flex; align-items: center; justify-content: center; } .filmstreifen i svg { width: 24px; visibility: hidden; }
+.filmstreifen i.jetzt { background: var(--sonne); } .filmstreifen i.voll { background: #fff; } .filmstreifen i.voll svg { visibility: visible; }
+#spiel .ziggy { height: 34vh; left: auto; right: 2vw; transform: translateX(130%) rotate(15deg); } #spiel .ziggy.da { transform: none; }
+
+/* Start und Ende: Kinobühne */
+.start-kino { position: relative; width: min(92vw, 760px); height: 29vh; flex: none; display: flex; align-items: flex-end; justify-content: center; gap: 1.5vw; padding: 2vh 60px 0; border: 8px solid #a8683a; border-radius: 26px; outline: 4px solid var(--dunkel); overflow: hidden; background: url("../hintergruende/dorfweg.jpg") 50% 80% / cover; }
+.start-kino img { height: 74%; min-width: 0; flex: 0 1 auto; object-fit: contain; object-position: 50% 100%; margin-bottom: 1vh; animation: wackeln 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+.start-kino img[src*="bobo"] { height: 42%; } .start-kino img:nth-of-type(even) { animation-delay: -1.1s; }
+.start-kino > b { font: 400 13vh/1 var(--titel); align-self: center; color: var(--sonne); -webkit-text-stroke: 8px var(--dunkel); paint-order: stroke fill; }
+.start-kino .stoff { position: absolute; top: -4px; bottom: -4px; width: 56px; } .start-kino .l { left: -4px; } .start-kino .r { right: -4px; }
+.verbeugt { height: 36vh; } .start-kino.verbeugt img { animation: verbeugt 1.6s ease-in-out infinite; }
+#start.bildschirm h1 { font-size: clamp(1.8rem, 5vw, 3.2rem); }
+
+@keyframes zaehlt { 0%,100% { transform: none; } 45% { transform: translateY(-16%) scale(1.28); } }
+@keyframes watscheln { 0%,100% { transform: rotate(-5deg); } 50% { transform: translateY(-3%) rotate(5deg); } }
+@keyframes laufX { from { background-position-x: 0; } to { background-position-x: 100%; } }
+@keyframes laufY { from { background-position-y: 0; } to { background-position-y: 100%; } }
+@keyframes kaut { 0%,100% { transform: none; } 30% { transform: scale(1.1, .92); } 65% { transform: scale(.95, 1.06); } }
+@keyframes pulsiert { 50% { box-shadow: 0 0 24px 8px #ffd000; } }
+@keyframes popGross { 50% { transform: scale(1.4); } }
+@keyframes popKarte { 0% { transform: scale(.6); } 70% { transform: scale(1.05); } }
+@keyframes verbeugt { 0%,100% { transform: none; } 45%,60% { transform: scaleY(.84) rotate(3deg); } }
+
+@media (orientation: portrait) {
+  #spiel { --kb: min(calc(94vw - 28px), 62vh); }
+  #spiel .erzaehler { left: 2vw; right: 2vw; top: 92px; height: 12vh; }
+  .kino { left: 50%; transform: translateX(-50%); top: calc(92px + 14vh); }
+  .karten, .loesung { left: 4vw; right: 4vw; top: calc(92px + 14vh + var(--kb) * .6 + 28px + 34px); height: auto; bottom: calc(1.6vh + 58px); gap: 1.4vh; }
+  .rechnung { gap: 1vw; } .zeichen { font-size: clamp(1.9rem, 8vw, 4rem); }
+  .p { --p: clamp(9px, 2.4vw, 18px); }
+  .filmstreifen { left: 50%; transform: translateX(-50%); }
+  .umgekehrt .gesucht, .umgekehrt .loesung { width: 92vw; top: calc(92px + 14vh); height: 13vh; bottom: auto; }
+  .umgekehrt .filme { --fb: min(calc(96vw - 96px), calc((100vh - 92px - 27vh - 1.6vh - 58px - 7vh) / 3 * 5 / 3)); flex-direction: column; align-items: center; gap: 2.2vh; top: calc(92px + 14vh + 13vh + 3.4vh); }
+  .filmwahl { flex-direction: row; width: auto; gap: 14px; } .filmwahl .rechnung { bottom: 6px; left: 3%; width: calc(var(--fb) * .94); height: 6vh; }
+  #spiel .ziggy { height: 22vh; }
+  .start-kino { height: 23vh; padding: 1vh 40px 0; } .start-kino .stoff { width: 38px; } .start-kino > b { font-size: 9vh; }
+  #start .stufen { gap: 10px; width: 100%; max-width: 620px; flex-wrap: nowrap; }
+  #start .knopf.stufe { flex: 1 1 0; min-width: 0; padding: .5em .2em; font-size: clamp(1.1rem, 4.8vw, 1.9rem); border-radius: 22px; }
+  #start .stufe-sterne svg { width: clamp(12px, 3.6vw, 22px); height: clamp(12px, 3.6vw, 22px); }
+  #ende h2 { font-size: clamp(1.7rem, 7vw, 4.5rem); } .ende-sterne svg { width: min(64px, 14vw); height: min(64px, 14vw); }
+}
+/* Handy quer */
+@media (orientation: landscape) and (max-height: 520px) {
+  #spiel { --kb: min(56vw, calc((100vh - 84px - 44px) * 5 / 3)); }
+  #spiel .erzaehler { left: 90px; right: 250px; top: 6px; height: 74px; } #spiel .sprechblase { padding: 4px 14px; margin-top: 6px; } #spiel .auftrag-text { font-size: 1.15rem; }
+  .kino, .karten, .loesung { top: 88px; } .karten { gap: 9px; }
+  .kino .abspielen { bottom: -8px; --knopf: 64px; }
+  .filmstreifen { transform: scale(.55); transform-origin: 0 100%; bottom: 2px; }
+  .umgekehrt .gesucht, .umgekehrt .loesung { top: 88px; height: 74px; padding: 3px 14px; }
+  .umgekehrt .filme { --fb: min(29vw, calc((100vh - 88px - 74px - 18px - 82px) * 5 / 3)); top: 178px; } .filmwahl .rechnung { height: 44px; bottom: 74px; }
+  #start { padding: 8px 16px; gap: 8px; } #start .start-logo { display: none; } #start .start-kino { height: 40vh; }
+  #start .knopf.stufe { font-size: 1.2rem; min-width: 128px; padding: .25em .6em; } #start .stufe-sterne svg { width: 16px; height: 16px; }
+  #ende { padding: 8px 16px; gap: 6px; } #ende .start-kino { height: 38vh; } #ende h2 { font-size: 1.5rem; } #ende .ende-sterne svg { width: 34px; height: 34px; }
+}

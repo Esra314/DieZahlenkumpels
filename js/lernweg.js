@@ -23,7 +23,8 @@
       ["bobo", "leicht", "1 – 6", "blick"],
       ["zug", "leicht", "1 – 5", "reihe"],
       ["zug", "mittel", "0 – 10", "reihe"],
-      ["turmuhr", "tag", "morgens – abends", "tag"]
+      ["turmuhr", "tag", "morgens – abends", "tag"],
+      ["landen", "leicht", "0 – 10", "strahl"]
     ],
     klasse1: [
       ["zug", "schwer", "vor und zurück", "reihe"],
@@ -39,18 +40,21 @@
       ["zehnerfreunde", "schwer", "5 + ? + ? = 10", "zehn"],
       ["gerade", "leicht", "0 – 9", "gerade"],
       ["laufen", "mittel", "1 – 20", "zahlen20"],
+      ["landen", "mittel", "0 – 20", "strahl"],
       ["kisten", "leicht", "11 – 20", "zahlen20"],
       ["bobo", "schwer", "11 – 20", "blick"],
       ["gerade", "mittel", "10 – 20", "gerade"],
       ["markt", "schwer", "+ bis 20", "plus20"],
       ["turmuhr", "voll", "7 Uhr", "uhr"],
       ["ueberzehn", "leicht", "8 + 5", "ueberzehn"],
+      ["passiert", "leicht", "+ und −", "geschichten"],
       ["ueberzehn", "mittel", "13 − 5", "ueberzehn"],
       ["gaerten", "doppelt", "4 + 4", "verdoppeln"]
     ],
     klasse2: [
       ["laufen", "schwer", "1 – 30", "zahlen100"],
       ["laufen", "profi", "1 – 50", "zahlen100"],
+      ["landen", "schwer", "0 – 100", "strahl"],
       ["kisten", "mittel", "bis 100", "zahlen100"],
       ["bobo", "profi", "20 – 99", "blick"],
       ["gerade", "schwer", "21 – 99", "gerade"],
@@ -66,14 +70,18 @@
     klasse3: [
       ["turmuhr", "dauer", "15:40 → 16:15", "dauer"],
       ["ueberzehn", "profi", "296 + 7", "ueberhundert"],
+      ["landen", "lineal", "0 – 15 cm", "laenge"],
+      ["passiert", "mittel", "mal und geteilt", "geschichten"],
       ["waage", "schwer", "4 · 3 = 6 + ?", "gleich"],
       ["gaerten", "mal", "6 · 4", "einmaleins"],
       ["gaerten", "teilen", "24 : 4", "teilen"]
     ],
     klasse3: [
+      ["landen", "profi", "0 – 1000", "strahl"],
       ["kisten", "schwer", "bis 1000", "zahlen1000"],
       ["kisten", "profi", "128 + 45", "schriftlich"],
       ["waage", "profi", "g und kg", "gewicht"],
+      ["passiert", "schwer", "3 · 4 − 2", "geschichten"],
       ["ueberzehn", "profi", "296 + 7", "ueberhundert"],
       ["gaerten", "rest", "23 : 4", "rest"],
       ["gaerten", "gross", "3 · 40", "malgross"]
@@ -96,10 +104,13 @@
     gerade: ["f:zahl-4", "f:zahl-3"], "gerade-mittel": ["f:zahl-1", "f:zahl-2-ohne"], "gerade-schwer": ["f:zahl-8", "f:zahl-7-ohne"],
     turmuhr: ["f:zahl-7", "Uhr"], "turmuhr-halb": ["halb", "f:zahl-8"],
     "turmuhr-minuten": ["f:zahl-5", "min"], "turmuhr-dauer": ["f:lucas-film", "? min"],
+    landen: ["f:lucas", "f:zahl-7"], "landen-mittel": ["f:lucas", "f:zahl-1-stern", "f:zahl-3"], "landen-schwer": ["f:lucas", "f:zahl-4-stern", "f:zahl-7"],
+    "landen-lineal": ["f:lucas", "f:zahl-5", "cm"], "landen-profi": ["f:lucas", "f:zahl-3-ohne", "f:zahl-4", "f:zahl-2-ohne"],
     kisten: ["f:ziggy", "f:zahl-1", "f:zahl-0"], "kisten-mittel": ["f:ziggy", "f:zahl-3-ohne", "f:zahl-4"],
     "kisten-schwer": ["f:zahl-2-ohne", "f:zahl-5-ohne", "f:zahl-3-ohne"], "kisten-profi": ["f:zahl-2-ohne", "f:zahl-8", "+", "?"],
     waage: ["f:bruno", "o:apfel", "?"], "waage-mittel": ["f:bruno", "f:zahl-7", "="], "waage-schwer": ["f:bruno", "=", "f:zahl-6"], "waage-profi": ["f:bruno", "kg"],
     ueberzehn: ["f:lucas", "f:zahl-1", "f:zahl-0"], "ueberzehn-schwer": ["f:lucas", "f:zahl-4", "f:zahl-0"], "ueberzehn-profi": ["f:zahl-3-ohne", "f:zahl-0", "f:zahl-0"],
+    passiert: ["f:bobo", "?", "f:ziggy"], "passiert-mittel": ["f:bruno", "?", "f:lucas"], "passiert-schwer": ["f:lucas", "?", "f:ziggy"],
     bobo: ["f:bobo", "f:zahl-6"], "bobo-mittel": ["f:bobo", "f:zahl-8"],
     "bobo-schwer": ["f:bobo", "f:zahl-1", "f:zahl-5-ohne"], "bobo-profi": ["f:bobo", "f:zahl-4", "f:zahl-6"],
     gaerten: ["f:zahl-6", "·", "f:zahl-4"], "gaerten-doppelt": ["f:zahl-4", "+", "f:zahl-4"], "gaerten-teilen": ["o:erdbeere", ":", "f:zahl-4"],
