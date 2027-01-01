@@ -2,9 +2,9 @@
 
 Almanca çocuk dizisi „Die Zahlenkumpels“ için web sitesi ve matematik oyunları.
 Saf HTML, CSS ve JavaScript. Derleme adımı yok, GitHub Pages'te doğrudan çalışır.
-Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını, kazanılan yıldızları ve son seçilen sınıfı bu cihazda saklar.
+Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan yıldızları bu cihazda saklar.
 
-**Oyunların sırası (`js/lernweg.js`)** – Oyunlar sayfası Vorschule, 1., 2. ve 3. Klasse diye ayrılır, kolaydan zora. Her durak bir oyunun bir seviyesidir. Bütün duraklar açıktır, yıldızı olmayan ilk durak parlar. Yeni oyun eklemek için `WEG` listesine ve `BILDER` listesine yaz; metni `lang/de.json` içinde olunca kendiliğinden görünür.
+**Oyunların sırası (`js/lernweg.js`)** – Oyunlar sayfasında her oyun tek karttır, kolaydan zora sıralıdır (`REIHENFOLGE`). Hepsi açıktır, çocuk kendisi seçer; zorluk seviyesi oyunun içinde seçilir. Yeni oyun eklemek için adını `REIHENFOLGE` listesine, seviyelerini `WEG` listesine, resmini `BILDER` listesine yaz; metni `lang/de.json` içinde olunca kendiliğinden görünür.
 
 ## Klasörler
 
@@ -67,7 +67,7 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lucas-gerade.mp3` | „gerade!“ (cümle sonu: „vier“ + „ist“ + „gerade!“) |
 | `lucas-ungerade.mp3` | „ungerade!“ |
 
-**Was ist passiert? (`spiele/passiert.html`)** – Kumpel sinemasında kısa, sessiz bir film oynar; çocuk filme uyan işlem kartını seçer. Bazı turlarda tersi: işlem verilir, uyan film seçilir. Seviyeler: 1. Klasse (+ ve −, 10'a kadar) · 2. Klasse (·, :, „Wie viele mehr?“, 20'ye kadar + ve −) · 3. Klasse (iki adım: 3 · 4 − 2, para, dakika ve saat). Yanlış kartta o işlemin noktalı resmi görünür, sonra film tekrar oynar; aynı soruda en çok bir yıldız eksilir. Filmde sayı karakterleri oynamaz („Drei gidiyor“ sahnesi „− 3“ sanılmasın diye); Lucas, Bobo, Bruno ve Ziggy oynar. `vorhang.mp3`, `ballon-weg.mp3`, `kasse.mp3`, `tick.mp3` üretildi. 10'a kadar + ve − işlemlerini Lucas kendi kayıtlarıyla okur. İsteğe bağlı kayıtlar (gelince adını `STIMMEN` listesine ekle):
+**Was ist passiert? (`spiele/passiert.html`)** – Kumpel sinemasında kısa, sessiz bir film oynar; çocuk filme uyan işlem kartını seçer. Bazı turlarda tersi: işlem verilir, uyan film seçilir. Seviyeler: Leicht (+ ve −, 10'a kadar) · Mittel (·, :, „Wie viele mehr?“, 20'ye kadar + ve −) · Schwer (iki adım: 3 · 4 − 2, para, dakika ve saat). Yanlış kartta o işlemin noktalı resmi görünür, sonra film tekrar oynar; aynı soruda en çok bir yıldız eksilir. Filmde sayı karakterleri oynamaz („Drei gidiyor“ sahnesi „− 3“ sanılmasın diye); Lucas, Bobo, Bruno ve Ziggy oynar. `vorhang.mp3`, `ballon-weg.mp3`, `kasse.mp3`, `tick.mp3` üretildi. 10'a kadar + ve − işlemlerini Lucas kendi kayıtlarıyla okur. İsteğe bağlı kayıtlar (gelince adını `STIMMEN` listesine ekle):
 
 | Dosya | Cümle |
 |---|---|
