@@ -1,6 +1,6 @@
 /* Die Zahlenkumpels – Service Worker für Offline-Betrieb.
    Bei jeder Änderung an Dateien VERSION erhöhen, damit Geräte neu laden. */
-const VERSION = "zk-v47";
+const VERSION = "zk-v48";
 const DATEIEN = [
   "./",
   "./index.html",
@@ -16,6 +16,9 @@ const DATEIEN = [
   "./spiele/gaerten.html",
   "./spiele/zehnerfreunde.html",
   "./spiele/kisten.html",
+  "./spiele/passiert.html",
+  "./css/passiert.css",
+  "./js/passiert.js",
   "./spiele/waage.html",
   "./css/waage.css",
   "./js/waage.js",
