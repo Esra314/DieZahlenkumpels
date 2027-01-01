@@ -162,7 +162,8 @@
     K.spiele("klatschen.mp3");
     $("erzaehler").classList.add("huepft");
     // „Vier ist gerade!“, sobald es die Aufnahme gibt, sonst „Ja, richtig!“
-    const satz = ["wort-" + n, "ist", t], ganz = kannSagen(satz), lob = state.runde % 2 ? "juhu" : "ja_richtig";
+    // Ab 11 gibt es (noch) kein „wort-“: dann die einzeln gesprochene Zahl nehmen
+    const satz = [(kannSagen(["wort-" + n]) ? "wort-" : "zahl-") + n, "ist", t], ganz = kannSagen(satz), lob = state.runde % 2 ? "juhu" : "ja_richtig";
     blase("ist_" + t, { zahl: wort(n) });
     if (!ganz) $("auftrag-text").textContent = K.t("spiele.gerade." + lob) + " " + $("auftrag-text").textContent;
     const stimme = a.sag(ganz ? satz : [lob.replace("_", "-")], 1500);
