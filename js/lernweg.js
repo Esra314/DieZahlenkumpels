@@ -1,13 +1,18 @@
-/* Die Zahlenkumpels – Lernweg: alle Spiele nach Klassen, von leicht nach schwer.
-   Eine Station ist ein Spiel in einer bestimmten Stufe. Neue Spiele hier an der passenden Stelle eintragen.
+/* Die Zahlenkumpels – Spieleliste: jedes Spiel steht einmal auf der Spiele-Seite, von leicht nach schwer.
+   Die Reihenfolge ist nur ein Vorschlag, alle Spiele sind offen. Die Stufen wählt das Kind im Spiel.
    Ein Spiel erscheint erst, wenn seine Texte (spiele.<name>.titel) in lang/de.json stehen –
    so darf ein Spiel hier schon eingetragen sein, bevor es fertig ist.
-   Der Fortschritt kommt aus den gesammelten Sternen und bleibt nur auf diesem Gerät. */
+   Die Sterne bleiben nur auf diesem Gerät. */
 (function () {
   "use strict";
   const K = window.Kumpels, S = window.Spiel;
 
-  // spiel, stufe, umfang (steht klein auf der Karte), thema (spiele.auswahl.thema.…)
+  // Reihenfolge der Karten wie die Themen in der Schule (Vorschule bis 3. Klasse): Zahlen kennenlernen und zählen, rechnen, besondere Themen.
+  const REIHENFOLGE = ["obstkorb", "laufen", "bobo", "zug", "landen", "waage", "plusminus", "markt", "zehnerfreunde",
+    "kisten", "ueberzehn", "passiert", "bauplan", "turmuhr", "gerade", "gaerten"];
+
+  // Alle Stufen: spiel, stufe, umfang, thema. Die Klassen ordnen nur diese Liste, die Seite zeigt sie nicht an.
+  // Die Spiele-Seite zählt hier, wie viele Stufen (und damit Sterne) ein Spiel hat.
   const WEG = {
     vorschule: [
       ["obstkorb", "leicht", "1 – 3", "zaehlen"],
@@ -50,9 +55,8 @@
       ["turmuhr", "dauer", "15:40 → 16:15", "dauer"]
     ]
   };
-  const KLASSEN = Object.keys(WEG);
 
-  // Bild auf der Karte: Figuren (f:name), Obst (o:name) oder Zeichen. "spiel-stufe" geht vor "spiel".
+  // Bild auf der Karte: Figuren (f:name), Obst (o:name) oder Zeichen. Die Spiele-Seite nimmt das Bild von "spiel".
   // Zweistellige Zahlen: Stern nur, wenn die ganze Zahl eine Primzahl ist (-stern / -ohne).
   const BILDER = {
     obstkorb: ["f:zahl-3", "o:apfel"], "obstkorb-mittel": ["f:zahl-5", "o:pflaume"], "obstkorb-schwer": ["f:zahl-9", "o:kirsche"],
@@ -66,27 +70,21 @@
     zehnerfreunde: ["f:zahl-7", "+", "?"], "zehnerfreunde-mittel": ["f:zahl-6", "+", "f:zahl-4"],
     "zehnerfreunde-schwer": ["f:zahl-5", "f:zahl-3", "f:zahl-2"], "zehnerfreunde-profi": ["f:zahl-3-ohne", "f:zahl-0", "+", "?"],
     gerade: ["f:zahl-4", "f:zahl-3"], "gerade-mittel": ["f:zahl-1", "f:zahl-2-ohne"], "gerade-schwer": ["f:zahl-8", "f:zahl-7-ohne"],
-    turmuhr: ["f:lucas-film", "?"], "turmuhr-voll": ["f:zahl-7", "Uhr"], "turmuhr-halb": ["halb", "f:zahl-8"],
+    turmuhr: ["f:zahl-7", "Uhr"], "turmuhr-halb": ["halb", "f:zahl-8"],
     "turmuhr-minuten": ["f:zahl-5", "min"], "turmuhr-dauer": ["f:lucas-film", "? min"]
   };
 
   function gibtEs(spiel) { return typeof K.t("spiele." + spiel + ".titel") === "string" && K.t("spiele." + spiel + ".titel") !== "spiele." + spiel + ".titel"; }
-  function stationen(klasse) {
-    const sterne = S.leseSterne();
-    return WEG[klasse].filter(function (s) { return gibtEs(s[0]); }).map(function (s) {
-      return { spiel: s[0], stufe: s[1], umfang: s[2], thema: s[3], sterne: (sterne[s[0]] || {})[s[1]] || 0 };
+  // [{ spiel, stufen, sterne }] in der Reihenfolge der Karten; Spiele ohne Platz in REIHENFOLGE kommen ans Ende
+  function spiele() {
+    const sterne = S.leseSterne(), stufen = {};
+    Object.values(WEG).flat().forEach(function (s) { (stufen[s[0]] = stufen[s[0]] || []).push(s[1]); });
+    const namen = REIHENFOLGE.concat(Object.keys(stufen).filter(function (n) { return REIHENFOLGE.indexOf(n) < 0; }));
+    return namen.filter(function (n) { return stufen[n] && gibtEs(n); }).map(function (n) {
+      const hat = sterne[n] || {};
+      return { spiel: n, stufen: stufen[n].length, sterne: stufen[n].reduce(function (sum, st) { return sum + (hat[st] || 0); }, 0) };
     });
   }
-  // Die nächste Station ist die erste ohne Sterne; -1 = alles geschafft (oder noch leer)
-  function naechste(liste) { return liste.findIndex(function (s) { return !s.sterne; }); }
 
-  // Zuletzt gewählte Klasse, nur auf diesem Gerät
-  const SPEICHER = "zk-klasse";
-  function leseKlasse() {
-    let k = null; try { k = localStorage.getItem(SPEICHER); } catch (e) {}
-    return KLASSEN.indexOf(k) >= 0 ? k : KLASSEN[0];
-  }
-  function merkeKlasse(k) { try { localStorage.setItem(SPEICHER, k); } catch (e) {} }
-
-  window.Lernweg = { WEG: WEG, KLASSEN: KLASSEN, BILDER: BILDER, stationen: stationen, naechste: naechste, leseKlasse: leseKlasse, merkeKlasse: merkeKlasse };
+  window.Lernweg = { WEG: WEG, REIHENFOLGE: REIHENFOLGE, BILDER: BILDER, spiele: spiele };
 })();
