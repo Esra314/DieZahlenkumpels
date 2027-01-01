@@ -1,0 +1,162 @@
+/* Spiel: Wo landet Lucas? (gemeinsame Teile in spiel.css)
+   Alles auf dem Strahl steht bei calc(8vw + var(--f) * 84vw), --f = 0 … 1.
+   --l: Höhe des Zahlenstrahls, --h: Höhe von Schirm und Lucas, --oben: so hoch schwebt Lucas. */
+.knopf.stufe[data-stufe="lineal"] { background: #ffd9ec; }
+.knopf.stufe[data-stufe="profi"] { background: #d9d2ff; }
+.start-flug { position: relative; flex: none; height: 28vh; width: 25vh; animation: wackeln 3.2s ease-in-out infinite; transform-origin: 50% 0; }
+.start-flug .schirm { position: absolute; left: 0; top: 0; width: 100%; }
+.start-flug img { position: absolute; left: 50%; bottom: 0; height: 52%; transform: translateX(-50%); }
+.stufen { gap: 14px; } .knopf.stufe { min-width: 0; width: min(17.5vw, 190px); padding-left: .3em; padding-right: .3em; }
+@media (max-height: 520px) { #start { justify-content: flex-start; padding-top: 12px; gap: 1vh; } #start .start-logo { display: none; } .start-flug { flex: none; height: 40vh; width: 35vh; } .stufen { flex-wrap: nowrap; gap: 10px; } .knopf.stufe { min-width: 0; width: 18vw; padding: .2em .3em .3em; font-size: 1.4rem; } .stufe-sterne svg { width: 18px; height: 18px; } }
+
+.schirm { display: block; overflow: visible; }
+.schirm .leinen { fill: none; stroke: var(--dunkel); stroke-width: 3; }
+.schirm .stoff path { stroke: var(--dunkel); stroke-width: 6; stroke-linejoin: round; }
+
+#spiel { --l: 68vh; --h: min(38vh, 64vw); --oben: 18vh; background-image: url(../hintergruende/dorfweg.jpg); background-size: cover; background-position: center 100%; overflow: hidden; cursor: grab; }
+.figuren { display: inline-flex; height: 100%; }
+.figuren img { height: 100%; display: block; flex: none; }
+
+/* ---------- Oben: Auftrag ---------- */
+.kopf { position: absolute; z-index: 12; top: 12px; left: 96px; right: 250px; display: flex; justify-content: center; pointer-events: none; }
+.kopf .sprechblase { margin: 0; min-height: 84px; padding: 6px 12px 6px 22px; font: inherit; color: inherit; text-align: left; }
+.kopf .sprechblase::after { display: none; }
+.auftrag { display: flex; flex-direction: column; }
+.auftrag small { font-weight: 700; font-size: 1rem; opacity: .75; }
+.auftrag-zahlbild { display: flex; align-items: flex-end; --fh: min(74px, 34vw / var(--z, 1)); height: var(--fh); font: 400 1.8rem/1.2 var(--titel); gap: 4px; flex: none; }
+
+.auftrag-zahlbild img { width: calc(var(--fh) * .92); height: var(--fh); object-fit: contain; }
+
+/* ---------- Zahlenstrahl ---------- */
+.strahl { position: absolute; left: 0; right: 0; top: var(--l); height: 0; z-index: 3; transition: transform .6s ease-in-out, opacity .6s; transform-origin: 50% 0; }
+.strahl > div { position: absolute; left: calc(8vw + var(--f, 0) * 84vw); }
+.strahl.zoomt { transform: scaleX(10); opacity: 0; }
+.strahl.klein { transform: scaleX(.1); opacity: 0; }
+.strahl > .balken { left: 4vw; right: 4vw; top: 0; height: 18px; border: 4px solid var(--dunkel); border-radius: 12px; background: linear-gradient(#e2b077, #c98a4e); box-shadow: 0 5px 0 rgba(0,0,0,.18); }
+.marke { top: 0; width: 0; }
+.marke::before { content: ""; position: absolute; left: -2px; top: 2px; width: 4px; height: 26px; border-radius: 3px; background: var(--dunkel); transform: scaleY(0); transform-origin: 50% 0; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.marke.mittel::before { height: 32px; }
+.marke.gross::before { height: 38px; left: -3px; width: 6px; }
+.marke.da::before { transform: scaleY(1); }
+.marke > span { position: absolute; top: 40px; left: 0; transform: translateX(-50%) scale(0); font: 400 var(--schrift, 24px)/1 var(--titel); color: #fff; -webkit-text-stroke: .2em var(--dunkel); paint-order: stroke fill; white-space: nowrap; }
+.marke.mit-zahl > span { transform: translateX(-50%) scale(1); transition: transform .3s cubic-bezier(.3,1.7,.5,1); }
+/* Unter der ersten und der letzten Zahl stehen ihre Figuren */
+.marke > .figuren { position: absolute; top: 72px; left: -7vw; height: min(9vh, 84px, 28vw / var(--z)); transform: none !important; }
+.marke > .figuren img { width: auto; }
+.marke:not(.rechts) > .figuren { left: calc(-1 * min(7vw, 46px)); }
+.marke.rechts > .figuren { left: auto; right: calc(-1 * min(7vw, 46px * var(--z))); }
+.eng .marke:not(.gross):not(.mittel)::before { height: 12px; width: 1px; left: -.5px; }
+.marke.neu > span { color: var(--sonne); }
+
+/* Lineal: gelb, mit halben Zentimetern */
+.halb { display: none; }
+.mit-lineal .strahl > .balken { height: 58px; background: linear-gradient(#ffe978, #f7cf45); border-radius: 8px; }
+.mit-lineal .marke > span:not(.figuren) { top: 32px; color: var(--dunkel); -webkit-text-stroke: 0; font-size: min(var(--schrift), 20px); }
+.mit-lineal .marke.neu > span { color: #c2264b; }
+.mit-lineal .marke::before { height: 18px; } .mit-lineal .marke.gross::before, .mit-lineal .marke.mittel::before { height: 25px; }
+.mit-lineal .marke > .figuren { top: 68px; }
+.mit-lineal .halb { display: block; top: 4px; width: 2px; height: 11px; margin-left: -1px; background: var(--dunkel); }
+
+/* Band: rollt sich auf dem Lineal aus, jeder Zentimeter hat ein Feld */
+.strahl > .band { top: -16px; height: 18px; width: calc(var(--g) * 84vw); background: #ff7ea8; border: solid var(--dunkel); border-width: 3px 0; transition: width .22s linear; z-index: 2; }
+.band::before { content: ""; position: absolute; left: -3px; top: -3px; bottom: -3px; width: 5px; background: var(--dunkel); }
+.band i { position: absolute; top: 0; bottom: 0; left: calc(var(--i) * 84vw / 15); width: calc(84vw / 15); text-align: center; font: 400 13px/12px var(--titel); color: #fff; -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; }
+.band i:nth-child(even) { background: #ffb3cb; background-clip: padding-box; }
+.strahl > .rolle { width: 48px; height: 48px; margin-left: -24px; top: -46px; transform: scale(var(--gr, 1)); transform-origin: 50% 100%; transition: left .22s linear, transform .22s, opacity .3s; z-index: 2; }
+.rolle.weg { opacity: 0; }
+.strahl > .bogen { top: -40px; width: calc(84vw / 15); height: 24px; border: 4px solid #c2264b; border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; text-align: center; font: 400 18px/1 var(--titel); color: #fff; -webkit-text-stroke: 4px var(--dunkel); paint-order: stroke fill; animation: popEinfach .3s ease-out; z-index: 2; }
+
+/* Spur vom Anfang bis zur Zahl, Hunderter unter der Lupe */
+.strahl > .spur { left: 8vw; top: 4px; height: 10px; width: calc(var(--g, 0) * 84vw); background: #FFD21F; border-radius: 5px; transition: width 1s linear; }
+.strahl > .hunderter { top: -5px; height: 28px; width: calc(var(--g) * 84vw); background: rgba(255,210,31,.75); border: 4px solid var(--dunkel); border-radius: 8px; animation: leuchten .5s ease-in-out infinite alternate; }
+.strahl > .leuchten { top: 9px; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; border: 6px solid #FFD21F; box-shadow: 0 0 0 3px var(--dunkel), inset 0 0 0 3px var(--dunkel), 0 0 26px 12px #fff6a8; animation: leuchten .6s ease-in-out infinite alternate; }
+@keyframes leuchten { from { transform: scale(.86); } to { transform: scale(1.08); } }
+
+/* Schildchen: so heißt die Stelle, an der Lucas gelandet ist */
+.schildchen { top: 0; width: 0; z-index: 3; }
+.schildchen::before { content: ""; position: absolute; left: -3px; top: 0; width: 6px; height: 78px; background: #8b8f92; border-radius: 3px; }
+.schildchen span { position: absolute; top: 74px; left: 0; transform: translateX(-50%); background: #eceeee; border: 4px solid var(--dunkel); border-radius: 14px; padding: 2px 10px; font: 400 1.6rem/1.2 var(--titel); animation: tafel .35s cubic-bezier(.3,1.6,.5,1); }
+.mit-lineal .schildchen::before { height: 96px; } .mit-lineal .schildchen span { top: 92px; }
+/* Tafel mit der gesuchten Zahl an ihrer richtigen Stelle */
+.strahl > .tafel { top: 44px; display: flex; align-items: flex-end; gap: 4px; height: min(19vh, 150px, 76vw / var(--z)); padding: 6px 12px; background: #fffdf4; border: 5px solid var(--dunkel); border-radius: 22px; box-shadow: 0 6px 0 rgba(0,0,0,.25); transform: translateX(calc(-50% + var(--schub, 0px))); animation: tafel .45s cubic-bezier(.3,1.6,.5,1); z-index: 4; font: 400 1.8rem/1.3 var(--titel); }
+.strahl > .tafel { --fh: calc(min(19vh, 150px, 76vw / var(--z)) - 22px); } .tafel img { width: calc(var(--fh) * .92); object-fit: contain; }
+.tafel::before { content: ""; position: absolute; left: calc(50% - var(--schub, 0px)); top: -30px; margin-left: -14px; border: 14px solid transparent; border-top-width: 0; border-bottom: 26px solid var(--dunkel); }
+.mit-lineal .strahl > .tafel { top: 84px; }
+@keyframes tafel { from { transform: translateX(calc(-50% + var(--schub, 0px))) scale(.2); } }
+
+/* ---------- Lucas am Fallschirm ---------- */
+.lucas { position: absolute; left: calc(8vw + var(--f, .5) * 84vw); top: 0; width: 0; height: var(--h); z-index: 6; pointer-events: none;
+  transform: translateY(calc(var(--oben) + var(--y, -1) * (var(--l) - var(--oben) - var(--h) + 1vh) + min(0px, var(--y, -1) * 40vh) - var(--hopp, 0) * 9vh)); }
+.schwingt { position: absolute; height: 100%; width: calc(var(--h) * .86); left: calc(var(--h) * -.43); transform-origin: 50% 0; transform: rotate(var(--neigung, 0deg)); }
+.schwingt > .schirm { position: absolute; top: 0; left: 0; width: 100%; transform-origin: 50% 100%; transition: transform .3s cubic-bezier(.3,1.7,.5,1), opacity .35s; }
+.schwingt > img { position: absolute; left: 50%; bottom: 0; height: 52%; transform: translateX(-50%); transform-origin: 50% 100%; }
+.schirm-zahl { position: absolute; left: 0; right: 0; top: 13%; text-align: center; font: 400 calc(var(--h) * .17)/1 var(--titel); -webkit-text-stroke: calc(var(--h) * .025) var(--dunkel); paint-order: stroke fill; transition: opacity .2s; letter-spacing: .02em; }
+.schirm-zahl b { font-weight: 400; }
+.lucas.zu .schirm { transform: scale(.12, .5); } .lucas.zu .schirm-zahl, .lucas.gelandet .schirm-zahl { opacity: 0; }
+.lucas.gelandet .schirm { transform: translateX(18%) scale(1.1, .15); opacity: 0; transition: transform .45s ease-in, opacity .45s ease-in .1s; }
+.lucas.gelandet .schwingt > img { animation: aufkommen .4s ease-out; }
+.lucas.spricht .schwingt > img { animation: spricht .34s ease-in-out infinite alternate; }
+.lucas.jubelt .schwingt > img { animation: jubel .5s ease-out infinite; }
+@keyframes aufkommen { 0% { transform: translateX(-50%) scale(1.18, .78); } 60% { transform: translateX(-50%) scale(.95, 1.06); } 100% { transform: translateX(-50%); } }
+@keyframes spricht { to { transform: translateX(-50%) scale(1.02, 1.045); } }
+@keyframes jubel { 0%, 100% { transform: translateX(-50%); } 40% { transform: translateX(-50%) translateY(-22%); } }
+.hand { position: absolute; left: 50%; bottom: -8%; width: 96%; margin-left: -48%; opacity: 0; transition: opacity .2s; }
+.hand path { fill: #fff; stroke: var(--dunkel); stroke-width: 4; stroke-linejoin: round; }
+.hand.da { opacity: 1; animation: schieb 1s ease-in-out infinite alternate; }
+@keyframes schieb { from { transform: translateX(-8%); } to { transform: translateX(8%); } }
+
+/* Landepunkt: gestrichelte Linie von Lucas auf den Strahl */
+.marker { position: absolute; left: calc(8vw + var(--f, .5) * 84vw); top: calc(var(--oben) + var(--h) - 1vh); height: calc(var(--l) - var(--oben) - var(--h) + 1vh + 9px); width: 0; border-left: 5px dashed #fff; margin-left: -2.5px; z-index: 5; opacity: 0; pointer-events: none; filter: drop-shadow(0 0 2px var(--dunkel)) drop-shadow(0 0 1px var(--dunkel)); }
+.marker.da { opacity: 1; }
+.marker::after { content: ""; position: absolute; left: -18.5px; bottom: -18px; box-sizing: border-box; width: 32px; height: 32px; border-radius: 50%; border: 6px solid #e8413c; background: radial-gradient(#e8413c 0 30%, #fff 34%); }
+.staub { top: 0; width: 120px; height: 24px; margin: -14px 0 0 -60px; border-radius: 50%; background: radial-gradient(rgba(255,255,255,.95), rgba(255,255,255,0) 70%); animation: staub .6s ease-out forwards; z-index: 5; }
+@keyframes staub { from { transform: scale(.3, .8); } to { transform: scale(1.5, 1); opacity: 0; } }
+.pfeil { position: absolute; z-index: 9; left: calc(8vw + var(--f, .5) * 84vw); top: calc(var(--oben) + var(--h) * .6); width: min(20vw, 130px); margin-left: calc(var(--h) * .24); opacity: 0; pointer-events: none; }
+.pfeil path { fill: var(--sonne); stroke: var(--dunkel); stroke-width: 4; stroke-linejoin: round; }
+.pfeil.da { opacity: 1; animation: pfeil .6s ease-in-out infinite alternate; --r: 1; } .pfeil.links { --r: -1; margin-left: calc(var(--h) * -.24 - min(20vw, 130px)); }
+@keyframes pfeil { from { transform: scaleX(var(--r)) translateX(-14%); } to { transform: scaleX(var(--r)) translateX(14%); } }
+
+/* ---------- Unten ---------- */
+.landen { position: absolute; z-index: 8; left: 50%; bottom: 2.4vh; transform: translateX(-50%); font-size: 2rem; padding: .2em 1.1em; transition: opacity .2s; opacity: .6; }
+.landen svg { width: 1.2em; height: 1.2em; }
+.landen:active { transform: translate(-50%, 5px); }
+.landen.bereit { opacity: 1; animation: ruf 1s ease-in-out infinite alternate; }
+.landen.weg { opacity: 0; pointer-events: none; }
+@keyframes ruf { to { transform: translateX(-50%) scale(1.06); } }
+.fortschritt { position: absolute; z-index: 7; left: 12px; bottom: 12px; display: flex; gap: 2px; pointer-events: none; }
+.fortschritt span { width: 40px; opacity: .75; } .fortschritt .da { opacity: 1; animation: popEinfach .4s ease-out; } .fortschritt svg { display: block; }
+#spiel .ziggy { z-index: 11; } #spiel .ziggy.rechts { left: auto; right: 2vw; transform: translateX(130%) rotate(15deg); } #spiel .ziggy.rechts.da { transform: none; }
+#spiel .ziggy { height: 38vh; bottom: 1vh; justify-content: flex-end; } #spiel .ziggy img { height: auto; flex: 0 1 auto; min-height: 0; }
+
+/* ---------- Ende ---------- */
+#ende { gap: 1.4vh; }
+#ende .ende-lucas { height: 22vh; }
+#ende .strahl { position: relative; width: 100vw; margin: 11vh 0 calc(11vh + 40px); top: 0; left: auto; right: auto; align-self: stretch; margin-left: -16px; flex: none; }
+.rand { top: 24px; transform: translateX(-50%); font: 400 1.4rem/1 var(--titel); }
+.platz { bottom: 2px; transform: translateX(-50%); animation: tafel .4s cubic-bezier(.3,1.6,.5,1); }
+.platz.unten { bottom: auto; top: 50px; }
+.platz .figuren { height: min(9vh, 13vw, 17vw / var(--z)); }
+.platz.unten::before { content: ""; position: absolute; left: 50%; top: -32px; width: 4px; height: 32px; margin-left: -2px; background: var(--dunkel); }
+
+@media (orientation: portrait) {
+  #spiel { --l: 60vh; --h: min(30vh, 62vw); --oben: 26vh; }
+  .kopf { top: 98px; left: 10px; right: 10px; } .kopf .sprechblase { gap: 8px; padding-left: 16px; } .auftrag-text { font-size: min(1.7rem, 5.6vw); } .auftrag small { font-size: .9rem; line-height: 1.15; }
+  .landen { bottom: 74px; }
+  .fortschritt { left: 50%; transform: translateX(-50%); }
+  #spiel .ziggy { height: 24vh; }
+  #start { gap: 1.4vh; } #start .start-logo { display: none; } .start-flug { flex: none; height: 28vh; width: 25vh; }
+  .stufen { gap: 12px; } .knopf.stufe { width: min(44vw, 260px); font-size: 1.6rem; }
+  #ende .ende-lucas { height: 13vh; } #ende .strahl { margin-top: calc(min(9vh, 13vw) + 2px); margin-bottom: calc(min(9vh, 13vw) + 52px); } #ende .ende-knoepfe { gap: 12px; } #ende .knopf { font-size: min(1.6rem, 5.4vw); min-height: 64px; }
+}
+/* Handy quer: wenig Höhe */
+@media (max-height: 520px) {
+  #spiel { --l: 63vh; --h: 40vh; --oben: 20vh; }
+  .kopf .sprechblase { min-height: 64px; padding: 2px 10px 2px 16px; border-width: 4px; }
+  .auftrag-text { font-size: 1.25rem; } .auftrag small { font-size: .85rem; line-height: 1.1; } .auftrag-zahlbild { --fh: min(54px, 24vw / var(--z, 1)); } .nochmal-hoeren { width: 46px; height: 46px; }
+  .landen { min-height: 64px; bottom: 8px; font-size: 1.6rem; }
+  .fortschritt span { width: 28px; }
+  .marke > span { top: 32px; } .marke > .figuren { top: 58px; } .marke.gross::before { height: 30px; } .marke.mittel::before { height: 26px; } .marke::before { height: 22px; }
+  .strahl > .tafel { top: 38px; height: 22vh; --fh: calc(22vh - 16px); padding: 3px 10px; } .mit-lineal .strahl > .tafel { top: 70px; height: 20vh; --fh: calc(20vh - 16px); }
+  .schildchen::before { height: 60px; } .schildchen span { top: 56px; font-size: 1.2rem; }
+  #ende { padding-top: 8px; gap: 4px; justify-content: flex-start; } #ende .ende-lucas { height: 18vh; } #ende h2 { font-size: 1.8rem; } #ende .strahl { margin-top: 10vh; margin-bottom: calc(9vh + 48px); } .ende-sterne svg { width: 40px; height: 40px; }
+}
