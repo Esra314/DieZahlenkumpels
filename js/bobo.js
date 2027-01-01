@@ -264,8 +264,8 @@
     let namen = ["ja-richtig"];
     if (n <= 9) namen = ["richtig-" + n];
     else if (n === 10) namen = ["juhu", "zahl-10"];
-    else if (n <= 20) namen = ["ja-richtig", "wort-10", "plus", "wort-" + (n - 10)];
-    await Promise.all([warte(2200), Promise.race([sprich($("auftrag-text").textContent, namen), warte(7000)])]);
+    else if (n <= 20) namen = ["ja-richtig", "wort-10", "plus", "wort-" + (n - 10), "ist", "zahl-" + n];
+    await Promise.all([warte(2200), Promise.race([sprich($("auftrag-text").textContent, namen), warte(10000)])]);
     if (lauf !== state.lauf) return;
     $("erzaehler").classList.remove("huepft");
     await zu();
