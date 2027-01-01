@@ -1,0 +1,203 @@
+/* Spiel: Brunos Waage (gemeinsame Teile in spiel.css) */
+.knopf.stufe[data-stufe="profi"] { background: #d9d2ff; }
+#spiel { background-image: url(../hintergruende/dorfweg.jpg); overflow: hidden; overflow: clip; }
+#spiel .erzaehler { left: 96px; right: 250px; top: 1vh; height: 22vh; }
+
+.fortschritt { position: absolute; right: 1.5vw; top: 13.5vh; display: flex; gap: .5vh; z-index: 2; }
+.fortschritt i { width: 4.6vh; height: 4.6vh; opacity: .45; filter: grayscale(1) brightness(1.5); transition: opacity .3s; }
+.fortschritt i.an { opacity: 1; filter: none; animation: popEinfach .5s ease-out; }
+.fortschritt svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- Die Waage ---------- */
+.waage { --w: 0; --winkel: 0deg; --fuss: 14vh; --saeule: 8vh; --hub: 4.2vh; --holz: #c98b4d; --messing: #ffcf4a;
+  position: absolute; left: 16.5vw; right: 1.5vw; top: 21vh; bottom: 23.5vh; z-index: 3; }
+.hub { position: absolute; height: var(--hub); width: 0; }
+.balken { position: absolute; left: 19%; right: 19%; bottom: calc(var(--fuss) + var(--saeule)); height: 2.8vh; margin-bottom: -1.4vh; z-index: 2;
+  background: linear-gradient(#e0a869, var(--holz)); border: 4px solid var(--dunkel); border-radius: 2vh; transform: rotate(var(--winkel)); }
+.saeule { position: absolute; left: 50%; bottom: calc(var(--fuss) - 1vh); width: 5vh; height: calc(var(--saeule) + 1vh); margin-left: -2.5vh; background: linear-gradient(90deg, #e0a869, var(--holz) 60%, #a96d35); border: 4px solid var(--dunkel); border-radius: 1vh 1vh 0 0; }
+/* Rundes Fenster mit Zeiger: steht er in der Mitte, sind beide Seiten gleich */
+.anzeige { position: absolute; left: 50%; bottom: calc(var(--fuss) + var(--saeule)); width: 10vh; height: 10vh; margin: 0 0 -5vh -5vh; z-index: 3; border: 4px solid var(--dunkel); border-radius: 50%;
+  background: radial-gradient(circle at 50% 100%, #fff 58%, transparent 59%), conic-gradient(from -45deg, #ff9a6b 0 36deg, #7ddc6a 36deg 54deg, #ff9a6b 54deg 90deg, #fff 90deg); box-shadow: 0 4px 0 rgba(0,0,0,.2); transition: background-color .3s, box-shadow .3s; }
+.anzeige i { position: absolute; left: 50%; bottom: 50%; width: .9vh; height: 3.9vh; margin-left: -.45vh; background: #d42f4e; border-radius: 1vh 1vh 0 0; transform-origin: 50% 100%; transform: rotate(calc(var(--w) * 42deg)); }
+.anzeige::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1.8vh; height: 1.8vh; margin: -.9vh; border-radius: 50%; background: var(--dunkel); }
+.gleich .anzeige { box-shadow: 0 0 0 .8vh #7ddc6a, 0 0 4vh 1.6vh #d8ff9e; }
+
+.schale { position: absolute; width: 46%; top: 0; bottom: calc(var(--fuss) + var(--saeule)); transform: translateY(calc(var(--w) * var(--hub) * var(--r))); z-index: 4; }
+.schale.links { --r: -1; left: 0; }
+.schale.rechts { --r: 1; right: 0; }
+.teller { position: absolute; left: 0; right: 0; bottom: 2.4vh; height: 2.8vh; background: linear-gradient(#ffe28a, var(--messing) 50%, #dd9f24); border: 4px solid var(--dunkel); border-radius: 1vh 1vh 3vh 3vh; }
+.teller::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2.2vh; height: 2.6vh; margin-left: -1.1vh; background: #dd9f24; border: solid var(--dunkel); border-width: 0 4px; }
+.last { position: absolute; left: 1%; right: 1%; top: calc(var(--hub) * 1.2); bottom: calc(5.2vh - 2px); display: flex; flex-wrap: wrap-reverse; justify-content: center; align-content: flex-start; align-items: flex-end; --fh: 10vh; }
+.teil { display: contents; }
+.offen .schale.rechts .teller { box-shadow: 0 0 0 .7vh var(--sonne), 0 0 5vh 2vh var(--sonne); }
+.gleich .teller { background: linear-gradient(#e6ffb8, #9be07a 50%, #62b84a); }
+
+/* Brunos Klötze (Vorschule): halten die Waage gerade, bis geraten wurde */
+.klotz { position: absolute; bottom: 0; width: 6vh; height: calc(var(--fuss) + var(--saeule) - 1.4vh); background: repeating-linear-gradient(#e6b173 0 3.4vh, #9b6a3c 3.4vh 3.8vh); border: 4px solid var(--dunkel); border-radius: 1vh; opacity: 0; transform: translateY(40vh) rotate(25deg); transition: transform .5s ease-in, opacity .5s; z-index: 1; }
+.klotz.l { left: 20%; } .klotz.r { right: 20%; }
+.geklemmt .klotz { opacity: 1; transform: none; transition: none; }
+
+/* Figuren, Gewichte, Waren und Obst haben alle die Höhe --fh */
+.figur { height: var(--fh); display: flex; justify-content: center; }
+.figur img { height: 100%; display: block; filter: drop-shadow(0 3px 0 rgba(0,0,0,.18)); }
+.figur img + img { margin-left: calc(var(--fh) * -.05); }
+.last .frucht { width: var(--fh); height: var(--fh); padding: 0 calc(var(--fh) * .03); transform-origin: 50% 90%; position: relative; top: calc(var(--fh) * .07); }
+.ware { position: relative; width: calc(var(--fh) * 1.05); height: var(--fh); }
+.ware svg { width: 100%; height: 100%; display: block; }
+.schild { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%) rotate(-3deg); background: #fff; border: 4px solid var(--dunkel); border-radius: 12px; padding: 0 .4em; font-family: var(--titel); font-size: calc(var(--fh) * .17); line-height: 1.35; white-space: nowrap; }
+.platz { height: calc(var(--fh) * .94); width: calc(var(--fh) * (var(--b) - .08)); margin: calc(var(--fh) * .03) calc(var(--fh) * .04); border: 5px dashed #fff; border-radius: 22px; background: rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center;
+  font-family: var(--titel); font-size: calc(var(--fh) * .5); color: #fff; -webkit-text-stroke: 4px var(--dunkel); paint-order: stroke fill; animation: einladen 1.3s ease-in-out infinite; }
+.vom-kind > .figur, .vom-kind > .gewicht, #last-rechts .frucht { cursor: pointer; }
+.nimm .vom-kind > *, .nimm .frucht { animation: wackeln .5s ease-in-out infinite; }
+
+.gewicht { height: var(--fh); width: calc(var(--fh) * 1.26); margin: 0 calc(var(--fh) * .02); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font-size: var(--fh); }
+.griff { width: .3em; height: .17em; flex: none; border: .05em solid var(--dunkel); border-radius: .14em .14em 0 0; background: #aeb8c4; border-bottom: 0; }
+.koerper { width: 100%; height: .8em; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px solid var(--dunkel); border-radius: .12em .12em .07em .07em; background: linear-gradient(100deg, #e7edf3, #b6c1cd 65%, #8c99a8); }
+.kilo .koerper { flex-direction: row; gap: .03em; background: linear-gradient(100deg, #fff0b8, #ffcf4a 65%, #d8982a); }
+.ziffern { height: .46em; display: flex; }
+.ziffern img { height: 100%; }
+.ziffern img + img { margin-left: -.05em; }
+.kilo .ziffern { height: .62em; }
+.einheit { font-family: var(--titel); font-size: .22em; line-height: .95; }
+.kilo .einheit { font-size: .3em; }
+
+.feiert .last .figur, .feiert .last .gewicht, .feiert .last .ware, .feiert .last .frucht { animation: freuen .5s ease-in-out 5; }
+.feiert .links .last > .teil > * { animation-delay: .12s !important; }
+
+/* Tafel im Sockel: Rechnung und Streifen */
+.tafel { position: absolute; left: 14%; right: 14%; bottom: 0; height: var(--fuss); background: #fffdf4; border: 5px solid var(--dunkel); border-radius: 24px; box-shadow: 0 7px 0 rgba(0,0,0,.28); display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: .7vh; padding: .6vh 1.4vw; z-index: 2; }
+.rechnung { display: flex; align-items: center; justify-content: center; justify-content: safe center; gap: .3em; font-family: var(--titel); font-size: 6vh; line-height: 1.1; white-space: nowrap; overflow: hidden; min-height: 1.15em; }
+.rechnung span { flex: none; }
+.rechnung.lang { flex-wrap: wrap; row-gap: 0; font-size: min(4vh, 5vw); overflow: visible; }
+.rechnung .figur { --fh: 10.5vh; }
+.rechnung .meins { color: #2f7fd6; }
+.rechnung .frage { min-width: 1em; text-align: center; border: 4px dashed var(--dunkel); border-radius: .25em; background: var(--sonne); line-height: 1; padding: 0 .1em; }
+.vergleich { color: #d9562b; font-size: 1.15em; }
+.gleich .vergleich { color: #3a9f36; }
+.feiert .vergleich { animation: popEinfach .5s ease-out; }
+.streifen { display: flex; flex-direction: column; gap: .5vh; }
+.streifen[hidden] { display: none; }
+.zeile { height: 1.9vh; display: flex; background: #ece6d6; border-radius: 6px; overflow: hidden; }
+.zeile i { height: 100%; box-shadow: inset 0 0 0 2px var(--dunkel); border-radius: 6px; transition: width .3s; }
+.zeile .kaestchen { background-image: linear-gradient(90deg, transparent calc(100% - 2px), rgba(0,0,0,.45) 0); background-size: var(--k) 100%; }
+
+/* ---------- Bruno ---------- */
+.bruno { position: absolute; left: .8vw; bottom: 24vh; height: 35vh; z-index: 5; pointer-events: none; }
+.bruno > img { height: 100%; display: block; transform-origin: 50% 100%; animation: wackeln 3s ease-in-out infinite; }
+.bruno.lehnt > img { animation: lehnen .9s ease-in-out 1, wackeln 3s ease-in-out .9s infinite; }
+.bruno.staunt > img { animation: staunen .55s ease-out 3; }
+.bruno .blase { position: absolute; left: 0; bottom: calc(100% + 1.4vh); background: #fff; border: 4px solid var(--dunkel); border-radius: 20px; padding: 6px 14px; font-family: var(--titel); font-size: 1.35rem; line-height: 1.1; width: max-content; max-width: 19vw; opacity: 0; transform: scale(.4); transform-origin: 20% 100%; transition: transform .25s cubic-bezier(.3,1.6,.6,1), opacity .15s; }
+.bruno.redet .blase { opacity: 1; transform: none; }
+.bruno .blase::after { content: ""; position: absolute; left: 34px; top: 100%; border: 9px solid transparent; border-top: 12px solid var(--dunkel); }
+
+/* ---------- Ablage ---------- */
+.ablage { position: absolute; left: 1.5vw; right: 1.5vw; bottom: 1.8vh; height: 20vh; display: flex; justify-content: center; gap: 1.2vw; z-index: 6; }
+.karte-zahl { --fh: 16.5vh; flex: 0 1 auto; min-width: 72px; height: 100%; padding: .6vh 1vw; border: 4px solid var(--dunkel); border-radius: 24px; background: linear-gradient(#fff, #fff6df); box-shadow: 0 6px 0 var(--dunkel);
+  display: flex; align-items: center; justify-content: center; font: inherit; cursor: grab; touch-action: none; animation: hochkommen .45s ease-out backwards; }
+.karte-zahl > * { pointer-events: none; }
+.karte-zahl:active { box-shadow: 0 1px 0 var(--dunkel); }
+.karte-zahl.weg { border-style: dashed; background: rgba(255,255,255,.35); box-shadow: none; }
+.karte-zahl.weg > *, .karte-zahl.gegriffen > * { visibility: hidden; }
+.karte-zahl.falsch { opacity: .4; pointer-events: none; }
+.gramm .karte-zahl { --fh: min(16.5vh, 12.5vw); padding: .4vh .6vw; }
+.gramm[data-anzahl="7"] .karte-zahl { --fh: min(16.5vh, 9.2vw); }
+.mini svg { height: 15vh; width: 23vh; max-width: 26vw; }
+.mini.gewaehlt { background: var(--sonne); }
+.obstkiste { display: flex; align-items: flex-end; justify-content: center; height: 100%; padding: 0 2vw 5vh; border: 4px solid var(--dunkel); border-radius: 18px; cursor: grab; touch-action: none; box-shadow: 0 6px 0 var(--dunkel); animation: hochkommen .45s ease-out backwards;
+  background: linear-gradient(transparent calc(100% - 7vh), #a8692c 0 calc(100% - 6.5vh), #d99a52 0), #fbe7c6; }
+.obstkiste .frucht { width: 11vh; height: 11vh; margin: 0 -.6vh; pointer-events: none; }
+.obstkiste.nein { animation: wackelnNein .3s 2; }
+.geist { position: fixed !important; margin: 0 !important; z-index: 100; pointer-events: none; }
+.geist.figur, .geist.gewicht { --fh: 16.5vh; }
+
+.zeiger { position: fixed; left: 0; top: 0; width: 60px; height: 70px; opacity: 0; z-index: 80; pointer-events: none; }
+
+/* ---------- Start und Ende: kleine Waage mit Bruno und Lucas ---------- */
+.start-figuren img { animation: none !important; }
+.zierwaage { position: relative; width: 60vh; max-width: 88vw; height: 36vh; }
+.zierwaage .fuss { position: absolute; left: 50%; bottom: 0; width: 16vh; height: 8vh; margin-left: -8vh; background: var(--holz, #c98b4d); border: 4px solid var(--dunkel); clip-path: none; border-radius: 8vh 8vh 1vh 1vh; }
+.zierwaage .stange { position: absolute; left: 14%; right: 14%; bottom: 7vh; height: 2.2vh; background: #e0a869; border: 4px solid var(--dunkel); border-radius: 2vh; animation: zierBalken 5s ease-in-out infinite; }
+.zierwaage .seite { position: absolute; bottom: 9vh; width: 44%; display: flex; flex-direction: column; align-items: center; animation: zierSeite 5s ease-in-out infinite; }
+.zierwaage .seite.l { left: 0; --r: 1; } .zierwaage .seite.r { right: 0; --r: -1; }
+.zierwaage .seite img { height: 21vh; margin-bottom: -4px; }
+.zierwaage .seite::after { content: ""; width: 100%; height: 2.4vh; background: #ffcf4a; border: 4px solid var(--dunkel); border-radius: 1vh 1vh 3vh 3vh; }
+#ende .stange { animation: einpendelnB 1.6s ease-out both; }
+#ende .seite { animation: einpendelnS 1.6s ease-out both; }
+
+@keyframes zierBalken { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes zierSeite { 0%, 100% { transform: translateY(calc(var(--r) * 1.4vh)); } 50% { transform: translateY(calc(var(--r) * -1.4vh)); } }
+@keyframes einpendelnB { 0% { transform: rotate(-9deg); } 35% { transform: rotate(6deg); } 65% { transform: rotate(-3deg); } 100% { transform: none; } }
+@keyframes einpendelnS { 0% { transform: translateY(calc(var(--r) * 3.2vh)); } 35% { transform: translateY(calc(var(--r) * -2.1vh)); } 65% { transform: translateY(calc(var(--r) * 1vh)); } 100% { transform: none; } }
+@keyframes einladen { 50% { background: rgba(255,255,255,.65); } }
+@keyframes freuen { 50% { transform: translateY(-12%) rotate(3deg); } }
+@keyframes lehnen { 40% { transform: rotate(9deg) scale(1.03, .97); } }
+@keyframes staunen { 40% { transform: translateY(-13%) scale(.95, 1.06); } }
+@keyframes hochkommen { from { transform: translateY(30vh); } }
+
+@media (orientation: portrait) {
+  #spiel .erzaehler { left: 2vw; right: 2vw; top: 10vh; height: 14vh; }
+  .fortschritt { right: 3vw; top: 25vh; }
+  .fortschritt i { width: 3.4vh; height: 3.4vh; }
+  .waage { left: 2vw; right: 2vw; top: 28vh; bottom: 24vh; --fuss: 12vh; --saeule: 13vh; --hub: 2.6vh; }
+  .tafel { left: 25%; right: 0; padding: .6vh 2vw; border-radius: 18px; }
+  .saeule { height: calc(var(--saeule) + 1vh); }
+  .anzeige { width: 8vh; height: 8vh; margin: 0 0 -4vh -4vh; }
+  .anzeige i { height: 3vh; }
+  .rechnung { font-size: min(5vh, 9vw); }
+  .rechnung .figur { --fh: 8.5vh; }
+  .bruno { left: 1vw; bottom: 23.6vh; height: min(20vh, 40vw); }
+  .bruno .blase { left: 88%; bottom: 68%; max-width: 40vw; font-size: 1.1rem; padding: 4px 10px; z-index: 6; }
+  .bruno .blase::after { left: -15px; top: 40%; border: 8px solid transparent; border-right: 11px solid var(--dunkel); }
+  .klotz { height: calc(var(--fuss) + var(--saeule) - 1.4vh); width: 4vh; }
+  .klotz.l { left: 27%; } .klotz.r { right: 21%; }
+  .ablage { height: 20vh; gap: 2vw; }
+  .karte-zahl { --fh: min(15vh, 19vw); }
+  #spiel .ziggy { height: 17vh; }
+  .zeile { height: 1.6vh; }
+  .ablage.gramm[data-anzahl="7"] { flex-wrap: wrap; align-content: stretch; gap: 1.2vh 2vw; }
+  .ablage.gramm[data-anzahl="7"] .karte-zahl { --fh: min(8.4vh, 14vw); height: 9.2vh; flex: 0 0 21vw; }
+}
+@media (orientation: portrait) and (max-width: 599px) {
+  .karte-zahl { min-width: 64px; padding: .4vh 1vw; border-radius: 18px; }
+  .ablage:not(.raten):not(.obst) { flex-wrap: wrap; align-content: stretch; gap: 1.2vh 2vw; }
+  .ablage:not(.raten):not(.obst) .karte-zahl { --fh: min(8.4vh, 17vw); height: 9.2vh; min-width: 28vw; }
+  .ablage[data-anzahl="4"]:not(.gramm) .karte-zahl { min-width: 40vw; }
+  .ablage.gramm[data-anzahl] .karte-zahl { min-width: 28vw; }
+  .ablage.gramm[data-anzahl="4"] .karte-zahl { min-width: 40vw; }
+  .ablage.gramm[data-anzahl="7"] .karte-zahl { --fh: min(8vh, 16vw); flex: 0 0 21vw; min-width: 0; padding: .2vh .4vw; }
+  .obstkiste .frucht { width: 17vw; height: 17vw; }
+  .obstkiste { padding: 0 3vw 5vh; }
+  .mini { flex: 1 1 0; min-width: 0; }
+  .mini svg { width: 26vw; height: auto; }
+  #start { padding-top: 92px; gap: 1vh; }
+  .start-logo { width: 54vw; }
+  #start .zierwaage { transform: scale(.72); margin: -5vh 0; }
+  .stufen { gap: 12px; }
+  .knopf.stufe { width: 44vw; min-width: 0; font-size: 1.35rem; padding: .4em .2em .5em; }
+  .knopf.stufe small { font-size: .85rem; }
+  .stufe-sterne svg { width: 18px; height: 18px; }
+  .auftrag-text { font-size: 1.15rem; }
+  .sprechblase { padding: 8px 12px; gap: 8px; }
+  .platz { border-width: 4px; border-radius: 14px; }
+  .schild { border-width: 3px; font-size: calc(var(--fh) * .2); }
+}
+@media (min-width: 600px) and (orientation: portrait) { .stufen { max-width: 460px; } }
+@media (max-height: 480px) {
+  #start { padding: 8px 90px; gap: 1vh; }
+  .start-logo { display: none; }
+  .stufen { gap: 10px; flex-wrap: nowrap; }
+  .knopf.stufe { min-width: 0; font-size: 1.2rem; padding: .2em .7em .3em; }
+  .knopf.stufe small { font-size: .8rem; white-space: nowrap; }
+  .stufe-sterne svg { width: 16px; height: 16px; }
+  #ende { padding: 8px 90px; gap: 1vh; }
+  #ende h2 { font-size: 1.7rem; }
+  .ende-sterne svg { width: 40px; height: 40px; }
+  .ende-knoepfe .knopf { min-height: 64px; font-size: 1.3rem; }
+  .auftrag-text { font-size: 1.1rem; }
+  .sprechblase { padding: 4px 14px; margin-top: 0; }
+  .nochmal-hoeren { width: 48px; height: 48px; }
+  .bruno .blase { font-size: 1rem; padding: 3px 10px; border-width: 3px; }
+  .fortschritt { top: 86px; }
+  .waage { --hub: 3.6vh; --fuss: 16vh; --saeule: 6vh; }
+  .tafel { border-width: 4px; border-radius: 16px; gap: 2px; padding: 2px 1.4vw; }
+}
