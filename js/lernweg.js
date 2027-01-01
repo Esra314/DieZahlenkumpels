@@ -40,6 +40,7 @@
       ["gerade", "leicht", "0 – 9", "gerade"],
       ["laufen", "mittel", "1 – 20", "zahlen20"],
       ["landen", "mittel", "0 – 20", "strahl"],
+      ["kisten", "leicht", "11 – 20", "zahlen20"],
       ["bobo", "schwer", "11 – 20", "blick"],
       ["gerade", "mittel", "10 – 20", "gerade"],
       ["markt", "schwer", "+ bis 20", "plus20"],
@@ -50,6 +51,7 @@
       ["laufen", "schwer", "1 – 30", "zahlen100"],
       ["laufen", "profi", "1 – 50", "zahlen100"],
       ["landen", "schwer", "0 – 100", "strahl"],
+      ["kisten", "mittel", "bis 100", "zahlen100"],
       ["bobo", "profi", "20 – 99", "blick"],
       ["gerade", "schwer", "21 – 99", "gerade"],
       ["zehnerfreunde", "profi", "30 + ? = 100", "hundert"],
@@ -63,6 +65,8 @@
     ],
     klasse3: [
       ["landen", "profi", "0 – 1000", "strahl"],
+      ["kisten", "schwer", "bis 1000", "zahlen1000"],
+      ["kisten", "profi", "128 + 45", "schriftlich"],
       ["waage", "profi", "g und kg", "gewicht"],
       ["ueberzehn", "profi", "296 + 7", "ueberhundert"]
     ]
@@ -84,6 +88,8 @@
     gerade: ["f:zahl-4", "f:zahl-3"], "gerade-mittel": ["f:zahl-1", "f:zahl-2-ohne"], "gerade-schwer": ["f:zahl-8", "f:zahl-7-ohne"],
     landen: ["f:lucas", "f:zahl-7"], "landen-mittel": ["f:lucas", "f:zahl-1-stern", "f:zahl-3"], "landen-schwer": ["f:lucas", "f:zahl-4-stern", "f:zahl-7"],
     "landen-lineal": ["f:lucas", "f:zahl-5", "cm"], "landen-profi": ["f:lucas", "f:zahl-3-ohne", "f:zahl-4", "f:zahl-2-ohne"],
+    kisten: ["f:ziggy", "f:zahl-1", "f:zahl-0"], "kisten-mittel": ["f:ziggy", "f:zahl-3-ohne", "f:zahl-4"],
+    "kisten-schwer": ["f:zahl-2-ohne", "f:zahl-5-ohne", "f:zahl-3-ohne"], "kisten-profi": ["f:zahl-2-ohne", "f:zahl-8", "+", "?"],
     waage: ["f:bruno", "o:apfel", "?"], "waage-mittel": ["f:bruno", "f:zahl-7", "="], "waage-schwer": ["f:bruno", "=", "f:zahl-6"], "waage-profi": ["f:bruno", "kg"],
     ueberzehn: ["f:lucas", "f:zahl-1", "f:zahl-0"], "ueberzehn-schwer": ["f:lucas", "f:zahl-4", "f:zahl-0"], "ueberzehn-profi": ["f:zahl-3-ohne", "f:zahl-0", "f:zahl-0"],
     bobo: ["f:bobo", "f:zahl-6"], "bobo-mittel": ["f:bobo", "f:zahl-8"],
