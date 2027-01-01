@@ -1,0 +1,230 @@
+/* Spiel: Zehner-Kisten (gemeinsame Teile in spiel.css) */
+#spiel { background-image: url(../hintergruende/dorf.jpg); }
+#spiel .erzaehler { left: 96px; right: 250px; top: 1vh; height: 22vh; }
+.start-figuren .start-kiste { width: 24vh; align-self: flex-end; filter: drop-shadow(0 .8vh 0 rgba(0,0,0,.2)); }
+.start-figuren .start-kiste svg { display: block; width: 100%; }
+
+.ding { display: block; filter: drop-shadow(0 2px 0 rgba(0,0,0,.25)); pointer-events: none; }
+.ding svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fliegt { position: fixed; z-index: 55; pointer-events: none; }
+
+/* Stellentafel: Lastwagen | Kisten | einzelne Früchte */
+.tafel { position: absolute; left: 1.5vw; right: 1.5vw; top: 25vh; bottom: 2vh; display: flex; flex-direction: column; gap: 1.4vh; touch-action: none; }
+.spalten { flex: 1; min-height: 0; display: grid; gap: 1vw; grid-template-columns: 1fr 1.7fr; }
+.mit-h .spalten { grid-template-columns: 1fr 1.5fr 1.5fr; }
+.spalte { position: relative; min-width: 0; border: 4px solid var(--dunkel); border-radius: 22px; box-shadow: 0 5px 0 rgba(0,0,0,.25); display: flex; }
+.spalte.h { display: none; background: #ffe0dc; }
+.mit-h .spalte.h { display: flex; }
+.spalte.z { background: #fdebc8; }
+.spalte.e { background: #dff3c8; }
+.spalte > .schild { position: absolute; left: 50%; top: -3px; transform: translateX(-50%); padding: 0 12px 1px; background: #fff; border: 3px solid var(--dunkel); border-top: 0;
+  border-radius: 0 0 14px 14px; font-weight: 700; font-size: clamp(.8rem, 1.9vh, 1.05rem); z-index: 2; pointer-events: none; }
+.haufen { position: absolute; inset: 3.6vh 8px 8px; }
+.haufen .ding { position: absolute; transform: rotate(var(--dreh, 0deg)); }
+.haufen .purzelt { animation: purzeln .62s cubic-bezier(.4,0,.7,1) backwards; }
+.haufen .landet { animation: landen .4s ease-out; }
+.haufen.nein .ding { animation: wackelnNein .3s 2; }
+.haufen.zeigt .ding { animation: huepfen .6s ease-out; }
+.schreibt .haufen .ding { transition: left .5s, top .5s, width .5s, height .5s; }
+
+/* Unten: Lastwagen und Kiste zum Packen, später der Rahmen und die Figuren zum Schreiben */
+.werkbank { flex: none; height: 24vh; display: flex; align-items: center; justify-content: center; gap: 2vw; }
+.kiste, .lkw { position: relative; height: 100%; flex: none; }
+.kiste { aspect-ratio: 120 / 58; background: #d99a52; border: 5px solid var(--dunkel); border-radius: 18px; padding: 1.3vh; box-shadow: 0 7px 0 rgba(0,0,0,.28);
+  background-image: repeating-linear-gradient(0deg, transparent 0 3vh, rgba(120,70,25,.35) 3vh calc(3vh + 3px)); }
+.faecher { width: 100%; height: 100%; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr)); gap: 3px; }
+.kiste .faecher { background: #8a5526; border: 4px solid var(--dunkel); border-radius: 8px; padding: 3px; }
+.faecher i { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
+.kiste .faecher i { background: rgba(255,255,255,.16); border-radius: 8px; }
+.kiste .faecher i:nth-child(5n) { margin-left: 0; }
+.drin.e { height: 92%; aspect-ratio: 1; max-width: 100%; }
+.drin.z { width: 96%; }
+.drin { animation: popEinfach .22s ease-out; }
+.stand { position: absolute; right: -16px; top: -16px; width: 60px; height: 60px; border-radius: 50%; background: var(--sonne); border: 4px solid var(--dunkel); z-index: 4;
+  display: flex; align-items: center; justify-content: center; font-family: var(--titel); font-size: 1.9rem; }
+.stand:empty { display: none; }
+.stand.pop { animation: popEinfach .25s ease-out; }
+.voll { animation: ruettel .38s ease-in-out; }
+.kiste.voll { box-shadow: 0 0 0 6px var(--sonne), 0 7px 0 6px rgba(0,0,0,.28); }
+.lkw { display: none; aspect-ratio: 200 / 104; }
+.mit-lkw .lkw { display: block; }
+.lkw-bild { position: absolute; inset: 0; }
+.lkw-bild svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 5px 0 rgba(0,0,0,.25)); }
+.lkw .faecher { position: absolute; left: 3.6%; top: 12%; width: 65%; height: 51%; padding: 1px; gap: 2px; }
+.lkw .faecher i { border: 2px dashed rgba(60,40,10,.35); border-radius: 5px; }
+.lkw.weg { animation: neuerLkw .5s 1s ease-out both; }
+.rad { transform-box: fill-box; transform-origin: center; }
+
+.fertig { flex: none; width: clamp(76px, 12vh, 120px); height: clamp(76px, 12vh, 120px); padding: 0; }
+.fertig svg { width: 66%; height: 66%; }
+.bereit .fertig { animation: leuchten 1s ease-in-out infinite; }
+.fertig.pop { animation: popEinfach .3s ease-out; }
+
+/* Rahmen: hier entsteht die Zahl */
+.rahmen { display: none; flex: none; flex-direction: column; align-items: flex-end; background: #fffdf4; border: 4px solid var(--dunkel); border-radius: 20px; padding: 1vh 1vw; box-shadow: 0 6px 0 rgba(0,0,0,.22); --f: 15vh; }
+.schreibt .rahmen, .plus .rahmen { display: flex; }
+.zeile { display: flex; align-items: center; }
+.zeile .feld { width: calc(var(--f) * .92); height: var(--f); display: flex; align-items: center; justify-content: center; }
+.zeile .feld img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.platz { border: 4px dashed #999; border-radius: 16px; background: #fff; font-family: var(--titel); font-size: calc(var(--f) * .5); color: #999; padding: 2px; cursor: pointer; margin-left: 4px; }
+.platz.aktiv { border-color: var(--dunkel); background: var(--sonne); color: var(--dunkel); animation: puls 1.1s ease-in-out infinite; }
+.platz.zeigt img { animation: huepfen .6s ease-out; }
+.jubelt .platz { border-color: transparent; background: none; margin-left: calc(var(--f) * -.08); }
+.jubelt .platz img { animation: huepfen .55s ease-out 3; }
+
+.tasten { display: none; grid-template-columns: repeat(5, 1fr); gap: 1vh; }
+.schreibt .tasten { display: grid; }
+.schreibt .kiste, .schreibt .lkw { display: none; }
+.schreibt .werkbank { height: 26vh; }
+.taste { width: 12.2vh; height: 12.2vh; min-width: 64px; min-height: 64px; padding: 4px; border: 4px solid var(--dunkel); border-radius: 18px; background: #fff; box-shadow: 0 5px 0 var(--dunkel); cursor: pointer; }
+.taste img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.taste:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--dunkel); }
+.jubelt .taste { opacity: .45; }
+
+/* Plus: die Aufgabe steht untereinander, der Übertrag erscheint, wenn die Kiste nach links wandert */
+.plus .rahmen { --f: 8vh; padding: .6vh 1vw; }
+.plus .zeile b { width: calc(var(--f) * .8); font-family: var(--titel); font-weight: 400; font-size: calc(var(--f) * .85); text-align: center; }
+.plus .zeile.u { border-bottom: 5px solid var(--dunkel); }
+.plus .zeile.u .feld { height: 3vh; font-family: var(--titel); font-size: 2.6vh; color: #D42F4E; }
+.plus .zeile.ergebnis { padding-top: .5vh; }
+.plus .platz { margin-left: 0; border-width: 3px; border-radius: 10px; }
+.plus .zeile .feld { height: 6vh; }
+.plus .zeile.ergebnis .feld { height: max(8.4vh, 58px); font-size: 4vh; }
+.uebertrag.da { animation: popEinfach .5s ease-out; }
+.plus .werkbank, .plus.schreibt .werkbank { height: 27vh; }
+.plus .kiste, .plus .lkw { height: 21vh; }
+
+/* Beim Packen steht nur die Aufgabe da, das Ergebnis kommt erst beim Schreiben */
+.plus:not(.schreibt) .zeile.ergebnis { display: none; }
+.plus:not(.schreibt) .zeile.u { padding-bottom: .4vh; }
+
+/* Runden als kleine Kisten */
+.runden { position: absolute; right: 18px; top: 96px; display: flex; gap: 6px; }
+.runden i { width: 30px; height: 20px; border: 3px solid var(--dunkel); border-radius: 5px; background: rgba(255,255,255,.75); }
+.runden i.da { background: #d99a52; box-shadow: inset 0 -6px 0 #b97a35; }
+
+/* Vergleich nach einer falschen Zahl */
+.vergleich { position: absolute; inset: 0; z-index: 48; display: none; align-items: center; justify-content: center; background: rgba(30,50,70,.45); cursor: pointer; padding: 24vh 2vw 2vh; }
+.vergleich.da { display: flex; }
+.vergleich-karte { max-height: 100%; width: min(1000px, 96vw); display: flex; flex-direction: column; align-items: center; gap: 1.6vh; background: #fffdf4; border: 5px solid var(--dunkel); border-radius: 30px; padding: 2vh 2vw; box-shadow: 0 8px 0 rgba(0,0,0,.3); animation: popKarte .35s ease-out; }
+.vergleich-inhalt { width: 100%; display: flex; align-items: stretch; justify-content: center; gap: 1.4vw; min-height: 0; }
+.karte-menge { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1vh; border: 4px solid var(--dunkel); border-radius: 22px; padding: 1.2vh 1vw; background: #ffeceb; }
+.karte-menge.echt { background: #e6f6d5; }
+.karte-menge p { margin: 0; font-weight: 700; font-size: clamp(.95rem, 2.4vh, 1.3rem); text-align: center; }
+.kopf { height: 13vh; display: flex; align-items: center; justify-content: center; font-family: var(--titel); font-size: 10vh; line-height: 1; }
+.kopf .figuren, .kopf.figuren { display: flex; justify-content: center; width: 100%; }
+.kopf img { height: 100%; min-width: 0; flex: 0 1 auto; object-fit: contain; }
+.kopf img + img { margin-left: -1.2vh; }
+.mengen { flex: 1; display: flex; gap: 1vw; align-items: flex-start; justify-content: center; width: 100%; }
+.menge { display: grid; gap: 4px; align-content: start; }
+.menge.h { grid-template-columns: repeat(2, 6.4vh); }
+.menge.z { grid-template-columns: repeat(2, 7.4vh); }
+.menge.e { grid-template-columns: repeat(2, 3.7vh); }
+.menge.z .ding { height: 4vh; } .menge.e .ding { height: 3.7vh; } .menge.h .ding { height: 3.4vh; }
+.ungleich { align-self: center; font-family: var(--titel); font-size: 8vh; color: #D42F4E; }
+
+/* Ende: der Lastwagen fährt mit den Kisten davon */
+.ende-fahrt { --w: min(46vh, 72vw); width: 100vw; height: calc(var(--w) * .92); position: relative; overflow: hidden; flex: none; }
+.ende-wagen { position: absolute; left: 50%; bottom: 2vh; width: var(--w); margin-left: calc(var(--w) / -2); }
+.ende-wagen svg { width: 100%; display: block; overflow: visible; }
+.ende-wagen img { position: absolute; }
+.ende-wagen .fahrer { height: calc(var(--w) * .37); right: calc(var(--w) * .1); bottom: calc(var(--w) * .4); }
+.ende-wagen .gast { height: calc(var(--w) * .29); bottom: calc(var(--w) * .465); }
+.ende-wagen .gast.eins { left: calc(var(--w) * .04); } .ende-wagen .gast.null { left: calc(var(--w) * .29); }
+.ende-fahrt.faehrt .ende-wagen { animation: vorfahren 2.1s cubic-bezier(.2,.7,.3,1); }
+.ende-fahrt.faehrt .rad, .faehrt .rad { animation: rollen .5s linear 4; }
+.ende-fahrt.faehrt img { animation: huepfen .5s ease-out 2s 4; }
+
+@keyframes purzeln { 0% { transform: translateY(-75vh) rotate(-220deg); } 70% { transform: translateY(0) rotate(var(--dreh, 0deg)); } 84% { transform: translateY(-16px) rotate(var(--dreh, 0deg)); } 100% { transform: translateY(0) rotate(var(--dreh, 0deg)); } }
+@keyframes landen { 0% { transform: scale(1.15, .8); } 60% { transform: scale(.95, 1.08); } 100% { transform: rotate(var(--dreh, 0deg)); } }
+@keyframes ruettel { 0%, 100% { transform: rotate(0) scale(1); } 25% { transform: rotate(-2deg) scale(1.04); } 60% { transform: rotate(2deg) scale(1.04); } }
+@keyframes neuerLkw { from { transform: translateX(-70vw); } to { transform: none; } }
+@keyframes leuchten { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); box-shadow: 0 6px 0 var(--dunkel), 0 0 0 12px var(--sonne); } }
+@keyframes puls { 50% { transform: scale(1.06); } }
+@keyframes popKarte { 0% { transform: scale(.7); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes vorfahren { from { transform: translateX(-90vw); } to { transform: none; } }
+@keyframes rollen { to { transform: rotate(360deg); } }
+
+@media (orientation: portrait) {
+  #spiel .erzaehler { left: 2vw; right: 2vw; top: 108px; height: 14vh; }
+  .runden { top: 88px; right: 14px; gap: 5px; }
+  .runden i { width: 22px; height: 15px; }
+  .tafel { top: calc(112px + 15.5vh); }
+  .spalten { gap: 1.6vw; }
+  .werkbank, .plus .werkbank { height: auto; flex-wrap: wrap; gap: 1.6vh 4vw; }
+  .kiste, .lkw, .plus .kiste, .plus .lkw { height: auto; }
+  .kiste, .plus .kiste { width: min(66vw, 34vh); }
+  .mit-lkw .kiste { width: 43vw; padding: .7vh; } .mit-lkw .lkw { width: 46vw; }
+  .mit-lkw .fertig { order: 5; }
+  .schreibt .werkbank, .plus.schreibt .werkbank { height: auto; }
+  .rahmen { --f: 11vh; }
+  .schreibt .fertig { order: 1; } .schreibt .tasten { order: 2; }
+  .plus .rahmen { --f: 8vh; order: -1; }
+  .plus:not(.schreibt) .rahmen { --f: 5vh; }
+  .plus .zeile .feld { height: 4.6vh; }
+  .plus.mit-lkw .fertig { order: 0; }
+  .plus.mit-lkw:not(.schreibt) .rahmen { margin-right: 14vw; }
+  .start-figuren { height: 24vh; }
+  .plus .fertig { order: 0; }
+  .tasten { gap: 6px; }
+  .taste { width: min(17.4vw, 11vh); height: min(17.4vw, 9vh); }
+  .vergleich { padding-top: calc(100px + 15vh); }
+  .kopf { height: 10vh; font-size: 8vh; }
+  .menge.h { grid-template-columns: 5vh; } .menge.z { grid-template-columns: 6vh; } .menge.e { grid-template-columns: repeat(2, 2.4vh); }
+  .menge.h .ding { height: 2.6vh; } .menge.z .ding { height: 3.2vh; } .menge.e .ding { height: 2.4vh; }
+}
+@media (max-height: 480px) {
+  #start { padding: 8px 96px; gap: 1vh; }
+  .start-logo { display: none; }
+  .start-figuren { height: 26vh; }
+  .knopf.stufe { min-width: 120px; font-size: 1.25rem; padding: .2em .6em .3em; }
+  .stufen { gap: 10px; flex-wrap: nowrap; }
+  #ende { padding: 4px 90px; gap: .5vh; }
+  #ende h2 { font-size: 1.7rem; }
+  .ende-sterne svg { width: 40px; height: 40px; }
+  .ende-fahrt { --w: 42vh; }
+  .knopf.stufe small { font-size: .8rem; white-space: nowrap; }
+  .vergleich { padding: 74px 8px 4px; }
+  .vergleich-karte { padding: 8px 12px; gap: 6px; border-radius: 22px; }
+  .vergleich-karte .knopf { min-height: 64px; font-size: 1.3rem; }
+  .kopf { height: 56px; font-size: 48px; }
+  .karte-menge { padding: 6px; gap: 4px; }
+  .menge.z { grid-template-columns: repeat(3, 34px); } .menge.z .ding { height: 18px; }
+  .menge.e { grid-template-columns: repeat(3, 17px); } .menge.e .ding { height: 17px; }
+  .menge.h { grid-template-columns: repeat(3, 32px); } .menge.h .ding { height: 17px; }
+  .ende-knoepfe .knopf { min-height: 64px; font-size: 1.3rem; }
+  .auftrag-text { font-size: 1.1rem; }
+  .sprechblase { padding: 4px 12px; margin-top: 0; }
+  .nochmal-hoeren { width: 48px; height: 48px; }
+  .spalte > .schild { font-size: .75rem; }
+  .haufen { inset: 18px 6px 4px; }
+  .stand { width: 44px; height: 44px; font-size: 1.4rem; }
+  .schreibt .werkbank, .plus.schreibt .werkbank { height: 138px; }
+  .taste { width: 66px; height: 64px; border-width: 3px; }
+  .tasten { gap: 6px; }
+  .fertig { width: 68px; height: 68px; min-width: 0; min-height: 0; }
+  .runden { top: 88px; } .runden i { width: 20px; height: 14px; }
+}
+@media (max-width: 480px) {
+  #start { padding-top: 88px; gap: 1.2vh; }
+  .start-logo { width: 56vw; }
+  .start-figuren { height: 22vh; }
+  .start-figuren .start-kiste { width: 15vh; }
+  .knopf.stufe { width: 44vw; min-width: 0; font-size: 1.5rem; padding: .3em .2em .4em; }
+  .knopf.stufe small { font-size: .82rem; }
+  .stufen { gap: 12px 8px; }
+  #ende { padding: 88px 12px 12px; gap: 1.2vh; }
+  #ende h2 { font-size: 1.9rem; }
+  .ende-fahrt { --w: min(34vh, 64vw); }
+  .ende-sterne svg { width: 48px; height: 48px; }
+  .ende-knoepfe { gap: 12px; }
+  .ende-knoepfe .knopf { min-height: 64px; font-size: 1.25rem; }
+  .ende-knoepfe .knopf { padding: .2em .8em; }
+  .auftrag-text { font-size: 1.1rem; }
+  .sprechblase { padding: 6px 12px; gap: 8px; margin-top: 0; }
+  .spalte { border-width: 3px; border-radius: 16px; }
+  .spalte > .schild { padding: 0 6px; font-size: .74rem; }
+  .haufen { inset: 24px 3px 4px; }
+  .stand { width: 44px; height: 44px; font-size: 1.4rem; right: -10px; top: -14px; }
+  .fertig { width: 72px; height: 72px; }
+}
