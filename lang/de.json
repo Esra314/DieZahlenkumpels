@@ -166,9 +166,6 @@
         "schriftlich": "Plus untereinander",
         "hundert": "Zusammen 100",
         "schritte": "In Schritten zählen",
-        "tag": "Mein Tag",
-        "uhr": "Uhrzeit",
-        "dauer": "Wie lange?",
         "strahl": "Zahlenstrahl",
         "laenge": "Längen messen",
         "geschichten": "Rechengeschichten",
@@ -182,7 +179,10 @@
         "einmaleins": "Einmaleins",
         "teilen": "Teilen",
         "rest": "Teilen mit Rest",
-        "malgross": "Große Zahlen malnehmen"
+        "malgross": "Große Zahlen malnehmen",
+        "tag": "Mein Tag",
+        "uhr": "Uhrzeit",
+        "dauer": "Wie lange?"
       }
     },
     "plusminus": {
@@ -497,6 +497,30 @@
       "ja_richtig": "Ja, richtig!",
       "juhu": "Juhu!"
     },
+    "landen": {
+      "titel": "Wo landet Lucas?",
+      "beschreibung": "Zahlen auf dem Zahlenstrahl finden",
+      "leicht": "Leicht",
+      "mittel": "Mittel",
+      "schwer": "Schwer",
+      "lineal": "Lineal",
+      "profi": "Profi",
+      "frage": "Wo landet Lucas?",
+      "band": "Am Ende vom Band. Es ist {cm} cm lang.",
+      "landen": "Landen!",
+      "weiter_rechts": "Versuch es noch mal: weiter nach rechts!",
+      "weiter_links": "Versuch es noch mal: weiter nach links!",
+      "richtig": "{lob} Hier ist die {zahl}!",
+      "volltreffer": "{lob} Volltreffer: {zahl}!",
+      "band_richtig": "{lob} Von {von} bis {bis} sind es {cm} cm!",
+      "lupe": "{lob} Jetzt genau: {von} bis {bis}!",
+      "ups": "Ups!",
+      "geschafft": "Geschafft! Schritt für Schritt!",
+      "nochmal_spielen": "Nochmal",
+      "andere_stufe": "Andere Stufe",
+      "ja_richtig": "Ja, richtig!",
+      "juhu": "Juhu!"
+    },
     "turmuhr": {
       "titel": "Lucas’ Turmuhr",
       "beschreibung": "Stell die Uhr für Lucas’ Tag!",
@@ -531,23 +555,6 @@
       "hilfe_lesen": "Schau zuerst auf den kurzen roten Zeiger!",
       "hilfe_quer": "Geh erst bis zur vollen Stunde, dann weiter!",
       "hilfe_fuenf": "Zähl in Fünferschritten!",
-    "landen": {
-      "titel": "Wo landet Lucas?",
-      "beschreibung": "Zahlen auf dem Zahlenstrahl finden",
-      "leicht": "Leicht",
-      "mittel": "Mittel",
-      "schwer": "Schwer",
-      "lineal": "Lineal",
-      "profi": "Profi",
-      "frage": "Wo landet Lucas?",
-      "band": "Am Ende vom Band. Es ist {cm} cm lang.",
-      "landen": "Landen!",
-      "weiter_rechts": "Versuch es noch mal: weiter nach rechts!",
-      "weiter_links": "Versuch es noch mal: weiter nach links!",
-      "richtig": "{lob} Hier ist die {zahl}!",
-      "volltreffer": "{lob} Volltreffer: {zahl}!",
-      "band_richtig": "{lob} Von {von} bis {bis} sind es {cm} cm!",
-      "lupe": "{lob} Jetzt genau: {von} bis {bis}!",
       "ups": "Ups!",
       "geschafft": "Geschafft! Schritt für Schritt!",
       "nochmal_spielen": "Nochmal",
@@ -632,9 +639,7 @@
           "kurz": "Lucas schläft",
           "um": "Um {zeit} schläft Lucas."
         }
-      },
-      "ja_richtig": "Ja, richtig!",
-      "juhu": "Juhu!"
+      }
     }
   },
   "obst": {
