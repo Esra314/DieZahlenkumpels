@@ -96,8 +96,18 @@
   // Endbildschirm: Sterne nacheinander einblenden
   function zeigeEndSterne(box, n) {
     zeigeAndereSpiele();
+    stickerNachRunde();
     box.innerHTML = sterneHTML(n);
     Array.from(box.children).forEach(function (s, i) { s.style.animationDelay = (i * 0.18) + "s"; });
+  }
+
+  // Jede fertige Runde bringt einen Sticker für das Stickerbuch (js/sticker.js wird erst hier geladen)
+  function stickerNachRunde() {
+    if (window.Sticker) { window.Sticker.nachRunde(); return; }
+    const s = document.createElement("script");
+    s.src = BASIS + "js/sticker.js";
+    s.onload = function () { window.Sticker.nachRunde(); };
+    document.head.appendChild(s);
   }
 
   // „Andere Spiele“ führt vom Endbildschirm zurück zur Spiele-Seite

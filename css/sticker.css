@@ -1,0 +1,11 @@
+/* Sticker-Gewinn am Ende eines Spiels */
+.sticker-gewinn { position: fixed; inset: 0; z-index: 120; background: rgba(30,50,70,.55); display: flex; align-items: center; justify-content: center; padding: 12px; animation: stickerDa .25s ease-out; }
+.sticker-gewinn-karte { background: #fff; border: 5px solid var(--dunkel); border-radius: 34px; box-shadow: 0 9px 0 var(--dunkel); padding: 2.5vh 26px 3.5vh; display: flex; flex-direction: column; align-items: center; gap: 2vh; max-width: 100%; }
+.sticker-gewinn h2 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.6rem); text-align: center; }
+.sticker-gewinn-bild { width: min(60vw, 42vh); height: min(60vw, 42vh); border-radius: 26px; background: repeating-conic-gradient(#fff3b0 0 15deg, #ffe26a 15deg 30deg); display: flex; align-items: center; justify-content: center; }
+.sticker-gewinn-bild > * { width: 84%; height: 84%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0,0,0,.3)); animation: stickerPlopp .6s .15s cubic-bezier(.3,1.6,.6,1) backwards; }
+.sticker-geheim { display: flex; align-items: center; justify-content: center; font-family: var(--titel); font-size: 24vh; color: #fff; -webkit-text-stroke: 5px var(--dunkel); paint-order: stroke fill; }
+.sticker-gewinn-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.sticker-gewinn-knoepfe img { height: 52px; }
+@keyframes stickerDa { from { opacity: 0; } }
+@keyframes stickerPlopp { from { transform: scale(.1) rotate(-40deg); } }
