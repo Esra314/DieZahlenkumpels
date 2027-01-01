@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Einmaleins-Gärten – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/gaerten.css">
+</head>
+<body data-musik="musik-titelsong.mp3">
+
+  <section id="start" class="bildschirm aktiv">
+    <h1 class="titel" data-text="spiele.gaerten.titel">Einmaleins-Gärten</h1>
+    <div class="start-figuren">
+      <img src="../bilder/figuren/zahl-4.png" alt="">
+      <span id="start-beet" class="start-beet" aria-hidden="true"></span>
+      <img src="../bilder/figuren/lucas-film.png" alt="">
+    </div>
+    <div class="stufen">
+      <button class="knopf stufe" data-stufe="doppelt"><span data-text="spiele.gaerten.doppelt">Verdoppeln</span><small>4 + 4</small></button>
+      <button class="knopf stufe" data-stufe="mal"><span data-text="spiele.gaerten.mal">Einmaleins</span><small>6 · 4</small></button>
+      <button class="knopf stufe" data-stufe="teilen"><span data-text="spiele.gaerten.teilen">Teilen</span><small>24 : 4</small></button>
+      <button class="knopf stufe" data-stufe="rest"><span data-text="spiele.gaerten.rest">Teilen mit Rest</span><small>23 : 4</small></button>
+      <button class="knopf stufe" data-stufe="gross"><span data-text="spiele.gaerten.gross">Große Gärten</span><small>3 · 40</small></button>
+    </div>
+  </section>
+
+  <section id="spiel" class="bildschirm">
+    <div id="erzaehler" class="erzaehler">
+      <img id="erzaehler-bild" src="../bilder/figuren/lucas-film.png" alt="Lucas">
+      <div id="sprechblase" class="sprechblase">
+        <span id="auftrag-text" class="auftrag-text" aria-live="polite"></span>
+        <span class="nochmal-hoeren" aria-label="Nochmal hören"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg></span>
+      </div>
+    </div>
+    <div id="runden" class="runden" aria-hidden="true"></div>
+
+    <div class="garten">
+      <!-- Gartenschild mit der Aufgabe -->
+      <div id="schild" class="schild">
+        <div id="schild-name" class="schild-name"></div>
+        <div id="aufgabe" class="aufgabe"></div>
+        <div id="ergebnis" class="ergebnis"></div>
+        <div id="teile" class="teile"></div>
+      </div>
+      <!-- Malnehmen: das Beet -->
+      <div id="beet-platz" class="feld-platz">
+        <div id="gaertner" class="gaertner" aria-hidden="true"></div>
+        <div id="beet" class="beet"></div>
+        <div id="wolke" class="wolke" aria-hidden="true"><svg viewBox="0 0 200 90"><path d="M40 82 C10 82 6 48 36 44 C34 16 76 6 90 28 C108 4 152 12 150 42 C186 38 194 80 160 82Z" fill="#fff" stroke="#222" stroke-width="5" stroke-linejoin="round"/></svg></div>
+      </div>
+      <!-- Teilen: die Ernte und die Körbe -->
+      <div id="teil-platz" class="feld-platz teil-platz">
+        <div id="ernte" class="ernte"></div>
+        <div id="koerbe" class="koerbe"></div>
+      </div>
+    </div>
+
+    <div class="werkbank">
+      <div id="tueten" class="tueten"></div>
+      <div id="tasten" class="tasten"></div>
+      <button id="fertig" class="knopf rund gruen fertig" aria-label="Fertig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+
+    <div id="sterne" class="sterne" aria-hidden="true"></div>
+    <div id="ziggy" class="reaktion ziggy"><div id="ziggy-blase" class="blase" data-text="spiele.gaerten.ups">Ups!</div><img src="../bilder/figuren/ziggy.png" alt=""></div>
+  </section>
+
+  <section id="ende" class="bildschirm">
+    <div class="ende-garten" aria-hidden="true">
+      <div class="ende-freunde"><img src="../bilder/figuren/zahl-3.png" alt=""><img class="ende-chef" src="../bilder/figuren/lucas-film.png" alt=""><img src="../bilder/figuren/zahl-4.png" alt=""></div>
+      <div id="ende-beet" class="ende-beet"></div>
+    </div>
+    <h2 class="titel" data-text="spiele.gaerten.geschafft">Schritt für Schritt!</h2>
+    <div id="ende-sterne" class="ende-sterne"></div>
+    <div class="ende-knoepfe">
+      <button id="nochmal" class="knopf gruen" data-text="spiele.gaerten.nochmal">Nochmal</button>
+      <button id="andere-stufe" class="knopf gelb" data-text="spiele.gaerten.andere_stufe">Andere Stufe</button>
+    </div>
+  </section>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/gaerten.js"></script>
+</body>
+</html>

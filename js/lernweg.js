@@ -43,7 +43,8 @@
       ["gerade", "mittel", "10 – 20", "gerade"],
       ["markt", "schwer", "+ bis 20", "plus20"],
       ["ueberzehn", "leicht", "8 + 5", "ueberzehn"],
-      ["ueberzehn", "mittel", "13 − 5", "ueberzehn"]
+      ["ueberzehn", "mittel", "13 − 5", "ueberzehn"],
+      ["gaerten", "doppelt", "4 + 4", "verdoppeln"]
     ],
     klasse2: [
       ["laufen", "schwer", "1 – 30", "zahlen100"],
@@ -57,13 +58,17 @@
       ["zug", "schritt5", "5, 10, 15 …", "schritte"],
       ["zug", "schritt3", "3, 6, 9 …", "schritte"],
       ["zug", "schritt4", "4, 8, 12 …", "schritte"],
-      ["waage", "schwer", "4 · 3 = 6 + ?", "gleich"]
+      ["waage", "schwer", "4 · 3 = 6 + ?", "gleich"],
+      ["gaerten", "mal", "6 · 4", "einmaleins"],
+      ["gaerten", "teilen", "24 : 4", "teilen"]
     ],
     klasse3: [
       ["kisten", "schwer", "bis 1000", "zahlen1000"],
       ["kisten", "profi", "128 + 45", "schriftlich"],
       ["waage", "profi", "g und kg", "gewicht"],
-      ["ueberzehn", "profi", "296 + 7", "ueberhundert"]
+      ["ueberzehn", "profi", "296 + 7", "ueberhundert"],
+      ["gaerten", "rest", "23 : 4", "rest"],
+      ["gaerten", "gross", "3 · 40", "malgross"]
     ]
   };
 
@@ -86,7 +91,9 @@
     waage: ["f:bruno", "o:apfel", "?"], "waage-mittel": ["f:bruno", "f:zahl-7", "="], "waage-schwer": ["f:bruno", "=", "f:zahl-6"], "waage-profi": ["f:bruno", "kg"],
     ueberzehn: ["f:lucas", "f:zahl-1", "f:zahl-0"], "ueberzehn-schwer": ["f:lucas", "f:zahl-4", "f:zahl-0"], "ueberzehn-profi": ["f:zahl-3-ohne", "f:zahl-0", "f:zahl-0"],
     bobo: ["f:bobo", "f:zahl-6"], "bobo-mittel": ["f:bobo", "f:zahl-8"],
-    "bobo-schwer": ["f:bobo", "f:zahl-1", "f:zahl-5-ohne"], "bobo-profi": ["f:bobo", "f:zahl-4", "f:zahl-6"]
+    "bobo-schwer": ["f:bobo", "f:zahl-1", "f:zahl-5-ohne"], "bobo-profi": ["f:bobo", "f:zahl-4", "f:zahl-6"],
+    gaerten: ["f:zahl-6", "·", "f:zahl-4"], "gaerten-doppelt": ["f:zahl-4", "+", "f:zahl-4"], "gaerten-teilen": ["o:erdbeere", ":", "f:zahl-4"],
+    "gaerten-rest": ["o:kirsche", ":", "f:zahl-6"], "gaerten-gross": ["f:zahl-3", "·", "f:zahl-4", "f:zahl-0"]
   };
 
   function gibtEs(spiel) { return typeof K.t("spiele." + spiel + ".titel") === "string" && K.t("spiele." + spiel + ".titel") !== "spiele." + spiel + ".titel"; }
