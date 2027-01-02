@@ -44,6 +44,9 @@
     });
   }
 
+  // Schlüssel im Speicher. Zahlenblätter haben seit sw v52 größere Ziffern; alte Farben würden nicht mehr passen.
+  function schluessel(id) { return M.zahlVon(id) === null ? id : id + "/2"; }
+
   /* ---------- Auswahl ---------- */
   const klein = {};   // Kennung → kleines buntes Bild
   let zehn = 0;
@@ -51,7 +54,12 @@
     const a = neu("a", "blatt"), bild = neu("span", "bild"), z = M.zahlVon(id);
     a.href = "#" + id; a.dataset.id = id;
     if (klein[id]) { const i = new Image(); i.src = klein[id]; i.alt = ""; i.className = "bunt"; bild.appendChild(i); }
-    else M.teile(id).forEach(function (t) { const i = new Image(); i.src = M.pfad(t); i.alt = ""; i.draggable = false; bild.appendChild(i); });
+    else M.teile(id).forEach(function (t, nr) {
+      const i = new Image(); i.src = M.pfad(t); i.alt = ""; i.draggable = false; bild.appendChild(i);
+      if (z === null) return;
+      const p = M.plaetze(z, 162, 100)[nr];   // Kasten 1,62 : 1, siehe #zahlen .bild
+      i.style.cssText = "left:" + p.x / 1.62 + "%;top:" + p.y + "%;width:" + p.w / 1.62 + "%;height:" + p.h + "%";
+    });
     a.append(bild, neu("strong", "", z === null ? gross(M.name(id)) : z));
     return a;
   }
@@ -94,7 +102,7 @@
     if (nr !== laden) return;
     const d = linien.getContext("2d").getImageData(0, 0, B, H).data, r = new Uint8Array(B * H);
     for (let i = 0; i < r.length; i++) r[i] = d[i * 4 + 3] > 110 ? 1 : 0;
-    const alt = await speicher("readonly", function (s) { return s.get(id); });
+    const alt = await speicher("readonly", function (s) { return s.get(schluessel(id)); });
     if (nr !== laden) return;
     if (alt && alt.farbe) {
       const bild = new Image(), url = URL.createObjectURL(alt.farbe);
@@ -118,12 +126,12 @@
     if (!speicherUhr || !id) return;
     clearTimeout(speicherUhr); speicherUhr = 0;
     const wen = id;
-    if (leer) { delete klein[wen]; await speicher("readwrite", function (s) { return s.delete(wen); }); return; }
+    if (leer) { delete klein[wen]; await speicher("readwrite", function (s) { return s.delete(schluessel(wen)); }); return; }
     const k = document.createElement("canvas"); k.width = 226; k.height = 320;
     k.getContext("2d").drawImage(fertigesBild(), 0, 0, 226, 320);
     klein[wen] = k.toDataURL("image/jpeg", .85);
     const blob = await new Promise(function (ok) { farbe.toBlob(ok); });
-    if (blob) await speicher("readwrite", function (s) { return s.put({ farbe: blob, klein: klein[wen] }, wen); });
+    if (blob) await speicher("readwrite", function (s) { return s.put({ farbe: blob, klein: klein[wen] }, schluessel(wen)); });
   }
   window.addEventListener("pagehide", sichere);
   document.addEventListener("visibilitychange", function () { if (document.hidden) sichere(); });
@@ -330,7 +338,7 @@
     window.addEventListener("hashchange", folgeAdresse); folgeAdresse();
     const ids = await speicher("readonly", function (s) { return s.getAllKeys(); }) || [];
     const werte = await speicher("readonly", function (s) { return s.getAll(); }) || [];
-    if (ids.length === werte.length) ids.forEach(function (k, i) { klein[k] = klein[k] || werte[i].klein; });
+    if (ids.length === werte.length) ids.forEach(function (k, i) { if (/^z-\d+$/.test(k)) return; k = k.replace("/2", ""); klein[k] = klein[k] || werte[i].klein; });
     if (!id) zeichneAuswahl();
   });
 })();

@@ -26,6 +26,20 @@
   }
   function pfad(teil) { return K.BASIS + "bilder/malen/" + teil + ".svg"; }
 
+  /* Ziffern nebeneinander: die winkende Hand der einen passt über den hängenden Arm der nächsten.
+     So rücken sie zusammen und werden größer, ohne dass sich Linien kreuzen. */
+  const SEITEN = [0.918, 0.924, 0.923, 0.92, 0.925, 0.926, 0.926, 0.966, 0.966, 0.962];   // Breite : Höhe je Ziffer
+  // ENG[links][rechts] = so weit (Prozent der Höhe) dürfen die Bilder übereinander liegen
+  const ENG = [[22, 18, 22, 22, 29, 24, 22, 22, 23, 22], [22, 18, 22, 22, 25, 24, 22, 22, 23, 22], [22, 18, 22, 22, 24, 24, 22, 22, 23, 22], [22, 18, 22, 22, 27, 24, 22, 22, 23, 22], [22, 18, 22, 22, 29, 24, 22, 22, 23, 22], [22, 18, 22, 22, 26, 24, 22, 22, 23, 22], [22, 18, 22, 22, 26, 24, 22, 22, 23, 22], [23, 18, 22, 22, 30, 25, 24, 22, 23, 23], [23, 18, 22, 22, 26, 25, 24, 22, 23, 23], [23, 18, 22, 22, 30, 25, 24, 22, 23, 23]];
+  // Plätze der Ziffern einer Zahl in einem Kasten: [{x, y, w, h}, …], mittig und so groß wie möglich
+  function plaetze(zahl, breite, hoehe) {
+    const z = String(zahl).split("").map(Number);
+    const rueck = z.map(function (d, i) { return i ? ENG[z[i - 1]][d] / 100 : 0; });
+    const summe = z.reduce(function (s, d, i) { return s + SEITEN[d] - rueck[i]; }, 0), h = Math.min(hoehe, breite / summe);
+    let x = (breite - summe * h) / 2;
+    return z.map(function (d, i) { x -= rueck[i] * h; const p = { x: x, y: (hoehe - h) / 2, w: SEITEN[d] * h, h: h }; x += p.w; return p; });
+  }
+
   const geladen = {};
   function lade(src) {
     return geladen[src] = geladen[src] || new Promise(function (ok, fehler) {
@@ -39,30 +53,27 @@
     try { await document.fonts.load('100px "Lilita One"'); } catch (e) {}
     leinwand.width = B; leinwand.height = H;
     const c = leinwand.getContext("2d", { willReadFrequently: true }), z = zahlVon(id);
-    // Figuren nebeneinander, gleich hoch
-    const oben = 50, hoehe = z === null ? 1230 : 560, breite = B - 70, luecke = 14;
-    const summe = bilder.reduce(function (s, b) { return s + b.width / b.height; }, 0);
-    const h = Math.min(hoehe, (breite - luecke * (bilder.length - 1)) / summe);
-    let x = (B - h * summe - luecke * (bilder.length - 1)) / 2;
-    const y = oben + (hoehe - h) / 2;
-    bilder.forEach(function (b) { const w = h * b.width / b.height; c.drawImage(b, x, y, w, h); x += w + luecke; });
+    if (z === null) {
+      const b = bilder[0], h = Math.min(1230, (B - 70) * b.height / b.width), w = h * b.width / b.height;
+      c.drawImage(b, (B - w) / 2, 50 + (1230 - h) / 2, w, h);
+    } else plaetze(z, B - 36, 680).forEach(function (p, i) { c.drawImage(bilder[i], 18 + p.x, 24 + p.y, p.w, p.h); });
     // Name als hohle Buchstaben zum Ausmalen
     const wort = name(id);
     c.textAlign = "center"; c.textBaseline = "alphabetic"; c.lineJoin = "round"; c.strokeStyle = "#000";
     if ("letterSpacing" in c) c.letterSpacing = "8px";
     let gr = z === null ? 190 : 130; c.font = gr + 'px "Lilita One", sans-serif';
     gr = Math.min(gr, gr * (B - 110) / c.measureText(wort).width); c.font = gr + 'px "Lilita One", sans-serif';
-    c.lineWidth = 7; c.strokeText(wort, B / 2 + 4, z === null ? 1500 : 752);
+    c.lineWidth = 7; c.strokeText(wort, B / 2 + 4, z === null ? 1500 : 822);
     // Genau z Kreise zum Zählen und Ausmalen
     if (z !== null) {
       // bis 10: große Kreise, fünf in einer Reihe (Zehnerfeld); darüber zehn in einer Reihe
       const jeReihe = z <= 10 ? Math.min(z, 5) : 10, reihen = Math.ceil(z / jeReihe);
-      const ab = (B - 90) / (z <= 10 ? 5 : 10), auf = z <= 10 ? ab : 77, r = Math.min(ab * .39, auf * .42);
-      const x0 = (B - ab * (jeReihe - 1)) / 2, y0 = 1185 - auf * (reihen - 1) / 2;
+      const ab = (B - 90) / (z <= 10 ? 5 : 10), auf = z <= 10 ? ab : 71, r = Math.min(ab * .39, auf * .42);
+      const x0 = (B - ab * (jeReihe - 1)) / 2, y0 = 1224 - auf * (reihen - 1) / 2;
       c.lineWidth = z <= 10 ? 7 : 5;
       for (let i = 0; i < z; i++) { c.beginPath(); c.arc(x0 + i % jeReihe * ab, y0 + Math.floor(i / jeReihe) * auf, r, 0, 7); c.stroke(); }
     }
   }
 
-  window.Malbilder = { B: B, H: H, FIGUREN: FIGUREN, zahlVon: zahlVon, gueltig: gueltig, teile: teile, name: name, pfad: pfad, zeichne: zeichne };
+  window.Malbilder = { B: B, H: H, FIGUREN: FIGUREN, zahlVon: zahlVon, gueltig: gueltig, teile: teile, name: name, pfad: pfad, plaetze: plaetze, zeichne: zeichne };
 })();
