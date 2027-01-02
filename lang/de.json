@@ -111,7 +111,8 @@
     "sechsundneunzig",
     "siebenundneunzig",
     "achtundneunzig",
-    "neunundneunzig"
+    "neunundneunzig",
+    "hundert"
   ],
   "zahlnamen": [
     "Null",
@@ -739,6 +740,30 @@
     "intro_tippen": "Tippen zum Starten",
     "ueberspringen": "Überspringen",
     "intro_ansehen": "Intro ansehen",
-    "spielen": "Spielen"
+    "spielen": "Spielen",
+    "malen": "Malen"
+  },
+  "malen": {
+    "titel": "Malen",
+    "figuren": "Figuren",
+    "zahlen": "Zahlen 1 bis 100",
+    "namen": {
+      "lucas": "Lucas",
+      "bobo": "Bobo",
+      "bruno": "Bruno",
+      "ziggy": "Ziggy"
+    },
+    "fuellen": "Füllen",
+    "pinsel": "Pinsel",
+    "radierer": "Radierer",
+    "rueckgaengig": "Rückgängig",
+    "farbe": "Farbe",
+    "fertig": "Fertig!",
+    "drucken": "Drucken",
+    "drucken_bunt": "Bunt drucken",
+    "drucken_leer": "Zum Ausmalen drucken",
+    "weiter": "Weiter malen",
+    "andere": "Andere Bilder",
+    "neu": "Neu anfangen"
   }
 }
