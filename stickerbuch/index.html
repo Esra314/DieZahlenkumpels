@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mein Stickerbuch – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/spiel.css">
+  <link rel="stylesheet" href="../css/stickerbuch.css">
+</head>
+<body>
+  <!-- Regal: jedes Kind sucht sich ein Buch mit seiner Lieblingsfigur aus -->
+  <section id="regal" class="bildschirm">
+    <h1 class="titel" data-text="sticker.wessen">Welches Buch ist deins?</h1>
+    <div id="buecher" class="buecher"></div>
+  </section>
+
+  <section id="buch" class="bildschirm">
+    <header class="kopf"><h1 class="titel" id="seiten-titel"></h1><span id="seiten-zahl" class="seiten-zahl"></span></header>
+    <div class="mitte">
+      <button class="knopf rund blaettern" id="vor-seite">‹</button>
+      <div id="blatt" class="blatt"></div>
+      <button class="knopf rund blaettern" id="naechste-seite">›</button>
+    </div>
+    <div id="ablage" class="ablage"></div>
+  </section>
+  <div id="sterne" class="sterne"></div>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/spielhelfer.js"></script>
+  <script src="../js/sticker.js"></script>
+  <script src="../js/stickerbuch.js"></script>
+</body>
+</html>

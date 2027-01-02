@@ -741,7 +741,26 @@
     "ueberspringen": "Überspringen",
     "intro_ansehen": "Intro ansehen",
     "spielen": "Spielen",
+    "stickerbuch": "Mein Stickerbuch",
     "malen": "Malen"
+  },
+  "sticker": {
+    "wessen": "Welches Buch ist deins?",
+    "neu": "Ein Sticker für dich!",
+    "einkleben": "Einkleben",
+    "spaeter": "Später",
+    "spielen": "Spielen und Sticker sammeln",
+    "buch_voll": "Dein Buch ist voll! Super!",
+    "anderes_buch": "Anderes Buch",
+    "vorige_seite": "Vorige Seite",
+    "naechste_seite": "Nächste Seite",
+    "seiten": {
+      "zahlen": "Die Zahlen",
+      "obst": "Obst",
+      "freunde": "Lucas und die anderen",
+      "zehnerfreunde": "Zehnerfreunde",
+      "haeuser": "Die Häuser"
+    }
   },
   "malen": {
     "titel": "Malen",

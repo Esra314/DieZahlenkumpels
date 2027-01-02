@@ -2,7 +2,7 @@
 
 Almanca çocuk dizisi „Die Zahlenkumpels“ için web sitesi ve matematik oyunları.
 Saf HTML, CSS ve JavaScript. Derleme adımı yok, GitHub Pages'te doğrudan çalışır.
-Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan yıldızları bu cihazda saklar; boyanan resimler de (IndexedDB) yalnız cihazda kalır.
+Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını, kazanılan yıldızları ve çıkartma kitabını bu cihazda saklar; boyanan resimler de (IndexedDB) yalnız cihazda kalır.
 
 **Oyunların sırası (`js/lernweg.js`)** – Oyunlar sayfasında her oyun tek karttır, kolaydan zora sıralıdır (`REIHENFOLGE`). Hepsi açıktır, çocuk kendisi seçer; zorluk seviyesi oyunun içinde seçilir. Yeni oyun eklemek için adını `REIHENFOLGE` listesine, seviyelerini `WEG` listesine, resmini `BILDER` listesine yaz; metni `lang/de.json` içinde olunca kendiliğinden görünür.
 
@@ -22,6 +22,10 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan y
 | `lang/de.json` | Bütün Almanca metinler |
 | `js/kumpels.js` | Ortak kod: metinler, ses düğmeleri, çevrimdışı çalışma |
 | `manifest.webmanifest`, `sw.js` | PWA (uygulama olarak yükleme ve çevrimdışı) |
+
+## Çıkartma kitabı (`stickerbuch/index.html`)
+
+Biten her oyun turu bir çıkartma kazandırır, aynısı iki kez gelmez (38 çıkartma, 5 sayfa). Her çocuk kapağında Lucas, Ziggy, Bruno ya da Bobo olan bir kitap seçer (her karakter iki renkte, yani cihaz başına 8 kitap, `DECKEL` listesi); isim sorulmaz, her şey `localStorage` içinde (`zk-stickerbuch`) sadece bu cihazda kalır. Liste ve kayıt `js/sticker.js`, sayfa `js/stickerbuch.js`, resimler `bilder/sticker/`. Yeni bir oyun `Spiel.zeigeEndSterne` kullanıyorsa çıkartma kendiliğinden gelir.
 
 ## Ses dosyaları
 
