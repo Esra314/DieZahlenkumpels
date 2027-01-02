@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Musik – Die Zahlenkumpels</title>
+  <meta name="theme-color" content="#C4E0EC">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../bilder/lucas-icon.png">
+  <link rel="apple-touch-icon" href="../bilder/icon-192.png">
+  <link rel="stylesheet" href="../css/basis.css">
+  <link rel="stylesheet" href="../css/musik.css">
+</head>
+<body>
+  <h1 class="titel" data-text="musik.titel">Musik</h1>
+  <!-- Die Lieder stehen in js/lieder.js, gezeichnet von js/musik.js -->
+  <main id="lieder" class="lieder"></main>
+
+  <section id="tanz" class="tanz" hidden>
+    <div class="kulisse" id="kulisse"></div>
+    <h2 class="titel" id="lied-titel"></h2>
+    <div class="noten" id="noten" aria-hidden="true"></div>
+    <div class="taenzer" id="taenzer"></div>
+    <div class="pult">
+      <div class="strecke" id="strecke" aria-hidden="true"><i id="gelaufen"></i><b id="laeufer"></b></div>
+      <div class="tasten">
+        <button class="knopf rund" id="vor-lied"></button>
+        <button class="knopf rund gruen gross" id="spiel-pause"></button>
+        <button class="knopf rund" id="naechstes-lied"></button>
+        <button class="knopf gelb" id="clip-knopf" hidden></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videoclip: erst Elternfrage, dann Hinweis, erst danach wird etwas von YouTube geladen -->
+  <section id="clip" class="clip" hidden>
+    <form class="clip-karte" id="sperre">
+      <h2 class="titel" data-text="eltern.titel">Für Eltern</h2>
+      <p><span data-text="eltern.frage">Bitte rechnen Sie:</span> <strong id="aufgabe"></strong></p>
+      <input id="antwort" type="text" inputmode="numeric" autocomplete="off" maxlength="4">
+      <p class="falsch" id="falsch" role="status"></p>
+      <button class="knopf gruen" type="submit" data-text="eltern.weiter">Weiter</button>
+    </form>
+    <div class="clip-karte" id="hinweis">
+      <p data-text="musik.clip_hinweis"></p>
+      <p><a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer" data-text="musik.clip_datenschutz"></a></p>
+      <button class="knopf gruen" id="clip-start" data-text="musik.clip_abspielen">Abspielen</button>
+    </div>
+    <div class="clip-film" id="clip-film"></div>
+  </section>
+
+  <button class="knopf rund zu" id="zu" hidden></button>
+
+  <script src="../js/kumpels.js"></script>
+  <script src="../js/lieder.js"></script>
+  <script src="../js/musik.js"></script>
+</body>
+</html>
