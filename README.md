@@ -25,7 +25,7 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını, kazanılan yı
 
 ## Çıkartma kitabı (`stickerbuch/index.html`)
 
-Biten her oyun turu bir çıkartma kazandırır, aynısı iki kez gelmez (38 çıkartma, 5 sayfa). Her çocuk bir sayıyı kendi kitabı olarak seçer; isim sorulmaz, her şey `localStorage` içinde (`zk-stickerbuch`) sadece bu cihazda kalır. Liste ve kayıt `js/sticker.js`, sayfa `js/stickerbuch.js`, resimler `bilder/sticker/`. Yeni bir oyun `Spiel.zeigeEndSterne` kullanıyorsa çıkartma kendiliğinden gelir.
+Biten her oyun turu bir çıkartma kazandırır, aynısı iki kez gelmez (38 çıkartma, 5 sayfa). Her çocuk kapağında Lucas, Ziggy, Bruno ya da Bobo olan bir kitap seçer (her karakter iki renkte, yani cihaz başına 8 kitap, `DECKEL` listesi); isim sorulmaz, her şey `localStorage` içinde (`zk-stickerbuch`) sadece bu cihazda kalır. Liste ve kayıt `js/sticker.js`, sayfa `js/stickerbuch.js`, resimler `bilder/sticker/`. Yeni bir oyun `Spiel.zeigeEndSterne` kullanıyorsa çıkartma kendiliğinden gelir.
 
 ## Ses dosyaları
 

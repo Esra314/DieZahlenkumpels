@@ -12,17 +12,17 @@
   /* ---------- Regal ---------- */
   function zeigeRegal() {
     const d = St.lies(), box = $("buecher"); box.innerHTML = "";
-    for (let n = 0; n < 10; n++) {
+    St.DECKEL.forEach(function (deckel, n) {
       const b = St.buch(n), k = el("button", "buch-deckel");
-      k.style.setProperty("--farbe", K.ZAHLFARBEN[n]);
-      k.setAttribute("aria-label", K.t("zahlnamen")[n]);
-      k.appendChild(bild("zahl-" + n));
+      k.style.setProperty("--farbe", deckel.farbe);
+      k.setAttribute("aria-label", K.t("malen.namen." + deckel.figur));
+      k.appendChild(bild(deckel.figur));
       const hat = b.da.length + b.neu.length;
       if (hat) k.appendChild(el("span", "deckel-zahl", b.da.length + " / " + St.ALLE.length));
       k.classList.toggle("meins", d.aktiv === n);
       k.addEventListener("click", function () { K.spiele("szene-blaettern.mp3"); St.waehle(n); oeffne(); });
       box.appendChild(k);
-    }
+    });
     knopfBuch.hidden = true;
     S.zeige("regal");
   }
@@ -31,8 +31,8 @@
   function seiteVon(name) { return St.SEITEN.findIndex(function (s) { return s.bilder.indexOf(name) >= 0; }); }
   function oeffne() {
     const b = St.buch(), n = St.lies().aktiv;
-    document.body.style.setProperty("--buch", K.ZAHLFARBEN[n]);
-    knopfBuch.innerHTML = ""; knopfBuch.appendChild(bild("zahl-" + n)); knopfBuch.hidden = false;
+    document.body.style.setProperty("--buch", St.DECKEL[n].farbe);
+    knopfBuch.innerHTML = ""; knopfBuch.appendChild(bild(St.DECKEL[n].figur)); knopfBuch.hidden = false;
     // Seite des neuen Stickers, sonst die erste Seite, die noch nicht voll ist
     const offen = St.SEITEN.findIndex(function (s) { return s.bilder.some(function (x) { return b.da.indexOf(x) < 0; }); });
     seite = b.neu.length ? seiteVon(b.neu[0]) : Math.max(0, offen);

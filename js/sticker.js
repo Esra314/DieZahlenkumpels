@@ -1,5 +1,5 @@
 /* Die Zahlenkumpels – Sticker: Liste der Seiten, Speicher der Bücher, Gewinn-Fenster am Ende eines Spiels.
-   Jedes Kind wählt eine Zahl als Buch (kein Name, keine Anmeldung). Alles bleibt nur auf diesem Gerät.
+   Jedes Kind wählt einen Buchdeckel mit Lucas, Ziggy, Bruno oder Bobo (kein Name, keine Anmeldung). Alles bleibt nur auf diesem Gerät.
    Jede fertig gespielte Runde bringt genau einen neuen Sticker, nie einen doppelten.
    spielhelfer.js lädt diese Datei am Spielende selbst nach, neue Spiele müssen nichts tun. */
 (function () {
@@ -17,13 +17,20 @@
   ];
   const ALLE = SEITEN.reduce(function (l, s) { return l.concat(s.bilder); }, []);
 
+  // Buchdeckel: nur Figuren, keine Zahlen. Jede Figur zweimal in anderer Farbe, damit auch Geschwister mit derselben
+  // Lieblingsfigur ein eigenes Buch haben. Der Platz in der Liste ist die Nummer des Buchs: nur hinten anfügen.
+  const DECKEL = [
+    { figur: "lucas", farbe: "#3F9BE8" }, { figur: "ziggy", farbe: "#5CC85C" }, { figur: "bruno", farbe: "#B36BE0" }, { figur: "bobo", farbe: "#F28C3C" },
+    { figur: "lucas", farbe: "#E8457E" }, { figur: "ziggy", farbe: "#4EC3DB" }, { figur: "bruno", farbe: "#F25C68" }, { figur: "bobo", farbe: "#FFD21F" }
+  ];
+
   // { aktiv: 3, buecher: { "3": { da: [eingeklebt], neu: [noch nicht eingeklebt] } }, wartet: Runden ohne gewähltes Buch }
   let merker = null;   // falls das Gerät nichts speichern darf: wenigstens bis die Seite geschlossen wird
   function lies() {
     let d = merker;
     try { d = JSON.parse(localStorage.getItem(SPEICHER)) || merker; } catch (e) {}
     if (!d || typeof d !== "object") d = {};
-    return { aktiv: Number.isInteger(d.aktiv) ? d.aktiv : null, buecher: d.buecher || {}, wartet: d.wartet || 0 };
+    return { aktiv: DECKEL[d.aktiv] ? d.aktiv : null, buecher: d.buecher || {}, wartet: d.wartet || 0 };
   }
   function schreib(d) { merker = d; try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch (e) {} }
   function buchVon(d, n) { const b = d.buecher[n] || {}; return { da: b.da || [], neu: b.neu || [] }; }
@@ -73,7 +80,7 @@
     sticker.appendChild(g.bild ? bild(pfad(g.bild)) : el("span", "sticker-geheim", "?"));
     const hin = el("a", "knopf gruen"), weg = el("button", "knopf", K.t("sticker.spaeter"));
     hin.href = K.BASIS + "stickerbuch/index.html?von=" + spiel;
-    hin.append(bild(g.aktiv != null ? pfad("zahl-" + g.aktiv) : pfad("lucas")), K.t("sticker.einkleben"));
+    hin.append(bild(g.aktiv != null ? pfad(DECKEL[g.aktiv].figur) : pfad("lucas")), K.t("sticker.einkleben"));
     weg.addEventListener("click", function () { f.remove(); });
     const knoepfe = el("div", "sticker-gewinn-knoepfe"); knoepfe.append(hin, weg);
     karte.append(el("h2", "titel", K.t("sticker.neu")), sticker, knoepfe);
@@ -88,5 +95,5 @@
     setTimeout(function () { zeigeGewinn(g); }, 2600);   // erst die Sterne, dann der Sticker
   }
 
-  window.Sticker = { SEITEN: SEITEN, ALLE: ALLE, lies: lies, buch: buch, waehle: waehle, klebe: klebe, pfad: pfad, nachRunde: nachRunde };
+  window.Sticker = { SEITEN: SEITEN, DECKEL: DECKEL, ALLE: ALLE, lies: lies, buch: buch, waehle: waehle, klebe: klebe, pfad: pfad, nachRunde: nachRunde };
 })();
