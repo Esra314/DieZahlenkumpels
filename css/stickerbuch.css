@@ -39,13 +39,6 @@ body { --buch: #4EC3DB; }
 .ablage .mehr, .ablage .satz { font-family: var(--titel); font-size: 1.7rem; font-weight: 400; }
 .knopf.rund.buch-wechsel img { width: 80%; height: 80%; object-fit: contain; }
 
-/* Zweites Aussehen: die Sticker stehen in der Landschaft */
-.dorf .blatt { background: url("../hintergruende/dorfweg.jpg") center bottom / cover; padding: 9vh 2vw 2vh; }
-.dorf .blatt[data-seite="zehnerfreunde"], .dorf .blatt[data-seite="freunde"] { background-image: url("../hintergruende/dorf.jpg"); }
-.dorf .platz { border-color: transparent; background: none; padding: 0; }
-.dorf .platz:not(.voll) img { filter: brightness(0) invert(1) opacity(.62); }
-.dorf .blatt[data-seite="haeuser"] .platz:not(.voll) img { filter: grayscale(1) brightness(1.5) opacity(.6); }
-.dorf .platz.nah { background: rgba(255,243,166,.7); }
 
 @keyframes angeklebt { 0% { transform: scale(1.4); } 60% { transform: scale(.9); } }
 @keyframes umblaettern { from { transform: perspective(1200px) rotateY(-35deg); opacity: .3; } }
@@ -60,10 +53,9 @@ body { --buch: #4EC3DB; }
   .mitte { flex-wrap: wrap; align-content: stretch; justify-content: space-between; gap: 12px; }
   .blatt { order: -1; flex: 0 0 100%; height: calc(100% - 88px); grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 14px 12px; }
   .blatt[style*="--n: 6"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dorf .blatt { padding-top: 12vh; }
 }
 @media (orientation: landscape) and (max-height: 480px) {
   #buch { gap: 6px; padding: 8px 12px; } .kopf { min-height: 64px; } .kopf h1 { font-size: 1.4rem; } .seiten-zahl { font-size: 1.1rem; }
-  .ablage { height: 76px; min-height: 76px; } .blatt { padding: 6px 10px; gap: 4px 10px; } .dorf .blatt { padding-top: 14px; }
+  .ablage { height: 76px; min-height: 76px; } .blatt { padding: 6px 10px; gap: 4px 10px; }
   .buecher { grid-template-columns: repeat(5, 90px); }
 }

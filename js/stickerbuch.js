@@ -131,7 +131,6 @@
     K.baueLeiste({ zurueck: /^[a-z]+$/.test(von || "") ? "../spiele/" + von + ".html" : "../index.html" });
     knopfBuch.setAttribute("aria-label", K.t("sticker.anderes_buch")); knopfBuch.addEventListener("click", zeigeRegal);
     document.querySelector(".kopf").prepend(knopfBuch);
-    if (frage.get("look") === "dorf") document.body.classList.add("dorf");   // zweites Aussehen zum Vergleichen
     $("vor-seite").setAttribute("aria-label", K.t("sticker.vorige_seite")); $("naechste-seite").setAttribute("aria-label", K.t("sticker.naechste_seite"));
     $("vor-seite").addEventListener("click", function () { blaettere(-1); });
     $("naechste-seite").addEventListener("click", function () { blaettere(1); });
