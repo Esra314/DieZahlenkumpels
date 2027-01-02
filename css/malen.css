@@ -1,0 +1,82 @@
+/* Malen: Auswahl der Blätter und Malblatt */
+[hidden] { display: none !important; }
+body { background: var(--himmel); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(var(--himmel) 0 62%, var(--boden) 62% 100%); }
+
+/* ---------- Auswahl ---------- */
+#auswahl { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 20px 14px 56px; }
+#auswahl h1, #auswahl h2 { margin: 0; color: #fff; -webkit-text-stroke: 3px var(--dunkel); paint-order: stroke fill; text-shadow: 0 5px 0 var(--dunkel); text-align: center; }
+#auswahl h1 { line-height: 76px; font-size: clamp(2.2rem, 7vw, 3.6rem); }
+#auswahl h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+.blaetter { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; width: 100%; max-width: 1040px; margin-bottom: 18px; }
+#zahlen { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.blatt { background: #fff; border: 4px solid var(--dunkel); border-radius: 24px; box-shadow: 0 7px 0 var(--dunkel); padding: 10px 8px 8px; min-width: 0;
+  color: var(--dunkel); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.blatt:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--dunkel); }
+.blatt .bild { width: 100%; height: 138px; display: flex; align-items: center; justify-content: center; gap: 2px; }
+.blatt .bild img { max-height: 100%; min-width: 0; flex: 0 1 auto; max-width: 100%; object-fit: contain; }
+.blatt .bild img:not(:only-child) { max-width: 50%; } .blatt .bild img:nth-child(1):nth-last-child(3), .blatt .bild img:nth-child(1):nth-last-child(3) ~ img { max-width: 33%; }
+.blatt strong { font-family: var(--titel); font-weight: 400; font-size: 1.6rem; line-height: 1.1; }
+#zahlen .blatt strong { font-size: 2.3rem; }
+.zehner { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 10px; max-width: 1040px; }
+.zehner .knopf { white-space: nowrap; font-size: 1.35rem; padding: .2em .7em; min-height: 64px; }
+@media (max-width: 640px) {
+  #auswahl h1 { margin-top: 74px; line-height: 1.1; }
+  .blaetter { grid-template-columns: 1fr 1fr 1fr; gap: 18px 12px; } #zahlen { grid-template-columns: 1fr 1fr; }
+  .blatt .bild { height: 96px; } #zahlen .blatt .bild { height: 112px; } .blatt strong { font-size: 1.3rem; }
+  .zehner { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; } .zehner .knopf { padding: .2em .2em; } .zehner .knopf:last-child { grid-column: 2; }
+}
+
+/* ---------- Malblatt ---------- */
+body.malt { overflow: hidden; touch-action: none; }
+#malblatt { position: fixed; inset: 96px 0 0; display: grid; grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); gap: 10px; padding: 0 10px max(12px, env(safe-area-inset-bottom)); }
+.flaeche { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: crosshair; border-radius: 18px; }
+.papier { position: relative; flex: none; background: #fff; border-radius: 14px; box-shadow: 0 0 0 4px var(--dunkel) inset; will-change: transform; }
+.papier canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px; }
+.papier::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--dunkel); border-radius: 14px; pointer-events: none; }
+.vorbild { position: absolute; left: 0; top: 0; width: 64px; height: 76px; padding: 5px; object-fit: contain; background: #fff; border: 3px solid var(--dunkel); border-radius: 14px; pointer-events: none; }
+.werkzeuge { display: flex; justify-content: center; gap: 6px; }
+.werkzeuge .knopf { --knopf: 64px; box-shadow: 0 4px 0 var(--dunkel); flex: none; }
+.werkzeuge .farbe { fill: var(--ton); }
+.werkzeuge .knopf.an { background: var(--sonne); outline: 4px solid #fff; outline-offset: 0; }
+.werkzeuge .knopf:disabled { opacity: .4; }
+.farben { display: grid; grid-template-rows: 64px 64px; grid-auto-flow: column; grid-auto-columns: 64px; gap: 6px; overflow-x: auto; padding: 4px 4px 8px; justify-content: safe center; touch-action: pan-x; scrollbar-width: none; }
+.ton { border: 4px solid var(--dunkel); border-radius: 50%; background: var(--ton); padding: 0; cursor: pointer; touch-action: pan-x; }
+.ton.an { border-color: #fff; box-shadow: 0 0 0 4px var(--dunkel); transform: scale(.9); }
+@media (max-width: 599px) and (orientation: portrait) { .breit-nur { display: none; } }
+/* Quer: Werkzeuge links, Papier in der Mitte, Farben rechts */
+@media (orientation: landscape) {
+  #malblatt { inset: 0; grid-template: minmax(0, 1fr) / auto minmax(0, 1fr) auto; padding: 96px 12px 12px; gap: 12px; }
+  #malblatt .flaeche { order: 2; margin-top: -84px; } #malblatt .farben { order: 3; }
+  .werkzeuge { order: 1; display: grid; grid-template-columns: 64px; align-content: start; gap: 8px; }
+  .farben { grid-auto-flow: row; grid-template: none; grid-template-columns: repeat(2, 64px); grid-auto-rows: 64px; grid-auto-columns: 64px; overflow: hidden auto; touch-action: pan-y; align-content: safe center; }
+  .ton { touch-action: pan-y; }
+  .vorbild { width: 96px; height: 112px; top: auto; bottom: 0; }
+}
+@media (orientation: landscape) and (max-height: 560px) { .werkzeuge { grid-template-columns: 64px 64px; } .vorbild { width: 72px; height: 84px; } }
+/* Schmales Telefon: die nächste Farbspalte schaut halb hervor, damit man das Wischen sieht */
+@media (orientation: portrait) and (max-width: 599px) { .farben { grid-auto-columns: calc((100vw - 20px) / 4.6 - 6px); } .ton { width: 64px; justify-self: center; } }
+@media (orientation: landscape) and (min-width: 900px) { .farben { grid-template-columns: repeat(3, 64px); } }
+
+/* ---------- Fertig ---------- */
+.fertig { position: fixed; inset: 0; z-index: 60; background: rgba(43, 43, 43, .55); display: flex; align-items: center; justify-content: center; padding: 14px; }
+.rahmen { background: var(--himmel); border: 4px solid var(--dunkel); border-radius: 30px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 100%; max-height: 100%; overflow: auto; }
+.rahmen > img { max-width: 100%; height: min(32vh, 560px); border: 4px solid var(--dunkel); border-radius: 14px; background: #fff; }
+.rahmen .knoepfe { display: flex; flex-direction: column; gap: 14px; align-self: stretch; }
+.rahmen .knopf { min-height: 64px; font-size: 1.3rem; justify-content: flex-start; } .rahmen .knopf svg { width: 36px; height: 36px; flex: none; }
+@media (orientation: landscape) { .rahmen { flex-direction: row; } .rahmen > img { height: min(80vh, 640px); } .rahmen .knoepfe { align-self: center; } }
+@media (orientation: landscape) and (max-height: 480px) { .rahmen .knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .rahmen .knopf { font-size: 1.1rem; padding: .2em .7em; } }
+
+.sterne { position: fixed; inset: 0; z-index: 70; pointer-events: none; overflow: hidden; }
+.konfetti { position: absolute; top: -20px; width: 12px; height: 18px; border: 2px solid var(--dunkel); border-radius: 3px; animation: konfetti 2s ease-in forwards; }
+@keyframes konfetti { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--drift), 105vh) rotate(var(--dreh)); opacity: 0; } }
+
+/* ---------- Drucken: nur das Blatt, eine Seite ---------- */
+#druck { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+  html, body { height: auto !important; background: #fff !important; overflow: visible !important; }
+  body::before { display: none; }
+  body > * { display: none !important; }
+  body > #druck { display: block !important; width: auto; height: auto; max-width: 100%; max-height: 275mm; margin: 0 auto; }
+}

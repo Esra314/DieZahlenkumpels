@@ -2,7 +2,7 @@
 
 Almanca çocuk dizisi „Die Zahlenkumpels“ için web sitesi ve matematik oyunları.
 Saf HTML, CSS ve JavaScript. Derleme adımı yok, GitHub Pages'te doğrudan çalışır.
-Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan yıldızları bu cihazda saklar.
+Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan yıldızları bu cihazda saklar; boyanan resimler de (IndexedDB) yalnız cihazda kalır.
 
 **Oyunların sırası (`js/lernweg.js`)** – Oyunlar sayfasında her oyun tek karttır, kolaydan zora sıralıdır (`REIHENFOLGE`). Hepsi açıktır, çocuk kendisi seçer; zorluk seviyesi oyunun içinde seçilir. Yeni oyun eklemek için adını `REIHENFOLGE` listesine, seviyelerini `WEG` listesine, resmini `BILDER` listesine yaz; metni `lang/de.json` içinde olunca kendiliğinden görünür.
 
@@ -13,6 +13,8 @@ Reklam, çerez ve takip yok. `localStorage` sadece ses ayarını ve kazanılan y
 | `index.html` | Başlangıç sayfası (geçici, tasarımı sonra seçilecek) |
 | `spiele/` | Oyun seçme sayfası (`index.html`), `obstkorb.html` (Obst sammeln), `plusminus.html` (Plus und Minus), `markt.html` (Auf dem Markt), `laufen.html` (Lauf, Lucas!), `zug.html` (Zahlenzug), `gerade.html` (Gerade oder Ungerade?), `kisten.html` (Zehner-Kisten), `zehnerfreunde.html` (Zehnerfreunde-Party), `bobo.html` (Bobos Fenster), `ueberzehn.html` (Über die Zehn), `waage.html` (Brunos Waage), `gaerten.html` (Einmaleins-Gärten), `passiert.html` (Was ist passiert?), `bauplan.html` (Ziggys Bauplan), `turmuhr.html` (Lucas’ Turmuhr) |
 | `musik/` | Müzik sayfası (`index.html`): her şarkı bir kart, açılınca karakterler sahnede müziğin ritmiyle dans eder |
+| `malen/` | Boyama sayfaları (`index.html`): 14 karakter ve 1–100 sayıları; ekranda boyama ve yazdırma |
+| `bilder/malen/` | Karakterlerin çizgi hâli (SVG), `bilder/figuren/` resimlerinden üretildi; `-stern` = göğsünde yıldızlı |
 | `bilder/figuren/` | Şeffaf karakter resimleri (`zahl-0.png` … `zahl-9.png`, `lucas.png`, `bobo.png`, `bruno.png`, `ziggy.png`) |
 | `hintergruende/` | Sayıların evleri (`haus-0.jpg` … `haus-9.jpg`), köy ve yol |
 | `sounds/` | Efektler, müzik ve `stimmen/` içinde sesli komutlar |
@@ -45,6 +47,8 @@ Bir dosya eksikse oyun sessizce devam eder. Dosyaları bu adlarla `sounds/` klas
 | `lied-hallo-ich-bin-die-eins.mp3` | Hallo, ich bin die Eins | Figuren / Hallo-oyunu için saklı |
 
 **Musik (`musik/index.html`)** – Şarkı listesi `js/lieder.js` içinde. Yeni şarkı eklemek için: MP3 dosyasını `sounds/` klasörüne koy, `js/lieder.js` içine bir blok ekle (dosya, arka plan, dans eden karakterler), adını `lang/de.json` içinde `musik.lieder` altına yaz, `sw.js` içindeki `VERSION` sayısını artır. `takte` listesi müziğin vuruş zamanlarıdır (librosa ile ölçüldü); yoksa `bpm` yazmak yeter. Şarkının YouTube klibi varsa `youtube: "video-kimliği"` ekle: „Clip“ düğmesi kendiliğinden çıkar. Klip, ebeveyn sorusu ve YouTube uyarısından sonra yüklenir, öncesinde YouTube'a hiçbir bağlantı kurulmaz.
+
+**Malen (`malen/index.html`)** – `js/malbilder.js` sayfayı resimlerden kurar: rakam karakterleri, içi boş harflerle sayının adı ve tam o sayı kadar daire (10'a kadar beşerli, sonra onarlı sıralar). Asal sayılarda bütün rakamlarda yıldız vardır. `js/malen.js`: doldurma, çizgiden taşmayan fırça, silgi, geri alma, iki parmakla büyütme, yazdırma. Başlanan resimler sadece bu cihazda saklanır (IndexedDB `zk-malen`; Datenschutz metninde anılmalı).
 
 **Lauf, Lucas! (`spiele/laufen.html`)** – Lucas koşarken sayıları sırayla toplar (1–10, 1–20, 1–30, 1–50). Asal sayılarda yıldızlar çıkar ve „Primzahl!“ yazar. Bazı sayılar havadaki adacıkların üstünde durur, yolda taş, kütük ve kutu vardır. Puan: asal sayı 5, diğer sayılar 2; kaçırılan sayı sayılmaz, tekrar gelmez ve yukarıda boş kırmızı kalır. Engele çarpınca 1 puan eksilir (0'ın altına inmez). Yeni sesler `huepf.mp3` (zıplama), `plumps.mp3` (engele çarpma) ve `primzahl-funkeln.mp3` (yıldızlar) üretildi. Bitişteki kısa film `video/laufen-jubel.mp4` intro videosundan, koşan Lucas (`bilder/figuren/lucas-laeuft.webp`, 18 kare) çizgi filmin 1. bölümünden kesildi. Bu oyunda Lucas sadece videolardaki sesiyle konuşur. Kaydı olmayan sayılarda susar. Yeni kayıt gelince dosyayı `sounds/stimmen/` içine koy ve adını `js/kumpels.js` içindeki `STIMMEN` listesine ekle:
 
