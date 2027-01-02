@@ -24,7 +24,7 @@
     .knoepfe { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: center; }
     .spielen { font-size: 2.6rem; padding: .35em 1.6em; }
     .intro-knopf { font-size: 1.3rem; }
-    .bereich { font-size: 1.4rem; } .bereich svg { width: 44px; height: 44px; flex: none; }
+    .bereich { font-size: 1.7rem; } .bereich svg { width: 44px; height: 44px; flex: none; }
     @keyframes winken { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
     @keyframes wackeln { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
     @media (max-width: 600px) { .buehne img:nth-child(1), .buehne img:nth-child(5) { display: none; } }
@@ -61,6 +61,7 @@
     <button class="knopf gelb intro-knopf" id="intro-oeffnen" data-text="start.intro_ansehen">Intro ansehen</button>
   </div>
   <div class="knoepfe bereiche">
+    <a class="knopf bereich" href="malen/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#2b2b2b" stroke-width="1.8" stroke-linejoin="round"><path fill="#F7C59F" d="M20.5 3.500c-4 1.5-8.5 6-10.5 9.500l2 2c3.5-2 8-6.5 9.5-10.500z"/><path fill="#E8457E" d="M9.5 13.500c-3-.5-4 1.5-4 3.5 0 1.5-1 2.5-2.5 3 4 1.5 9 .5 8.5-4.500z"/></g></svg><span data-text="start.malen">Malen</span></a>
     <a class="knopf bereich" href="stickerbuch/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4EC3DB" stroke="#222" stroke-width="1.6" stroke-linejoin="round" d="M5 2.5h13a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H5z"/><path stroke="#222" stroke-width="1.6" d="M8 2.5v19"/><path fill="#FFD21F" stroke="#222" stroke-width="1.1" stroke-linejoin="round" d="M14 7l1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.8-3.1 1.8.7-3.5L9 10.600l3.500-.4z"/></svg><span data-text="start.stickerbuch">Mein Stickerbuch</span></a>
   </div>
 
